@@ -128,6 +128,11 @@
 							That still left a separate question about where it should appear. Sleep could have its own proper record
 							without automatically earning a card on Home or a prime navigation slot.
 						</p>
+						<p>
+							Midnight was the wrong place to end a sleep day. Timeline split days there, so an episode at 1 AM showed
+							up on the next day instead of with the evening before it. Now a sleep day starts when he wakes up and runs
+							through his nap and bedtime to the last episode of the night.
+						</p>
 					</div>
 				</section>
 				<section id="stock-domain" class="scroll-mt-28 pt-9 pb-6">
@@ -153,6 +158,21 @@
 					<a class="mt-5 inline-block py-2 text-sm font-semibold underline underline-offset-4" href="#feature-stock">
 						See the stock feature
 					</a>
+				</section>
+				<section id="watch-for-removal" class="scroll-mt-28 pt-9 pb-6">
+					<h4 class="text-2xl leading-snug font-bold text-balance">Symptoms on a task became a second illness log</h4>
+					<div class="mt-5 grid gap-4 leading-relaxed">
+						<p>
+							Tasks had a Watch for field, so I could log a symptom like congestion against my kid's spray routine. The
+							idea was to see whether symptoms followed a gap in the routine. But when someone was unwell we went to
+							Illness, so the symptoms ended up split across two places.
+						</p>
+						<p>
+							Comparing single doses with symptoms also told me very little about a treatment that works over months. I
+							removed Watch for and moved the symptoms it had saved into Illness, grouped by person, so we kept all of
+							them.
+						</p>
+					</div>
 				</section>
 				<section id="task-grouping" class="scroll-mt-28 pt-9 pb-6">
 					<h4 class="text-2xl leading-snug font-bold text-balance">Task headings had to help me decide what to do</h4>
@@ -268,25 +288,6 @@
 						</p>
 					</div>
 				</section>
-				<section id="home-customization" class="scroll-mt-28 pt-9 pb-6">
-					<h4 class="text-2xl leading-snug font-bold text-balance">Pin was a Home setting in the wrong place</h4>
-					<div class="mt-5 grid gap-4 leading-relaxed">
-						<p>
-							I initially put a pin control on individual Limits because it seemed convenient to choose one right there.
-							But it became unclear what the pin meant, particularly when the same Limit appeared in different places.
-							Was I changing something in Limits or choosing what appeared on Home?
-						</p>
-						<p>
-							What I wanted was to choose the Limits in my Home quick log, so I moved that into Customize on the Home
-							section. That gave the setting a clear place to live and let the individual tiles go back to showing the
-							allowance and the add button. I could also remove the old pin behavior from the shared component, which
-							was one less thing to keep around.
-						</p>
-					</div>
-					<a class="mt-5 inline-block py-2 text-sm font-semibold underline underline-offset-4" href="#home-design">
-						See the current Home model
-					</a>
-				</section>
 				<section id="clear-controls" class="scroll-mt-28 pt-9 pb-6">
 					<h4 class="text-2xl leading-snug font-bold text-balance">Liked the dock until I kept misclicking it</h4>
 					<div class="mt-5 grid gap-4 leading-relaxed">
@@ -308,6 +309,20 @@
 					<a class="mt-5 inline-block py-2 text-sm font-semibold underline underline-offset-4" href="#home-design">
 						See the current Home model
 					</a>
+				</section>
+				<section id="recently-deleted" class="scroll-mt-28 pt-9 pb-6">
+					<h4 class="text-2xl leading-snug font-bold text-balance">I never once pressed Undo</h4>
+					<div class="mt-5 grid gap-4 leading-relaxed">
+						<p>
+							On desktop, most toasts had an Undo button because a lot of apps have one, but I never used it once. A
+							toast sits at the edge of the screen for a few seconds while I'm looking at the record I just changed, and
+							by the time I thought about undoing something it had already gone.
+						</p>
+						<p>
+							Deleted records now go to Recently deleted for 30 days, and if I get a log wrong, the toast opens its
+							editor. Since I could get things back from there anyway, I took Undo out.
+						</p>
+					</div>
 				</section>
 			</section>
 			<section id="visual-feedback" class="scroll-mt-28 pb-16 last:pb-0">
@@ -348,6 +363,21 @@
 							The filled squircle is a good example. Watching the water move connects the action to the allowance I have
 							left, without another message to read. That made the animation useful even before I considered whether I
 							liked how it looked.
+						</p>
+					</div>
+				</section>
+				<section id="motion-rules" class="scroll-mt-28 pt-9 pb-6">
+					<h4 class="text-2xl leading-snug font-bold text-balance">The animations needed rules of their own</h4>
+					<div class="mt-5 grid gap-4 leading-relaxed">
+						<p>
+							By then most screens had some small animation, and each one used its own timing. I went through them with
+							a live demo of each pattern, then moved everything onto a short list of durations and curves. CI fails a
+							change that sets its own timing, which saves me from checking that by hand.
+						</p>
+						<p>
+							Most of the ones I kept help me follow where something went. When I log a row on Home it tucks into
+							Recent, and when I swipe a sheet away it leaves as fast as my finger moved. I dropped the idea of a button
+							morphing into a different shape, because in Cubby pills do things and rectangles pick things.
 						</p>
 					</div>
 				</section>
