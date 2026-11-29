@@ -125,13 +125,13 @@
 							so Sleep got its own model.
 						</p>
 						<p>
-							That still left a separate question about where it should appear. Sleep could have its own proper record
-							without automatically earning a card on Home or a prime navigation slot.
+							Even then, midnight turned out to be the wrong place to end a sleep day, because Timeline split days there
+							and pushed a 1 AM episode onto the next day instead of keeping it with the evening before. Now a sleep day
+							starts when he wakes up and runs through his nap, bedtime, and the last episode of the night.
 						</p>
 						<p>
-							Midnight was the wrong place to end a sleep day. Timeline split days there, so an episode at 1 AM showed
-							up on the next day instead of with the evening before it. Now a sleep day starts when he wakes up and runs
-							through his nap and bedtime to the last episode of the night.
+							That still left a separate question about where it should appear. Sleep could have its own proper record
+							without automatically earning a card on Home or a prime navigation slot.
 						</p>
 					</div>
 				</section>
@@ -163,14 +163,15 @@
 					<h4 class="text-2xl leading-snug font-bold text-balance">Symptoms on a task became a second illness log</h4>
 					<div class="mt-5 grid gap-4 leading-relaxed">
 						<p>
-							Tasks had a Watch for field, so I could log a symptom like congestion against my kid's spray routine. The
-							idea was to see whether symptoms followed a gap in the routine. But when someone was unwell we went to
-							Illness, so the symptoms ended up split across two places.
+							Tasks used to have a Watch for field so I could log something like congestion right next to my kid's spray
+							routine, since I wanted to see whether symptoms flared up whenever we missed a few days. In practice,
+							though, whenever someone was actually unwell we opened Illness, so the symptom notes ended up split across
+							two places.
 						</p>
 						<p>
-							Comparing single doses with symptoms also told me very little about a treatment that works over months. I
-							removed Watch for and moved the symptoms it had saved into Illness, grouped by person, so we kept all of
-							them.
+							On top of that, matching individual doses against symptoms didn't tell me much about a treatment that
+							takes months to work anyway. I took Watch for out and migrated the existing notes into Illness so nothing
+							was lost.
 						</p>
 					</div>
 				</section>
@@ -311,16 +312,17 @@
 					</a>
 				</section>
 				<section id="recently-deleted" class="scroll-mt-28 pt-9 pb-6">
-					<h4 class="text-2xl leading-snug font-bold text-balance">I never once pressed Undo</h4>
+					<h4 class="text-2xl leading-snug font-bold text-balance">I never used Undo</h4>
 					<div class="mt-5 grid gap-4 leading-relaxed">
 						<p>
-							On desktop, most toasts had an Undo button because a lot of apps have one, but I never used it once. A
-							toast sits at the edge of the screen for a few seconds while I'm looking at the record I just changed, and
-							by the time I thought about undoing something it had already gone.
+							Most desktop toasts used to have an Undo button just because that's what a lot of apps do, yet I never
+							actually clicked it. A toast sits at the edge of the screen for a few seconds while my eyes are still on
+							whatever I just changed, so by the time I noticed a mistake it was already gone.
 						</p>
 						<p>
-							Deleted records now go to Recently deleted for 30 days, and if I get a log wrong, the toast opens its
-							editor. Since I could get things back from there anyway, I took Undo out.
+							Now deleted records sit in Recently deleted for 30 days, and if I get a log wrong, clicking the toast
+							opens its editor instead. Once I had a proper way to fix or recover things, the Undo button didn't really
+							have a job anymore, so I took it out.
 						</p>
 					</div>
 				</section>
@@ -367,17 +369,19 @@
 					</div>
 				</section>
 				<section id="motion-rules" class="scroll-mt-28 pt-9 pb-6">
-					<h4 class="text-2xl leading-snug font-bold text-balance">The animations needed rules of their own</h4>
+					<h4 class="text-2xl leading-snug font-bold text-balance">Too many animations doing their own thing</h4>
 					<div class="mt-5 grid gap-4 leading-relaxed">
 						<p>
-							By then most screens had some small animation, and each one used its own timing. I went through them with
-							a live demo of each pattern, then moved everything onto a short list of durations and curves. CI fails a
-							change that sets its own timing, which saves me from checking that by hand.
+							After a while, most screens had some small animation or other, and nearly all of them used their own
+							timing. I put together a live demo page to compare each pattern side by side, then standardized everything
+							onto a short set of durations and curves, with a CI check to catch anything that tries to override them so
+							I don't have to police it by hand.
 						</p>
 						<p>
-							Most of the ones I kept help me follow where something went. When I log a row on Home it tucks into
-							Recent, and when I swipe a sheet away it leaves as fast as my finger moved. I dropped the idea of a button
-							morphing into a different shape, because in Cubby pills do things and rectangles pick things.
+							The animations I kept are mostly there to show where something went, like a row on Home moving into Recent
+							after I log it, or a sheet matching the speed of my swipe when I dismiss it. I also dropped the idea of
+							morphing a button into a different shape, because in Cubby pills are for actions and rectangles are for
+							picking options, so blending the two just muddied what a control was supposed to do.
 						</p>
 					</div>
 				</section>
