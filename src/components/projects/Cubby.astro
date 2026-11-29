@@ -102,7 +102,8 @@ const groups = [
 				headline: "One log when everyone's sick at once",
 				paragraphs: [
 					'Keeping a routine history helped, but illness needed a record of its own. Temperatures, doses, medicine timings, and MCs were scattered through Telegram, sometimes for several of us at once. By the consultation, the order of events was hard to reconstruct.',
-					"I grouped the entries by illness episode so I could read them out to the doctor. It works for me, my wife, our kid, and the dog. Vet visits can be eight to twelve months apart, so I keep the vet's guidance with the episode and pull it up next time.",
+					"I grouped the entries by illness episode so I could read them out to the doctor. It works for me, my wife, our kid, and the dog. Vet visits can be eight to twelve months apart, so I keep the vet's guidance with the episode and pull it up next time, along with a care card for the dog's vaccinations.",
+					"I also added a way to pin the doctor's note to the top of an episode, share photos straight from my phone's gallery, and copy the whole log as plain text when I need to send it to a clinic or the family chat.",
 				],
 			},
 			{
@@ -112,6 +113,7 @@ const groups = [
 				paragraphs: [
 					"When our kid started sleepwalking, we wanted to understand how severe it was and whether there was a pattern to it. I log each episode in one tap while it's happening, against the night it happened, and fill in sleep and wake times later.",
 					'Looking across the weeks, we found that it usually happened when he was very tired, especially on days he skipped his nap. Having every episode in one place also meant we could pull it up when we spoke to the doctors.',
+					"Over time I made it easier to log last night in one go, and I separated ordinary night wakings from sleepwalking so the two wouldn't blur together. The Sleep page now shows a week at a time, with a monthly calendar that highlights the nights with episodes.",
 				],
 			},
 			{
@@ -169,6 +171,7 @@ const groups = [
 				headline: 'Which price is actually worth it',
 				paragraphs: [
 					"I had a rough sense of supermarket prices, but wine promotions and my Just Wine Club subscription made comparisons harder. I started recording prices by item, shop, and promotion, with unit prices to make different pack sizes comparable. The useful part is knowing which price I'd buy at again.",
+					"For FairPrice, I import the invoice PDF so Cubby can match each line to an item I've already saved, even when the wording is in a different order. Just Wine Club was trickier because the invoice prices already have the 8% discount baked in and nothing marks which lines got it, so Cubby works it out from the bottle price and lets me choose whether to save what I paid or the shelf price.",
 				],
 			},
 		],
@@ -225,7 +228,8 @@ const stack = [
 	{ role: 'Distribution', tools: 'Progressive Web App' },
 	{ role: 'Data', tools: 'PostgreSQL' },
 	{ role: 'Auth', tools: 'Stytch' },
-	{ role: 'Observability', tools: 'Grafana Cloud, Umami, Uptime Kuma' },
+	{ role: 'AI', tools: 'OpenRouter' },
+	{ role: 'Observability', tools: 'Grafana Cloud, PostHog, Uptime Kuma' },
 ];
 
 const featureName = (alt: string) => {
@@ -564,8 +568,9 @@ const index: IndexItem[] = [
 							))}
 						</dl>
 						<p class="text-base-content/55 mt-4 max-w-md text-sm leading-relaxed">
-							Sentry used to be in here too, but it slowed builds more than it was worth, so it came out. A self-hosted
-							GitHub Actions runner checks the web app and API before changes ship.
+							Sentry used to be in here too, but it slowed builds more than it was worth, so I took it out. Grafana
+							handles the alerts that go to Discord and Telegram, while a self-hosted GitHub Actions runner checks the
+							web app and API before changes ship.
 						</p>
 					</div>
 					<details class="cubby-feature group border-neutral/20 mt-10 max-w-3xl border-t pt-5">
@@ -584,8 +589,14 @@ const index: IndexItem[] = [
 								dealing with the large sources of waste.
 							</p>
 							<p>
+								These days CI catches more of what I used to find in manual audits, so a build fails if the service
+								worker's precache goes over 8 MiB or if someone hardcodes animation timing instead of using the shared
+								durations.
+							</p>
+							<p>
 								Moving the static frontend to Cloudflare Workers freed the VPS to run the services that needed a server,
-								and the free tier covered the frontend.
+								and the free tier covered the frontend. On the backend side, the API only redeploys when its container
+								image has actually changed.
 							</p>
 						</div>
 					</details>
