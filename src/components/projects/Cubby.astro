@@ -379,7 +379,7 @@ const index: IndexItem[] = [
 					<Icon
 						name="chevron-right"
 						data-motion="spatial"
-						class="size-4 shrink-0 transition-transform group-open:rotate-90"
+						class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
 					/>
 				</summary>
 				<nav aria-label="Sections" class="py-4">
@@ -493,7 +493,10 @@ const index: IndexItem[] = [
 											{featureName(item.alt)}
 										</span>
 										<h4 class="text-lg leading-snug font-bold sm:text-xl">{item.headline}</h4>
-										<Icon name="chevron-right" class="size-4 shrink-0 transition-transform group-open:rotate-90" />
+										<Icon
+											name="chevron-right"
+											class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+										/>
 									</summary>
 									<div class="text-base-content/85 grid max-w-2xl gap-4 pb-8 leading-relaxed sm:pl-36">
 										{item.paragraphs.map((paragraph) => (
@@ -576,7 +579,10 @@ const index: IndexItem[] = [
 					<details class="cubby-feature group border-neutral/20 mt-10 max-w-3xl border-t pt-5">
 						<summary class="cubby-accent inline-flex cursor-pointer list-none items-center gap-2 py-2 font-semibold focus-visible:outline-2 focus-visible:outline-offset-4">
 							Development notes
-							<Icon name="chevron-right" class="size-4 shrink-0 transition-transform group-open:rotate-90" />
+							<Icon
+								name="chevron-right"
+								class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+							/>
 						</summary>
 						<div class="text-base-content/85 mt-5 grid gap-6 leading-relaxed">
 							<p>
@@ -614,6 +620,11 @@ const index: IndexItem[] = [
 	};
 	openTargetFeature();
 	window.addEventListener('hashchange', openTargetFeature);
+	// Clicking a link to the hash already in the URL fires no hashchange, so reopen a block the reader closed.
+	document.addEventListener('click', (event) => {
+		const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
+		if (link && link.getAttribute('href') === location.hash) openTargetFeature();
+	});
 </script>
 
 <style>
