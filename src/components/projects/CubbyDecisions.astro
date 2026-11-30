@@ -17,10 +17,13 @@ import Icon from '../Icon.astro';
 		<div>
 			<section id="everyday-use" class="scroll-mt-28 pb-16 last:pb-0">
 				<h3 class="border-neutral/30 border-t pt-6 pb-2 text-3xl leading-snug font-bold">What I reach for every day</h3>
-				<details id="daily-actions" class="cubby-feature group border-neutral/15 scroll-mt-28 border-b" open>
+				<details id="daily-actions" class="cubby-feature group border-neutral/15 scroll-mt-28 border-b last:border-b-0">
 					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
 						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">Why Home is crowded</h4>
-						<Icon name="chevron-right" class="size-4 shrink-0 transition-transform group-open:rotate-90" />
+						<Icon
+							name="chevron-right"
+							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+						/>
 					</summary>
 					<div class="pb-8">
 						<div class="grid gap-4 leading-relaxed">
@@ -45,12 +48,18 @@ import Icon from '../Icon.astro';
 						</a>
 					</div>
 				</details>
-				<details id="shared-hub" class="cubby-feature group border-neutral/15 scroll-mt-28 border-b" open>
+				<details
+					id="shared-hub"
+					class="cubby-feature group border-neutral/15 scroll-mt-28 border-b last:border-b-0"
+					open>
 					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
 						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">
 							I tried to put too much into the same interaction
 						</h4>
-						<Icon name="chevron-right" class="size-4 shrink-0 transition-transform group-open:rotate-90" />
+						<Icon
+							name="chevron-right"
+							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+						/>
 					</summary>
 					<div class="pb-8">
 						<div class="grid gap-4 leading-relaxed">
@@ -71,10 +80,13 @@ import Icon from '../Icon.astro';
 						</div>
 					</div>
 				</details>
-				<details id="frequency" class="cubby-feature group border-neutral/15 scroll-mt-28 border-b">
+				<details id="frequency" class="cubby-feature group border-neutral/15 scroll-mt-28 border-b last:border-b-0">
 					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
 						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">More space for stuff I actually use</h4>
-						<Icon name="chevron-right" class="size-4 shrink-0 transition-transform group-open:rotate-90" />
+						<Icon
+							name="chevron-right"
+							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+						/>
 					</summary>
 					<div class="pb-8">
 						<div class="grid gap-4 leading-relaxed">
@@ -100,10 +112,15 @@ import Icon from '../Icon.astro';
 				<h3 class="border-neutral/30 border-t pt-6 pb-2 text-3xl leading-snug font-bold">
 					Where the data model stopped helping
 				</h3>
-				<details id="natural-capture" class="cubby-feature group border-neutral/15 scroll-mt-28 border-b">
+				<details
+					id="natural-capture"
+					class="cubby-feature group border-neutral/15 scroll-mt-28 border-b last:border-b-0">
 					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
 						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">Just wanted to write a note</h4>
-						<Icon name="chevron-right" class="size-4 shrink-0 transition-transform group-open:rotate-90" />
+						<Icon
+							name="chevron-right"
+							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+						/>
 					</summary>
 					<div class="pb-8">
 						<div class="grid gap-4 leading-relaxed">
@@ -136,12 +153,15 @@ import Icon from '../Icon.astro';
 						</a>
 					</div>
 				</details>
-				<details id="sleep-domain" class="cubby-feature group border-neutral/15 scroll-mt-28 border-b">
+				<details id="sleep-domain" class="cubby-feature group border-neutral/15 scroll-mt-28 border-b last:border-b-0">
 					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
 						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">
 							Sleepwalking needed somewhere of its own
 						</h4>
-						<Icon name="chevron-right" class="size-4 shrink-0 transition-transform group-open:rotate-90" />
+						<Icon
+							name="chevron-right"
+							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+						/>
 					</summary>
 					<div class="pb-8">
 						<div class="grid gap-4 leading-relaxed">
@@ -167,12 +187,15 @@ import Icon from '../Icon.astro';
 						</div>
 					</div>
 				</details>
-				<details id="stock-domain" class="cubby-feature group border-neutral/15 scroll-mt-28 border-b">
+				<details id="stock-domain" class="cubby-feature group border-neutral/15 scroll-mt-28 border-b last:border-b-0">
 					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
 						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">
 							Stock outgrew the task it started on
 						</h4>
-						<Icon name="chevron-right" class="size-4 shrink-0 transition-transform group-open:rotate-90" />
+						<Icon
+							name="chevron-right"
+							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+						/>
 					</summary>
 					<div class="pb-8">
 						<div class="grid gap-4 leading-relaxed">
@@ -198,12 +221,17 @@ import Icon from '../Icon.astro';
 						</a>
 					</div>
 				</details>
-				<details id="watch-for-removal" class="cubby-feature group border-neutral/15 scroll-mt-28 border-b">
+				<details
+					id="watch-for-removal"
+					class="cubby-feature group border-neutral/15 scroll-mt-28 border-b last:border-b-0">
 					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
 						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">
 							Symptoms on a task became a second illness log
 						</h4>
-						<Icon name="chevron-right" class="size-4 shrink-0 transition-transform group-open:rotate-90" />
+						<Icon
+							name="chevron-right"
+							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+						/>
 					</summary>
 					<div class="pb-8">
 						<div class="grid gap-4 leading-relaxed">
@@ -221,12 +249,15 @@ import Icon from '../Icon.astro';
 						</div>
 					</div>
 				</details>
-				<details id="task-grouping" class="cubby-feature group border-neutral/15 scroll-mt-28 border-b">
+				<details id="task-grouping" class="cubby-feature group border-neutral/15 scroll-mt-28 border-b last:border-b-0">
 					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
 						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">
 							Task headings had to help me decide what to do
 						</h4>
-						<Icon name="chevron-right" class="size-4 shrink-0 transition-transform group-open:rotate-90" />
+						<Icon
+							name="chevron-right"
+							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+						/>
 					</summary>
 					<div class="pb-8">
 						<div class="grid gap-4 leading-relaxed">
@@ -243,10 +274,13 @@ import Icon from '../Icon.astro';
 						</div>
 					</div>
 				</details>
-				<details id="timeline-role" class="cubby-feature group border-neutral/15 scroll-mt-28 border-b">
+				<details id="timeline-role" class="cubby-feature group border-neutral/15 scroll-mt-28 border-b last:border-b-0">
 					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
 						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">Timeline helped me get my bearings</h4>
-						<Icon name="chevron-right" class="size-4 shrink-0 transition-transform group-open:rotate-90" />
+						<Icon
+							name="chevron-right"
+							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+						/>
 					</summary>
 					<div class="pb-8">
 						<div class="grid gap-4 leading-relaxed">
@@ -267,10 +301,16 @@ import Icon from '../Icon.astro';
 						</div>
 					</div>
 				</details>
-				<details id="travel-removal" class="cubby-feature group border-neutral/15 scroll-mt-28 border-b">
+				<details
+					id="travel-removal"
+					class="cubby-feature group border-neutral/15 scroll-mt-28 border-b last:border-b-0"
+					open>
 					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
 						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">Travel had to go back out</h4>
-						<Icon name="chevron-right" class="size-4 shrink-0 transition-transform group-open:rotate-90" />
+						<Icon
+							name="chevron-right"
+							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+						/>
 					</summary>
 					<div class="pb-8">
 						<div class="grid gap-4 leading-relaxed">
@@ -297,12 +337,17 @@ import Icon from '../Icon.astro';
 				<h3 class="border-neutral/30 border-t pt-6 pb-2 text-3xl leading-snug font-bold">
 					Making room without making a mess
 				</h3>
-				<details id="surface-hierarchy" class="cubby-feature group border-neutral/15 scroll-mt-28 border-b">
+				<details
+					id="surface-hierarchy"
+					class="cubby-feature group border-neutral/15 scroll-mt-28 border-b last:border-b-0">
 					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
 						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">
 							Everything started to look like a card
 						</h4>
-						<Icon name="chevron-right" class="size-4 shrink-0 transition-transform group-open:rotate-90" />
+						<Icon
+							name="chevron-right"
+							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+						/>
 					</summary>
 					<div class="pb-8">
 						<div class="grid gap-4 leading-relaxed">
@@ -323,12 +368,17 @@ import Icon from '../Icon.astro';
 						</div>
 					</div>
 				</details>
-				<details id="responsive-layout" class="cubby-feature group border-neutral/15 scroll-mt-28 border-b">
+				<details
+					id="responsive-layout"
+					class="cubby-feature group border-neutral/15 scroll-mt-28 border-b last:border-b-0">
 					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
 						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">
 							Mobile needed a different arrangement
 						</h4>
-						<Icon name="chevron-right" class="size-4 shrink-0 transition-transform group-open:rotate-90" />
+						<Icon
+							name="chevron-right"
+							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+						/>
 					</summary>
 					<div class="pb-8">
 						<div class="grid gap-4 leading-relaxed">
@@ -345,12 +395,17 @@ import Icon from '../Icon.astro';
 						</div>
 					</div>
 				</details>
-				<details id="contextual-groups" class="cubby-feature group border-neutral/15 scroll-mt-28 border-b">
+				<details
+					id="contextual-groups"
+					class="cubby-feature group border-neutral/15 scroll-mt-28 border-b last:border-b-0">
 					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
 						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">
 							Household became a category for almost everything
 						</h4>
-						<Icon name="chevron-right" class="size-4 shrink-0 transition-transform group-open:rotate-90" />
+						<Icon
+							name="chevron-right"
+							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+						/>
 					</summary>
 					<div class="pb-8">
 						<div class="grid gap-4 leading-relaxed">
@@ -371,12 +426,17 @@ import Icon from '../Icon.astro';
 						</div>
 					</div>
 				</details>
-				<details id="clear-controls" class="cubby-feature group border-neutral/15 scroll-mt-28 border-b">
+				<details
+					id="clear-controls"
+					class="cubby-feature group border-neutral/15 scroll-mt-28 border-b last:border-b-0">
 					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
 						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">
 							Liked the dock until I kept misclicking it
 						</h4>
-						<Icon name="chevron-right" class="size-4 shrink-0 transition-transform group-open:rotate-90" />
+						<Icon
+							name="chevron-right"
+							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+						/>
 					</summary>
 					<div class="pb-8">
 						<div class="grid gap-4 leading-relaxed">
@@ -401,10 +461,15 @@ import Icon from '../Icon.astro';
 						</a>
 					</div>
 				</details>
-				<details id="recently-deleted" class="cubby-feature group border-neutral/15 scroll-mt-28 border-b">
+				<details
+					id="recently-deleted"
+					class="cubby-feature group border-neutral/15 scroll-mt-28 border-b last:border-b-0">
 					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
 						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">I never used Undo</h4>
-						<Icon name="chevron-right" class="size-4 shrink-0 transition-transform group-open:rotate-90" />
+						<Icon
+							name="chevron-right"
+							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+						/>
 					</summary>
 					<div class="pb-8">
 						<div class="grid gap-4 leading-relaxed">
@@ -426,12 +491,17 @@ import Icon from '../Icon.astro';
 				<h3 class="border-neutral/30 border-t pt-6 pb-2 text-3xl leading-snug font-bold">
 					How it felt after repeated use
 				</h3>
-				<details id="surface-colours" class="cubby-feature group border-neutral/15 scroll-mt-28 border-b">
+				<details
+					id="surface-colours"
+					class="cubby-feature group border-neutral/15 scroll-mt-28 border-b last:border-b-0">
 					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
 						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">
 							Colours matched in code but looked wrong together
 						</h4>
-						<Icon name="chevron-right" class="size-4 shrink-0 transition-transform group-open:rotate-90" />
+						<Icon
+							name="chevron-right"
+							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+						/>
 					</summary>
 					<div class="pb-8">
 						<div class="grid gap-4 leading-relaxed">
@@ -451,10 +521,15 @@ import Icon from '../Icon.astro';
 						</div>
 					</div>
 				</details>
-				<details id="repeated-feedback" class="cubby-feature group border-neutral/15 scroll-mt-28 border-b">
+				<details
+					id="repeated-feedback"
+					class="cubby-feature group border-neutral/15 scroll-mt-28 border-b last:border-b-0">
 					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
 						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">Small responses mattered alot</h4>
-						<Icon name="chevron-right" class="size-4 shrink-0 transition-transform group-open:rotate-90" />
+						<Icon
+							name="chevron-right"
+							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+						/>
 					</summary>
 					<div class="pb-8">
 						<div class="grid gap-4 leading-relaxed">
@@ -476,12 +551,15 @@ import Icon from '../Icon.astro';
 						</div>
 					</div>
 				</details>
-				<details id="motion-rules" class="cubby-feature group border-neutral/15 scroll-mt-28 border-b">
+				<details id="motion-rules" class="cubby-feature group border-neutral/15 scroll-mt-28 border-b last:border-b-0">
 					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
 						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">
 							Too many animations doing their own thing
 						</h4>
-						<Icon name="chevron-right" class="size-4 shrink-0 transition-transform group-open:rotate-90" />
+						<Icon
+							name="chevron-right"
+							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+						/>
 					</summary>
 					<div class="pb-8">
 						<div class="grid gap-4 leading-relaxed">
@@ -500,12 +578,17 @@ import Icon from '../Icon.astro';
 						</div>
 					</div>
 				</details>
-				<details id="quiet-feedback" class="cubby-feature group border-neutral/15 scroll-mt-28 border-b">
+				<details
+					id="quiet-feedback"
+					class="cubby-feature group border-neutral/15 scroll-mt-28 border-b last:border-b-0">
 					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
 						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">
 							Had to be more careful with the celebrations
 						</h4>
-						<Icon name="chevron-right" class="size-4 shrink-0 transition-transform group-open:rotate-90" />
+						<Icon
+							name="chevron-right"
+							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+						/>
 					</summary>
 					<div class="pb-8">
 						<div class="grid gap-4 leading-relaxed">
@@ -527,12 +610,18 @@ import Icon from '../Icon.astro';
 				<h3 class="border-neutral/30 border-t pt-6 pb-2 text-3xl leading-snug font-bold">
 					Someone else has to want to use it
 				</h3>
-				<details id="useful-to-others" class="cubby-feature group border-neutral/15 scroll-mt-28 border-b">
+				<details
+					id="useful-to-others"
+					class="cubby-feature group border-neutral/15 scroll-mt-28 border-b last:border-b-0"
+					open>
 					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
 						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">
 							My wife still says, “You can do it for me”
 						</h4>
-						<Icon name="chevron-right" class="size-4 shrink-0 transition-transform group-open:rotate-90" />
+						<Icon
+							name="chevron-right"
+							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+						/>
 					</summary>
 					<div class="pb-8">
 						<div class="grid gap-4 leading-relaxed">
@@ -561,6 +650,12 @@ import Icon from '../Icon.astro';
 <style>
 	.cubby-feature summary::-webkit-details-marker {
 		display: none;
+	}
+
+	.cubby-feature summary:focus-visible,
+	a:focus-visible {
+		outline: 2px solid var(--cubby-accent);
+		outline-offset: 4px;
 	}
 
 	.cubby-feature summary:hover h4 {
