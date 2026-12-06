@@ -8,7 +8,7 @@ import homeFlat from '$lib/screenshots/cubby/home-flat.webp';
 import homeCurrent from '$lib/screenshots/cubby/home-current.webp';
 
 // Historical provenance: Classic 5b483fdd, Bubbly 1d728caf, Flat ab713495.
-// Current uses Cubby main; 2dc9a4a0 is the first Needs You + desktop-tabs baseline.
+// Tabs 2dc9a4a0 is the first Needs You + desktop-tabs baseline; Cubby #2214 retired the tabs on 5 Dec 2026.
 const homeScreenshots = [
 	{
 		full: homeClassic,
@@ -27,8 +27,8 @@ const homeScreenshots = [
 	},
 	{
 		full: homeCurrent,
-		alt: 'Current Cubby desktop Home with Needs You cards and predictable category tabs.',
-		caption: 'Current — Needs You and category tabs',
+		alt: 'Tabbed Cubby desktop Home with Needs You cards and predictable category tabs.',
+		caption: 'Tabs — Needs You and predictable categories',
 	},
 ];
 ---
@@ -238,7 +238,7 @@ const homeScreenshots = [
 							approach was hard to ignore.
 						</p>
 						<p>
-							So desktop now starts with Needs You and puts the rest behind predictable category tabs. Mobile went a
+							So desktop started with Needs You and put the rest behind predictable category tabs. Mobile went a
 							different way again, with its own Today, Recent and Apps composition. That was the bigger change: stop
 							pretending the same Home just needed better breakpoints.
 						</p>
@@ -252,6 +252,11 @@ const homeScreenshots = [
 		<footer class="home-prose home-afterword mt-20 border-t pt-8 sm:mt-28 sm:pt-10">
 			<h3 class="min-w-0 text-2xl font-bold">Where it has landed for now</h3>
 			<div class="text-base-content/85 grid min-w-0 gap-4 leading-relaxed">
+				<p>
+					The desktop tabs didn't last. I hardly used any of them besides Overview, and the sidebar already went to the
+					same places. I tried Home without them first, then took them out, so desktop Home is now just Overview, with
+					what needs us and a message when we're all clear.
+				</p>
 				<p>
 					I still don't want a perfectly tidy Home if tidy means making the common things slower. That was why I kept
 					trying to make the one-stop dashboard work. But I also don't need every useful feature visible at once. Needs
