@@ -93,7 +93,7 @@ const groups = [
 				headline: 'What should I aim for today',
 				paragraphs: [
 					'At the gym I mostly went by whatever I remembered from the last session. On cable machines, that meant agar agar the position of the pin. I started logging weights, reps, rest times, and notes on failure or dropsets so I could check the previous set before the next one.',
-					"There's also a lock screen for sweaty hands around buttons mid-workout. A new personal record posts to the journal, so it shows up alongside the other things we've been doing.",
+					"There's also a lock screen for sweaty hands around buttons mid-workout. A new personal record posts to the Feed, so it shows up alongside the other things we've been doing.",
 				],
 			},
 			{
@@ -146,6 +146,7 @@ const groups = [
 				paragraphs: [
 					"Jobs started as a tally of the chores I did around the house, like laundry or fixing a loose cabinet hinge. I modelled it on delivery apps, where the driver takes a photo once a job is complete, so each chore gets a photo when it's finished.",
 					'It also turned out to be useful for recording the chores our kid did. Each job is credited to whoever did it, so when he sets the dinner table, it goes down as his.',
+					'Jobs only covered work that was already done, so I added Repairs for the things still waiting to be fixed. When one of us fixes something, it gets logged as a job too.',
 				],
 			},
 			{
@@ -162,7 +163,7 @@ const groups = [
 				headline: 'Before the last one runs out',
 				paragraphs: [
 					"Within a few weeks I forgot to buy NexGard Spectra and kibble for the dog, then my Pears soap and our toothpaste. Buying more at a time wasn't great either: NexGard isn't cheap, and a cupboard of spares can expire before we get through them.",
-					"Now each supply has an order point, and every few weeks a stocktake prompts one of us to note what's left against it. Soap and toothpaste can just be marked as running low, because counting them would be a chore. Anything below its order point stays on Home and in the morning message until someone marks it ordered.",
+					"Now each supply has an order point, and every few weeks a stocktake prompts one of us to note what's left against it. Soap and toothpaste can just be marked as running low, because counting them would be a chore. Anything down to its order point stays on Home and in the morning message until someone marks it on the way. If the day we expected it passes, Cubby asks whether it arrived.",
 				],
 			},
 			{
@@ -172,6 +173,7 @@ const groups = [
 				paragraphs: [
 					"I had a rough sense of supermarket prices, but wine promotions and my Just Wine Club subscription made comparisons harder. I started recording prices by item, shop, and promotion, with unit prices to make different pack sizes comparable. The useful part is knowing which price I'd buy at again.",
 					"For FairPrice, I import the invoice PDF so Cubby can match each line to an item I've already saved, even when the wording is in a different order. Just Wine Club was trickier because the invoice prices already have the 8% discount baked in and nothing marks which lines got it, so Cubby works it out from the bottle price and lets me choose whether to save what I paid or the shelf price.",
+					"For a paper receipt from Sheng Siong, Cubby can read a photo of it on its own server. It checks that the items add up to the printed subtotal, and if they don't, it asks for a better photo instead of saving a wrong price.",
 				],
 			},
 		],
@@ -228,7 +230,7 @@ const stack = [
 	{ role: 'Distribution', tools: 'Progressive Web App' },
 	{ role: 'Data', tools: 'PostgreSQL' },
 	{ role: 'Auth', tools: 'Stytch' },
-	{ role: 'AI', tools: 'OpenRouter' },
+	{ role: 'Receipt OCR', tools: 'PaddleOCR' },
 	{ role: 'Observability', tools: 'Grafana Cloud, PostHog, Uptime Kuma' },
 ];
 
@@ -329,13 +331,22 @@ const index: IndexItem[] = [
 							started with a towel reminder and kept adding things we needed. Now a household of four and a dog uses
 							Cubby.
 						</p>
-						<a
-							href="https://cubby.dev"
-							target="_blank"
-							rel="noopener"
-							class="cubby-visit hover:bg-base-100 mt-7 inline-flex items-center gap-2 border px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2">
-							Visit site <Icon name="external-link" class="size-[1.1em]" />
-						</a>
+						<div class="mt-7 flex flex-wrap gap-3">
+							<a
+								href="https://cubby.day"
+								target="_blank"
+								rel="noopener"
+								class="cubby-visit hover:bg-base-100 inline-flex items-center gap-2 border px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2">
+								Visit site <Icon name="external-link" class="size-[1.1em]" />
+							</a>
+							<a
+								href="https://cubby.day/demo"
+								target="_blank"
+								rel="noopener"
+								class="cubby-visit hover:bg-base-100 inline-flex items-center gap-2 border px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2">
+								Try the demo <Icon name="external-link" class="size-[1.1em]" />
+							</a>
+						</div>
 						<p class="text-base-content/55 mt-5 text-sm">
 							<span class="sr-only">Built with </span>
 							{heroStack}
@@ -400,7 +411,7 @@ const index: IndexItem[] = [
 							</p>
 							<p>
 								Home puts frequent actions and today's information within reach. Each feature keeps the detail it needs,
-								while a shared recap brings the records back together.
+								while a shared Feed brings the records back together.
 							</p>
 							<p>
 								I keep changing it as I use it. Sometimes I've made a common action too troublesome, and sometimes a
@@ -518,12 +529,12 @@ const index: IndexItem[] = [
 							<button
 								type="button"
 								data-gallery-open="0"
-								data-gallery-caption="Journal recap"
+								data-gallery-caption="Recap"
 								class="group border-neutral/20 hover:border-neutral/45 relative block w-full cursor-pointer overflow-hidden border transition-colors"
-								aria-label="Open full-size screenshot: Journal recap">
+								aria-label="Open full-size screenshot: Recap">
 								<Image
 									src={journalRecap}
-									alt="Cubby journal recap"
+									alt="Cubby recap"
 									width={230}
 									densities={[1, 2, 3]}
 									loading="lazy"
@@ -538,14 +549,19 @@ const index: IndexItem[] = [
 							</button>
 							<ScreenshotDialog
 								id="cubby-recap"
-								images={[{ full: journalRecap, alt: 'Cubby journal recap', caption: 'Journal recap' }]}
+								images={[{ full: journalRecap, alt: 'Cubby recap', caption: 'Recap' }]}
 							/>
 						</div>
 						<div class="sm:pt-2">
 							<h2 class="text-2xl font-bold lg:text-3xl">Looking back at the week</h2>
 							<p class="text-base-content/85 mt-4 max-w-md leading-relaxed">
-								The separate trackers feed a weekly and monthly recap. Meals, workouts, and family moments can be read
-								together, which gives us a reason to come back to what we logged.
+								The separate trackers feed a weekly and monthly recap, where meals, workouts, and family moments can be
+								read together.
+							</p>
+							<p class="text-base-content/85 mt-4 max-w-md leading-relaxed">
+								For the everyday version, I turned the Journal into a Feed, modelled on Instagram. We can heart and
+								comment on each other's moments, with the week's logs kept quieter in between and older photos coming
+								back as memories.
 							</p>
 						</div>
 					</div>
@@ -574,6 +590,10 @@ const index: IndexItem[] = [
 							Sentry used to be in here too, but it slowed builds more than it was worth, so I took it out. Grafana
 							handles the alerts that go to Discord and Telegram, while a self-hosted GitHub Actions runner checks the
 							web app and API before changes ship.
+						</p>
+						<p class="text-base-content/55 mt-4 max-w-md text-sm leading-relaxed">
+							OpenRouter went too. It read receipt screenshots and school notices, but we never used either, so I
+							removed both along with the AI model behind them.
 						</p>
 					</div>
 					<details class="cubby-feature group border-neutral/20 mt-10 max-w-3xl border-t pt-5">
