@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
-import CubbyStory from './CubbyStory.astro';
 import CubbyHomeEvolution from './CubbyHomeEvolution.astro';
 import CubbyDecisions from './CubbyDecisions.astro';
 import CubbyIndex, { type IndexItem } from './CubbyIndex.astro';
@@ -39,8 +38,9 @@ const groups = [
 				alt: 'Cubby tasks',
 				headline: 'When did I last do this?',
 				paragraphs: [
-					"I started with towels because I kept forgetting when I'd last washed them. A dated log was enough for that, but my kid's nasal spray needed more care. The routine changed from daily to every two days, then three, while we also tried to track congestion. Our few Telegram messages left us with very little to tell the doctor.",
+					"I started with towels because my wife kept telling me mine weren't washed, and I wanted something to remind me. A dated log was enough for that, but my kid's nasal spray needed more care. The routine changed from daily to every two days, then three, while we also tried to track congestion. Our few Telegram messages left us with very little to tell the doctor, and sometimes I'd dig through maybe three months of them just to see when we'd opened the new bottle.",
 					'Each entry now keeps the interval that applied when we logged it. Changing the routine leaves that history intact, so I can look back and see what we were doing at the time.',
+					'His tongue spray came with its own waiting times, so logging it starts a timer. When the alert rings, our kid knows he can open his mouth, and a later one tells him when he can eat or drink.',
 				],
 			},
 			{
@@ -328,8 +328,8 @@ const index: IndexItem[] = [
 						</h1>
 						<p class="text-base-content/80 mt-6 max-w-2xl text-lg leading-relaxed">
 							We kept medicine timings and class schedules in Telegram, and washing routines mostly in our heads. I
-							started with a towel reminder and kept adding things we needed. Now a household of four and a dog uses
-							Cubby.
+							started with a towel reminder and kept adding things we needed. Now my wife, our kid and I use Cubby, and
+							the dog has records in it too.
 						</p>
 						<div class="mt-7 flex flex-wrap gap-3">
 							<a
@@ -556,18 +556,15 @@ const index: IndexItem[] = [
 							<h2 class="text-2xl font-bold lg:text-3xl">Looking back at the week</h2>
 							<p class="text-base-content/85 mt-4 max-w-md leading-relaxed">
 								The separate trackers feed a weekly and monthly recap, where meals, workouts, and family moments can be
-								read together.
+								read together. We didn't end up using the recap, or the Journal.
 							</p>
 							<p class="text-base-content/85 mt-4 max-w-md leading-relaxed">
-								For the everyday version, I turned the Journal into a Feed, modelled on Instagram. We can heart and
-								comment on each other's moments, with the week's logs kept quieter in between and older photos coming
-								back as memories.
+								I've since turned the Journal into a Feed, modelled on Instagram. We can heart and comment on each
+								other's moments, with the week's logs kept quieter in between and older photos coming back as memories.
 							</p>
 						</div>
 					</div>
 				</section>
-
-				<CubbyStory section="timeline" />
 			</section>
 
 			<section id="built-with" aria-labelledby="built-with-title" class="border-neutral/15 scroll-mt-20 border-t">
