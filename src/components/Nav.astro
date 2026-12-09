@@ -109,8 +109,6 @@ const mobileLinks = links.slice(0, 5);
 </div>
 
 <script>
-	import { waapi } from 'animejs/waapi';
-
 	type NavTone = 'light' | 'dark';
 	type HomeTone = 'day' | 'night';
 	const toneProperties = ['--nav-surface', '--nav-overlay', '--nav-ink', '--nav-muted', '--nav-rule'] as const;
@@ -128,6 +126,13 @@ const mobileLinks = links.slice(0, 5);
 	);
 	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	const canAnimateTone = trackedRoots.length > 0 && !reducedMotion && 'registerProperty' in CSS;
+	const toneTiming: KeyframeAnimationOptions = {
+		duration: 220,
+		easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+		fill: 'both',
+	};
+	// `finished` rejects when a newer tone change cancels the animation; that is expected.
+	const ignoreCancel = () => undefined;
 
 	if (canAnimateTone) {
 		for (const property of [...toneProperties, ...homeToneProperties]) {
@@ -148,8 +153,8 @@ const mobileLinks = links.slice(0, 5);
 		const homeRoot = nightStart ? document.querySelector<HTMLElement>('main') : null;
 		const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
 		let frame: number | undefined;
-		let toneAnimation: ReturnType<typeof waapi.animate> | undefined;
-		let homeToneAnimation: ReturnType<typeof waapi.animate> | undefined;
+		let toneAnimation: Animation | undefined;
+		let homeToneAnimation: Animation | undefined;
 		let toneAnimationVersion = 0;
 		let homeToneAnimationVersion = 0;
 		let toneInitialized = false;
@@ -259,22 +264,26 @@ const mobileLinks = links.slice(0, 5);
 			const version = ++toneAnimationVersion;
 			root.dataset.navTone = tone;
 
-			const animation = waapi.animate(root, {
-				'--nav-surface': [current['--nav-surface'], `var(--nav-${palette}-surface)`],
-				'--nav-overlay': [current['--nav-overlay'], `var(--nav-${palette}-overlay)`],
-				'--nav-ink': [current['--nav-ink'], `var(--nav-${palette}-ink)`],
-				'--nav-muted': [current['--nav-muted'], `var(--nav-${palette}-muted)`],
-				'--nav-rule': [current['--nav-rule'], `var(--nav-${palette}-rule)`],
-				duration: 220,
-				ease: 'cubic-bezier(0.16, 1, 0.3, 1)',
-			});
+			const animation = root.animate(
+				[
+					current,
+					{
+						'--nav-surface': `var(--nav-${palette}-surface)`,
+						'--nav-overlay': `var(--nav-${palette}-overlay)`,
+						'--nav-ink': `var(--nav-${palette}-ink)`,
+						'--nav-muted': `var(--nav-${palette}-muted)`,
+						'--nav-rule': `var(--nav-${palette}-rule)`,
+					},
+				],
+				toneTiming,
+			);
 			toneAnimation = animation;
 
-			void animation.then(() => {
+			void animation.finished.then(() => {
 				if (version !== toneAnimationVersion) return;
 				animation.cancel();
 				toneAnimation = undefined;
-			});
+			}, ignoreCancel);
 		};
 
 		const applyHomeTone = (tone: HomeTone) => {
@@ -294,24 +303,16 @@ const mobileLinks = links.slice(0, 5);
 			const current = readHomeTone();
 			homeToneAnimation?.cancel();
 			const version = ++homeToneAnimationVersion;
-			const animation = waapi.animate(homeRoot, {
-				'--home-surface': [current['--home-surface'], palette['--home-surface']],
-				'--home-card': [current['--home-card'], palette['--home-card']],
-				'--home-content': [current['--home-content'], palette['--home-content']],
-				'--home-muted': [current['--home-muted'], palette['--home-muted']],
-				'--home-overlay': [current['--home-overlay'], palette['--home-overlay']],
-				duration: 220,
-				ease: 'cubic-bezier(0.16, 1, 0.3, 1)',
-			});
+			const animation = homeRoot.animate([current, palette], toneTiming);
 			homeToneAnimation = animation;
 			applyNavTone(navTone);
 
-			void animation.then(() => {
+			void animation.finished.then(() => {
 				if (version !== homeToneAnimationVersion) return;
 				animation.cancel();
 				homeToneAnimation = undefined;
 				setHomePalette(palette);
-			});
+			}, ignoreCancel);
 		};
 
 		const syncHomeTone = () => {
