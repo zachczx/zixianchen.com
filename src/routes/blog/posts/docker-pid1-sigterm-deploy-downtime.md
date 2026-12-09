@@ -1,6 +1,6 @@
 ---
 title: 'My API Kept Going Down on Deploy Because a Python Container Ignored SIGTERM'
-description: 'Coolify deploys were leaving my API unreachable for up to a minute because of a 30 second health check interval and a Python sidecar running as PID 1 that ignored SIGTERM.'
+description: 'Coolify deploys kept my API down for a min because of a 30s health check interval and a Python sidecar running as PID 1 that ignored SIGTERM.'
 date: '2026-12-09'
 date_updated: ''
 category: 'Systems'
