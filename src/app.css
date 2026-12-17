@@ -90,6 +90,8 @@
 	--color-border: color-mix(in oklab, var(--color-base-content) 18%, transparent);
 	--color-input: color-mix(in oklab, var(--color-base-content) 18%, transparent);
 	--color-ring: color-mix(in oklab, var(--color-base-content) 70%, transparent);
+	/* Focus outline: dark on light surfaces; the base layer switches it to the accent on dark ones. */
+	--color-focus: var(--color-neutral);
 
 	--drop-shadow-glow: 0 0px 20px rgba(255, 255, 255, 0.95), 0 0px 65px rgba(255, 255, 255, 0.2);
 	--drop-shadow-red-glow: 0 0px 20px rgba(0, 0, 0, 0.95), 0 0px 65px rgba(0, 0, 0, 0.2);
@@ -145,6 +147,18 @@
 		--blog-night-muted: oklch(48% 0.025 270);
 		--blog-night-rule: oklch(82% 0.025 82);
 		--blog-night-accent: oklch(57% 0.1 66);
+	}
+
+	[data-nav-tone='dark'],
+	[data-nav-tone-section='dark'],
+	main[data-home-tone='night'],
+	.blog-shell[data-theme='dark'] {
+		--color-focus: var(--color-accent);
+	}
+
+	/* The Night section is still painted in Day colors until the homepage tone flips. */
+	main[data-home-tone='day'] [data-nav-tone-section='dark'] {
+		--color-focus: var(--color-neutral);
 	}
 
 	html,
