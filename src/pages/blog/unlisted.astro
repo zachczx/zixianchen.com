@@ -47,7 +47,7 @@ const posts = (await getCollection('blog', ({ data }) => data.published && data.
 				<a
 					href={`/blog/${post.slug}`}
 					class:list={[
-						'group border-base-content/10 hover:bg-base-content/[0.03] focus-visible:outline-accent block px-4 py-6 transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] lg:px-6',
+						'group border-base-content/10 hover:bg-base-content/[0.03] focus-visible:outline-focus block px-4 py-6 transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] lg:px-6',
 						{ 'border-t': index > 0 },
 					]}>
 					<article class="grid gap-2">

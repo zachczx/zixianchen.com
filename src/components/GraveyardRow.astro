@@ -23,7 +23,7 @@ const { slug, name, subtitle, stack, lineage, caseStudy } = Astro.props;
 		{caseStudy ? (
 			<a
 				href={`/projects/${slug}`}
-				class="focus-visible:outline-accent text-night-content/75 hover:text-night-content decoration-accent inline-flex items-center gap-1 font-mono underline-offset-4 transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-offset-2">
+				class="focus-visible:outline-focus text-night-content/75 hover:text-night-content decoration-accent inline-flex items-center gap-1 font-mono underline-offset-4 transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-offset-2">
 				Read case study<span class="sr-only">: {name}</span>
 				<Icon name="chevron-right" class="size-3.5" />
 			</a>
