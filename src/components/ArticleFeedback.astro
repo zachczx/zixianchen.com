@@ -48,32 +48,32 @@ const { path, title } = Astro.props;
 </section>
 <style>
 	.article-feedback {
-		border-color: var(--blog-night-rule);
-		color: var(--blog-night-text);
+		border-color: var(--blog-rule);
+		color: var(--color-base-content);
 	}
 	.feedback-choice span,
 	textarea {
-		border-color: var(--blog-night-muted);
-		background: var(--blog-night-surface);
+		border-color: var(--blog-muted);
+		background: var(--color-base-100);
 	}
 	.feedback-choice:hover span {
-		border-color: var(--blog-night-accent);
-		background: var(--blog-night-surface-hover);
+		border-color: var(--blog-accent);
+		background: var(--blog-surface-hover);
 	}
 	.feedback-choice input:checked + span {
-		border-color: var(--blog-night-accent);
-		color: var(--blog-night-accent);
-		box-shadow: inset 0 0 0 1px var(--blog-night-accent);
+		border-color: var(--blog-accent);
+		color: var(--blog-accent);
+		box-shadow: inset 0 0 0 1px var(--blog-accent);
 	}
 	.feedback-choice input:focus-visible + span,
 	textarea:focus-visible,
 	button:focus-visible {
-		outline: 2px solid var(--blog-night-accent);
+		outline: 2px solid var(--blog-accent);
 		outline-offset: 3px;
 	}
 	textarea {
 		color: inherit;
-		caret-color: var(--blog-night-accent);
+		caret-color: var(--blog-accent);
 	}
 	.feedback-submit {
 		background: #ffd65a;
@@ -88,6 +88,6 @@ const { path, title } = Astro.props;
 		cursor: not-allowed;
 	}
 	.feedback-hint {
-		color: var(--blog-night-muted);
+		color: var(--blog-muted);
 	}
 </style>

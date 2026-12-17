@@ -107,7 +107,7 @@ const structuredData = [
 		<div class="px-5 pb-3 sm:px-6 xl:px-14">
 			<a
 				href="/blog"
-				class="text-base-content/50 hover:text-base-content font-mono text-sm tracking-tight transition-colors">
+				class="text-base-content/65 hover:text-base-content font-mono text-sm tracking-tight transition-colors">
 				[back to main]
 			</a>
 		</div>
@@ -115,7 +115,7 @@ const structuredData = [
 			{post.data.title}
 		</h1>
 		<p class="article-dek px-5 pt-4 text-base leading-relaxed sm:px-6 sm:text-lg xl:px-14">{post.data.description}</p>
-		<div class="text-base-content/50 mt-3 px-5 font-mono text-sm tracking-tight sm:px-6 xl:px-14">
+		<div class="text-base-content/65 mt-3 px-5 font-mono text-sm tracking-tight sm:px-6 xl:px-14">
 			<div class="flex flex-wrap items-baseline gap-x-1.5">
 				<span class="uppercase">{dayjs(post.data.date).format('D MMM YYYY')}</span>
 				{post.data.date_updated && (
@@ -184,7 +184,7 @@ const structuredData = [
 				class="border-base-content/10 mt-8 border-y px-5 py-6 sm:px-6 xl:px-14">
 				<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
 					<h2 class="text-xl font-bold">{series.title}</h2>
-					<span class="text-base-content/50 font-mono text-sm">
+					<span class="text-base-content/65 font-mono text-sm">
 						Part {series.position} of {series.total}
 					</span>
 				</div>
@@ -262,13 +262,13 @@ const structuredData = [
 
 	.article-dek {
 		max-width: 44rem;
-		color: var(--blog-night-muted);
+		color: var(--blog-muted);
 		text-wrap: pretty;
 	}
 
 	article.blog-prose :global(h2) {
 		margin-top: 2.75rem;
-		border-top: 1px solid var(--blog-night-rule);
+		border-top: 1px solid var(--blog-rule);
 		padding-top: 1rem;
 		letter-spacing: -0.015em;
 		text-wrap: pretty;
@@ -298,8 +298,8 @@ const structuredData = [
 	}
 
 	article.blog-prose :global(blockquote) {
-		border-color: var(--blog-night-accent);
-		background: color-mix(in oklab, var(--blog-night-surface) 72%, transparent);
+		border-color: var(--blog-accent);
+		background: color-mix(in oklab, var(--color-base-100) 72%, transparent);
 		padding-block: 0.75rem;
 		padding-inline-end: 1rem;
 	}
