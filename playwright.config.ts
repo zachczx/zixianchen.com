@@ -8,7 +8,8 @@ export default defineConfig({
 	reporter: 'list',
 	outputDir: '.tmp/feedback-tests/results',
 	// PostHog intentionally filters HeadlessChrome events; use the normal desktop profile.
-	use: { ...devices['Desktop Chrome'], baseURL: 'http://127.0.0.1:6174' },
+	// The blog follows the system theme; start dark so each test has a known baseline.
+	use: { ...devices['Desktop Chrome'], baseURL: 'http://127.0.0.1:6174', colorScheme: 'dark' },
 	webServer: {
 		command: 'node scripts/feedback-dev.mjs',
 		url: 'http://127.0.0.1:6174',
