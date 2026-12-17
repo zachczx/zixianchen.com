@@ -118,35 +118,25 @@
 		scrollbar-gutter: stable;
 	}
 
-	/* Hallmark · genre: editorial · tone: muted Night · anchor: warm amber
-	 * macrostructure: existing index + long document · pre-emit critique: P5 H4 E5 S5 R5 V5
-	 * contrast: pass (40–41) · mobile: pass (34, 49–57) · tokens: pass (48)
+	/* Blog: the site's own Day/Night surfaces with one amber accent. The [data-theme] attribute keeps
+	 * these ahead of daisyUI's theme rules, which set the same custom properties on the same element.
 	 */
-	.blog-shell {
-		--blog-night-background: oklch(17% 0.012 270);
-		--blog-night-surface: oklch(20.5% 0.014 270);
-		--blog-night-surface-hover: oklch(23% 0.016 270);
-		--blog-night-text: oklch(91% 0.009 82);
-		--blog-night-muted: oklch(66% 0.018 78);
-		--blog-night-rule: oklch(33% 0.018 270);
-		--blog-night-accent: oklch(76% 0.075 78);
+	.blog-shell[data-theme] {
+		--blog-accent: oklch(76% 0.075 78);
+		--blog-muted: color-mix(in oklab, var(--color-base-content) 68%, transparent);
+		--blog-rule: color-mix(in oklab, var(--color-base-content) 18%, transparent);
+		--blog-surface-hover: color-mix(in oklab, var(--color-base-content) 7%, var(--color-base-200));
 
-		--color-base-100: var(--blog-night-surface);
-		--color-base-200: var(--blog-night-background);
-		--color-base-300: var(--blog-night-surface-hover);
-		--color-base-content: var(--blog-night-text);
-		--color-accent: var(--blog-night-accent);
-		--color-ring: var(--blog-night-accent);
+		--color-base-300: var(--blog-surface-hover);
+		--color-accent: var(--blog-accent);
+		--color-accent-foreground: var(--color-neutral);
+		--color-ring: var(--blog-accent);
 	}
 
+	/* Darker in light mode so amber text and the filter chip keep readable contrast. */
 	.blog-shell[data-theme='light'] {
-		--blog-night-background: oklch(96% 0.01 82);
-		--blog-night-surface: oklch(98.5% 0.007 82);
-		--blog-night-surface-hover: oklch(93.5% 0.017 82);
-		--blog-night-text: oklch(27% 0.018 270);
-		--blog-night-muted: oklch(48% 0.025 270);
-		--blog-night-rule: oklch(82% 0.025 82);
-		--blog-night-accent: oklch(57% 0.1 66);
+		--blog-accent: oklch(49% 0.1 66);
+		--color-accent-foreground: white;
 	}
 
 	[data-nav-tone='dark'],
@@ -204,6 +194,11 @@
 	[data-theme='dark'] code:not(:has(> span)) {
 		color: #ff8f6b !important;
 		background-color: rgba(249, 56, 39, 0.16) !important;
+	}
+
+	.blog-shell[data-theme] code:not(:has(> span)) {
+		color: var(--color-base-content) !important;
+		background-color: color-mix(in oklab, var(--blog-accent) 18%, transparent) !important;
 	}
 
 	/* Force a classic, always-visible horizontal scrollbar on code blocks so it

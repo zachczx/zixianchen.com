@@ -25,7 +25,7 @@ const filters = [
 
 <div data-blog-index data-total-posts={posts.length}>
 	<header class="border-base-content/10 border-b px-4 pt-2 pb-8 lg:px-6">
-		<div data-blog-status class="text-base-content/60 font-mono text-sm" aria-live="polite">
+		<div data-blog-status class="text-base-content/65 font-mono text-sm" aria-live="polite">
 			{posts.length} listed posts
 		</div>
 		<h1 class="text-base-content mt-3 text-3xl font-black sm:text-4xl">Notes, fixes, and stray thoughts</h1>
@@ -70,7 +70,7 @@ const filters = [
 					class:list={[
 						'focus-visible:outline-focus inline-flex min-h-11 cursor-pointer items-center gap-2 rounded px-3 font-mono text-sm transition-[background-color,color] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2',
 						index === 0
-							? 'bg-accent text-neutral'
+							? 'bg-accent text-accent-foreground'
 							: 'text-base-content/65 hover:bg-base-content/[0.06] hover:text-base-content',
 					]}>
 					<span>{filter.label}</span>
@@ -78,7 +78,7 @@ const filters = [
 						data-filter-count
 						class:list={[
 							'min-w-5 rounded-sm px-1.5 py-0.5 text-center text-xs leading-none tabular-nums transition-[background-color,color] duration-150 ease-out',
-							index === 0 ? 'bg-neutral/15 text-neutral/80' : 'bg-accent/20 text-base-content/75',
+							index === 0 ? 'bg-accent-foreground/15 text-accent-foreground' : 'bg-accent/20 text-base-content/75',
 						]}>
 						{filter.count}
 					</span>
@@ -112,7 +112,7 @@ const filters = [
 							{post.description && (
 								<p class="text-base-content/70 max-w-2xl text-sm leading-relaxed sm:text-base">{post.description}</p>
 							)}
-							<div class="text-base-content/50 flex flex-wrap items-center gap-x-1.5 font-mono text-sm">
+							<div class="text-base-content/65 flex flex-wrap items-center gap-x-1.5 font-mono text-sm">
 								{post.category && (
 									<>
 										<span>{post.category}</span>
@@ -135,7 +135,7 @@ const filters = [
 									</>
 								)}
 							</div>
-							<div class="text-base-content/50 flex flex-wrap gap-x-1.5 font-mono text-sm">
+							<div class="text-base-content/65 flex flex-wrap gap-x-1.5 font-mono text-sm">
 								{post.tags.map((tag, tagIndex) => (
 									<>
 										{tagIndex > 0 && <span class="text-base-content/30">/</span>}
@@ -214,13 +214,13 @@ const filters = [
 				const active = (button.dataset.category ?? '') === activeCategory;
 				button.setAttribute('aria-pressed', String(active));
 				button.classList.toggle('bg-accent', active);
-				button.classList.toggle('text-neutral', active);
+				button.classList.toggle('text-accent-foreground', active);
 				button.classList.toggle('text-base-content/65', !active);
 				button.classList.toggle('hover:bg-base-content/[0.06]', !active);
 				button.classList.toggle('hover:text-base-content', !active);
 				const count = button.querySelector<HTMLElement>('[data-filter-count]');
-				count?.classList.toggle('bg-neutral/15', active);
-				count?.classList.toggle('text-neutral/80', active);
+				count?.classList.toggle('bg-accent-foreground/15', active);
+				count?.classList.toggle('text-accent-foreground', active);
 				count?.classList.toggle('bg-accent/20', !active);
 				count?.classList.toggle('text-base-content/75', !active);
 			}
@@ -295,9 +295,9 @@ const filters = [
 						date ? `<span class="uppercase">${escapeHtml(formatDate(date))}</span>` : '',
 					].join('');
 					const tags = result.meta.tags
-						? `<div class="text-base-content/50 font-mono text-sm">${escapeHtml(result.meta.tags)}</div>`
+						? `<div class="text-base-content/65 font-mono text-sm">${escapeHtml(result.meta.tags)}</div>`
 						: '';
-					return `<a data-search-result href="${escapeHtml(result.url)}" class="group border-base-content/10 hover:bg-base-content/[0.03] focus-visible:outline-focus block px-4 py-6 transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] lg:px-6${index > 0 ? ' border-t' : ''}"><article class="grid gap-2"><h2 class="text-xl font-bold sm:text-2xl"><span class="decoration-accent decoration-2 underline-offset-4 group-hover:underline group-focus-within:underline"><span data-post-number class="text-base-content/55 font-mono text-[0.85em]">${index + 1}.</span>${escapeHtml(result.meta.title ?? '')}</span></h2><p class="search-excerpt text-base-content/70 max-w-2xl text-sm leading-relaxed sm:text-base">${result.excerpt}</p><div class="text-base-content/50 flex flex-wrap items-center gap-x-1.5 font-mono text-sm">${meta}</div>${tags}</article></a>`;
+					return `<a data-search-result href="${escapeHtml(result.url)}" class="group border-base-content/10 hover:bg-base-content/[0.03] focus-visible:outline-focus block px-4 py-6 transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] lg:px-6${index > 0 ? ' border-t' : ''}"><article class="grid gap-2"><h2 class="text-xl font-bold sm:text-2xl"><span class="decoration-accent decoration-2 underline-offset-4 group-hover:underline group-focus-within:underline"><span data-post-number class="text-base-content/55 font-mono text-[0.85em]">${index + 1}.</span>${escapeHtml(result.meta.title ?? '')}</span></h2><p class="search-excerpt text-base-content/70 max-w-2xl text-sm leading-relaxed sm:text-base">${result.excerpt}</p><div class="text-base-content/65 flex flex-wrap items-center gap-x-1.5 font-mono text-sm">${meta}</div>${tags}</article></a>`;
 				})
 				.join('');
 		};
@@ -386,7 +386,7 @@ const filters = [
 
 <style>
 	[data-blog-index] header {
-		border-color: var(--blog-night-rule);
+		border-color: var(--blog-rule);
 	}
 
 	[data-blog-index] h1 {
@@ -399,7 +399,7 @@ const filters = [
 	/* Search results are rendered by the script, so they never get Astro's scoping attribute. */
 	[data-blog-post],
 	[data-search-results] :global([data-search-result]) {
-		border-color: var(--blog-night-rule);
+		border-color: var(--blog-rule);
 	}
 
 	[data-blog-post] h2,
@@ -410,18 +410,18 @@ const filters = [
 
 	[data-blog-post] [data-post-number],
 	[data-search-results] :global([data-post-number]) {
-		color: var(--blog-night-accent);
+		color: var(--blog-accent);
 	}
 
 	[data-blog-search] {
-		border-color: var(--blog-night-rule);
-		background: var(--blog-night-surface);
+		border-color: var(--blog-rule);
+		background: var(--color-base-100);
 	}
 
 	@media (hover: hover) and (pointer: fine) {
 		[data-blog-post]:hover,
 		[data-search-results] :global([data-search-result]:hover) {
-			background: color-mix(in oklab, var(--blog-night-surface-hover) 54%, transparent);
+			background: color-mix(in oklab, var(--blog-surface-hover) 54%, transparent);
 		}
 	}
 
@@ -432,8 +432,8 @@ const filters = [
 	}
 
 	[data-search-results] :global(.search-excerpt mark) {
-		background: color-mix(in oklab, var(--color-accent) 55%, transparent);
-		color: var(--color-neutral);
+		background: color-mix(in oklab, var(--color-accent) 30%, transparent);
+		color: inherit;
 		font-weight: 700;
 	}
 
