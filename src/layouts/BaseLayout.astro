@@ -13,6 +13,7 @@ interface Props {
 	modifiedTime?: string;
 	structuredData?: Record<string, unknown> | Record<string, unknown>[];
 	theme?: 'light' | 'dark';
+	analytics?: boolean;
 }
 
 const {
@@ -27,6 +28,7 @@ const {
 	modifiedTime,
 	structuredData,
 	theme = 'light',
+	analytics = true,
 } = Astro.props;
 
 const origin = 'https://zixianchen.com';
@@ -88,12 +90,14 @@ const jsonLd = resolvedStructuredData ? JSON.stringify(resolvedStructuredData).r
 		{type === 'article' && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
 		{jsonLd && <script is:inline type="application/ld+json" set:html={jsonLd} />}
 
-		<script
-			is:inline
-			defer
-			src="https://u.zixianchen.com/x.js"
-			data-domains="zixianchen.com,www.zixianchen.com"
-			data-website-id="ef19138a-9e91-439e-a8d3-f680bf424ab7"></script>
+		{analytics && (
+			<script
+				is:inline
+				defer
+				src="https://u.zixianchen.com/x.js"
+				data-domains="zixianchen.com,www.zixianchen.com"
+				data-website-id="ef19138a-9e91-439e-a8d3-f680bf424ab7"></script>
+		)}
 		<slot name="head" />
 	</head>
 	<body>
