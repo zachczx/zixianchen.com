@@ -8,6 +8,7 @@ import Icon from '../components/Icon.astro';
 import Nav from '../components/Nav.astro';
 import WebsiteFooter from '../components/WebsiteFooter.astro';
 import Projects from '../components/Projects.astro';
+import Graveyard from '../components/Graveyard.astro';
 import Moon from '$lib/assets/luke-stackpoole-TRXSkmJb40c-unsplash.webp';
 import CrayonPortrait from '$lib/assets/crayon-drawing.webp';
 import { getJobsWithTenure } from '../routes/jobs';
@@ -56,25 +57,22 @@ const posts = (await getCollection('blog', ({ data }) => data.published && data.
 			</div>
 		</header>
 
-		<section
-			id="about"
-			aria-labelledby="about-heading"
-			class="navItem bg-base-200 grid w-full justify-items-center px-4 py-20 lg:py-32">
-			<div class="border-base-content/15 bg-base-100 w-full max-w-3xl border">
-				<div class="border-base-content/15 flex items-baseline justify-between border-b px-6 py-5 sm:px-8">
-					<h2 id="about-heading" class="text-2xl font-bold tracking-tight lg:text-3xl">
+		<section id="about" aria-labelledby="about-heading" class="navItem bg-base-200 w-full py-20 lg:py-32">
+			<div class="home-grid">
+				<div class="grid content-start gap-6">
+					<h2 id="about-heading" class="text-3xl font-bold tracking-tight lg:text-4xl">
 						Interests
 					</h2>
+					<Image
+						src={CrayonPortrait}
+						alt="Crayon portrait of Zixian"
+						width={360}
+						densities={[1, 2]}
+						class="border-base-content/15 h-auto w-40 border sm:w-56 lg:w-full"
+					/>
 				</div>
-				<div class="sm:flex">
-					<div class="border-base-content/10 border-b px-4 py-4">
-						<Image
-							src={CrayonPortrait}
-							alt="Crayon portrait of Zixian"
-							class="border-base-content/15 w-32 border sm:w-96"
-						/>
-					</div>
-					<dl class="divide-base-content/10 divide-y px-4">
+				<div>
+					<dl class="border-base-content/15 divide-base-content/10 divide-y border-t lg:mt-2">
 						<div class="grid gap-x-8 gap-y-1.5 py-4">
 							<dt class="text-muted-foreground text-xs tracking-[0.18em] uppercase sm:pt-1">Stack</dt>
 							<dd class="text-base-content/80 text-sm leading-relaxed lg:text-base">
@@ -106,11 +104,9 @@ const posts = (await getCollection('blog', ({ data }) => data.published && data.
 			</div>
 		</section>
 
-		<section
-			aria-labelledby="jobs"
-			class="navItem bg-base-200 grid min-h-dvh w-full justify-items-center px-4 py-20 lg:py-28">
-			<div class="grid w-full max-w-250 content-start gap-y-12 lg:gap-y-24">
-				<div class="justify-self-start">
+		<section aria-labelledby="jobs" class="navItem bg-base-200 w-full py-20 lg:py-28">
+			<div class="home-grid">
+				<div>
 					<h2 id="jobs" class="text-5xl font-extrabold sm:text-6xl lg:text-9xl">
 						Day
 					</h2>
@@ -130,9 +126,9 @@ const posts = (await getCollection('blog', ({ data }) => data.published && data.
 						/>
 					</a>
 				</div>
-				<div class="grid content-start gap-y-10 lg:gap-y-16">
+				<div class="grid content-start gap-y-10 lg:gap-y-14 lg:pt-6">
 					{jobsWithTenure.map((job) => (
-						<div class="group grid gap-y-2 lg:grid-cols-[5.5rem_minmax(0,1fr)] lg:gap-x-12">
+						<div class="group grid gap-y-2 lg:grid-cols-[5.5rem_minmax(0,1fr)] lg:gap-x-8">
 							{/* Left: Year & 6-Block Tenure Matrix */}
 							<div class="flex items-center gap-3 lg:flex-col lg:items-start lg:gap-2">
 								<span class="text-base-content/70 group-hover:text-base-content text-sm font-medium transition-colors duration-200 lg:pt-1.5 lg:text-base">
@@ -178,56 +174,50 @@ const posts = (await getCollection('blog', ({ data }) => data.published && data.
 			</div>
 		</section>
 
-		<div
-			data-nav-tone-section="dark"
-			class="text-night-content bg-night-background grid w-full content-start justify-items-center lg:grid-cols-5">
-			<div class="grid w-full justify-items-center pt-8 lg:col-span-3 lg:pt-28">
-				<section
-					id="projects"
-					aria-labelledby="projects-heading"
-					class="navItem grid w-full max-w-250 justify-items-start px-4 pb-8 lg:grid-cols-3 lg:justify-self-end lg:pb-28">
-					<div class="justify-self-start pb-8 lg:col-span-3 lg:pb-24">
-						<h2 id="projects-heading" class="text-5xl font-extrabold sm:text-6xl lg:text-9xl">
-							Night
-						</h2>
-						<p class="text-night-content/65 mt-3 max-w-xl text-sm leading-relaxed lg:text-base">
-							Personal tools, experiments, and small products built outside the day job.
-						</p>
-						<a
-							href="https://github.com/zachczx?tab=repositories"
-							target="_blank"
-							rel="me noopener noreferrer"
-							aria-label="GitHub (opens in a new tab)"
-							class="group/link text-night-content/70 hover:text-night-content focus-visible:outline-focus border-night-overlay/20 hover:border-night-overlay/40 hover:bg-night-overlay/5 mt-6 inline-flex min-h-11 items-center gap-2 border px-3.5 text-sm font-semibold no-underline transition-[border-color,background-color,color] focus-visible:outline-2 focus-visible:outline-offset-2">
-							GitHub
-							<Icon
-								name="external-link"
-								class="size-3.5 opacity-60 transition-transform duration-200 ease-out group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-focus-visible/link:translate-x-0.5 group-focus-visible/link:-translate-y-0.5"
-							/>
-						</a>
+		<div data-nav-tone-section="dark" class="text-night-content bg-night-background w-full">
+			<section id="projects" aria-labelledby="projects-heading" class="navItem w-full pb-8 lg:pb-28">
+				<div class="bg-night-background relative isolate pt-20 pb-28 lg:pt-28 lg:pb-48">
+					<div class="moon-track" aria-hidden="true">
+						<div class="moon" style={`background-image: url(${Moon.src});`}></div>
 					</div>
+					<div class="home-container">
+						<div class="pb-16 lg:pb-32">
+							<h2 id="projects-heading" class="text-5xl font-extrabold sm:text-6xl lg:text-9xl">
+								Night
+							</h2>
+							<p class="text-night-content/65 mt-3 max-w-56 text-sm leading-relaxed sm:max-w-sm lg:text-base">
+								Personal tools, experiments, and small products built outside the day job.
+							</p>
+							<a
+								href="https://github.com/zachczx?tab=repositories"
+								target="_blank"
+								rel="me noopener noreferrer"
+								aria-label="GitHub (opens in a new tab)"
+								class="group/link text-night-content/70 hover:text-night-content focus-visible:outline-focus border-night-overlay/20 hover:border-night-overlay/40 hover:bg-night-overlay/5 mt-6 inline-flex min-h-11 items-center gap-2 border px-3.5 text-sm font-semibold no-underline transition-[border-color,background-color,color] focus-visible:outline-2 focus-visible:outline-offset-2">
+								GitHub
+								<Icon
+									name="external-link"
+									class="size-3.5 opacity-60 transition-transform duration-200 ease-out group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-focus-visible/link:translate-x-0.5 group-focus-visible/link:-translate-y-0.5"
+								/>
+							</a>
+						</div>
 
-					<div class="grid w-full content-start justify-items-center gap-y-8 text-center lg:col-span-3 lg:grid-cols-1 lg:justify-items-start lg:text-start">
 						<Projects />
 					</div>
-				</section>
-			</div>
-			<div
-				id="moon"
-				class="moon-reveal hidden h-full w-full overflow-hidden bg-black lg:col-span-2 lg:grid"
-				style={`background-image:url(${Moon.src}); background-size: cover; background-position: center;`}></div>
-			<section
-				id="musings"
-				aria-labelledby="musings-heading"
-				class="navItem grid w-full justify-items-center px-4 py-20 lg:col-span-5 lg:py-32">
-				<div class="border-night-overlay/15 bg-night-overlay/5 w-full max-w-3xl border">
-					<div class="border-night-overlay/15 border-b px-6 py-5 sm:px-8">
-						<h2 id="musings-heading" class="text-2xl font-bold tracking-tight lg:text-3xl">
+				</div>
+				<div class="home-container">
+					<Graveyard />
+				</div>
+			</section>
+			<section id="musings" aria-labelledby="musings-heading" class="navItem w-full py-20 lg:py-32">
+				<div class="home-grid">
+					<div>
+						<h2 id="musings-heading" class="text-3xl font-bold tracking-tight lg:text-4xl">
 							Blog
 						</h2>
-						<p class="text-night-content/55 mt-2 text-sm leading-relaxed lg:text-base">Recent writing.</p>
+						<p class="text-night-content/65 mt-3 text-sm leading-relaxed lg:text-base">Recent writing.</p>
 					</div>
-					<div class="divide-night-overlay/10 divide-y px-6 sm:px-8">
+					<div class="border-night-overlay/15 divide-night-overlay/10 divide-y border-t">
 						{posts.map((post) => (
 							<a
 								href={`/blog/${post.slug}`}
@@ -270,30 +260,76 @@ const posts = (await getCollection('blog', ({ data }) => data.published && data.
 					</div>
 				</div>
 			</section>
-			<div class="lg:col-span-5">
-				<WebsiteFooter />
-			</div>
+			<WebsiteFooter />
 		</div>
 	</main>
 </BaseLayout>
 
 <style>
-	.moon-reveal {
-		opacity: 0;
+	.home-container,
+	.home-grid {
+		width: 100%;
+		max-width: 72rem;
+		margin-inline: auto;
+		padding-inline: 1rem;
 	}
 
-	:global(main[data-home-tone='night']) .moon-reveal {
-		animation: moon-night-settle 520ms var(--motion-ease-out) forwards;
+	.home-grid {
+		display: grid;
+		gap: 2.5rem;
 	}
 
-	@keyframes moon-night-settle {
-		0%,
-		57.692% {
-			opacity: 0;
+	@media (min-width: 40rem) {
+		.home-container,
+		.home-grid {
+			padding-inline: 1.5rem;
 		}
+	}
 
-		100% {
-			opacity: 1;
+	@media (min-width: 64rem) {
+		.home-grid {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			gap: 4rem;
+		}
+	}
+
+	/* The moon stays pinned while the projects scroll past it, then sets with the last one. The photo's sky
+	   disappears into the section background through the blend mode. */
+	.moon-track {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		pointer-events: none;
+		mix-blend-mode: lighten;
+		overflow-x: clip;
+	}
+
+	.moon {
+		--moon-size: 13rem;
+		position: sticky;
+		top: 5rem;
+		width: var(--moon-size);
+		height: var(--moon-size);
+		margin-left: auto;
+		margin-right: -1.5rem;
+		/* Crops the 2000x3000 photo to the lunar disc. */
+		background-size: calc(var(--moon-size) * 2.95) auto;
+		background-position: calc(var(--moon-size) * -0.836) calc(var(--moon-size) * -1.642);
+		background-repeat: no-repeat;
+		transition: opacity 320ms var(--motion-ease-out) 200ms;
+	}
+
+	:global(main[data-home-tone='day']) .moon {
+		opacity: 0;
+		transition-delay: 0ms;
+		transition-duration: 120ms;
+	}
+
+	@media (min-width: 64rem) {
+		.moon {
+			--moon-size: min(34rem, 60vh, 42vw);
+			top: 6rem;
+			margin-right: 2.5vw;
 		}
 	}
 </style>
