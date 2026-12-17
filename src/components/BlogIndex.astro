@@ -103,9 +103,6 @@ const filters = [
 						<article class="grid gap-2">
 							<h2 class="text-xl font-bold sm:text-2xl">
 								<span class="decoration-accent decoration-2 underline-offset-4 group-focus-within:underline group-hover:underline">
-									<span data-post-number class="text-base-content/55 font-mono text-[0.85em]">
-										{index + 1}.
-									</span>
 									{post.title}
 								</span>
 							</h2>
@@ -128,7 +125,7 @@ const filters = [
 									</>
 								)}
 								<span class="uppercase">{dayjs(post.date).format('D MMM YYYY')}</span>
-								{post.date_updated && (
+								{post.date_updated && post.date_updated !== post.date && (
 									<>
 										<span class="text-base-content/30">/</span>
 										<span class="uppercase">updated {dayjs(post.date_updated).format('D MMM YYYY')}</span>
@@ -232,11 +229,7 @@ const filters = [
 				const show = !activeCategory || post.dataset.category === activeCategory;
 				post.classList.toggle('hidden', !show);
 				post.classList.toggle('border-t', show && visible > 0);
-				if (show) {
-					visible += 1;
-					const number = post.querySelector<HTMLElement>('[data-post-number]');
-					if (number) number.textContent = `${visible}.`;
-				}
+				if (show) visible += 1;
 			}
 			return visible;
 		};
@@ -297,7 +290,7 @@ const filters = [
 					const tags = result.meta.tags
 						? `<div class="text-base-content/65 font-mono text-sm">${escapeHtml(result.meta.tags)}</div>`
 						: '';
-					return `<a data-search-result href="${escapeHtml(result.url)}" class="group border-base-content/10 hover:bg-base-content/[0.03] focus-visible:outline-focus block px-4 py-6 transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] lg:px-6${index > 0 ? ' border-t' : ''}"><article class="grid gap-2"><h2 class="text-xl font-bold sm:text-2xl"><span class="decoration-accent decoration-2 underline-offset-4 group-hover:underline group-focus-within:underline"><span data-post-number class="text-base-content/55 font-mono text-[0.85em]">${index + 1}.</span>${escapeHtml(result.meta.title ?? '')}</span></h2><p class="search-excerpt text-base-content/70 max-w-2xl text-sm leading-relaxed sm:text-base">${result.excerpt}</p><div class="text-base-content/65 flex flex-wrap items-center gap-x-1.5 font-mono text-sm">${meta}</div>${tags}</article></a>`;
+					return `<a data-search-result href="${escapeHtml(result.url)}" class="group border-base-content/10 hover:bg-base-content/[0.03] focus-visible:outline-focus block px-4 py-6 transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] lg:px-6${index > 0 ? ' border-t' : ''}"><article class="grid gap-2"><h2 class="text-xl font-bold sm:text-2xl"><span class="decoration-accent decoration-2 underline-offset-4 group-hover:underline group-focus-within:underline">${escapeHtml(result.meta.title ?? '')}</span></h2><p class="search-excerpt text-base-content/70 max-w-2xl text-sm leading-relaxed sm:text-base">${result.excerpt}</p><div class="text-base-content/65 flex flex-wrap items-center gap-x-1.5 font-mono text-sm">${meta}</div>${tags}</article></a>`;
 				})
 				.join('');
 		};
@@ -406,11 +399,6 @@ const filters = [
 	[data-search-results] :global([data-search-result] h2) {
 		letter-spacing: -0.012em;
 		text-wrap: pretty;
-	}
-
-	[data-blog-post] [data-post-number],
-	[data-search-results] :global([data-post-number]) {
-		color: var(--blog-accent);
 	}
 
 	[data-blog-search] {

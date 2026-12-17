@@ -118,7 +118,7 @@ const structuredData = [
 		<div class="text-base-content/65 mt-3 px-5 font-mono text-sm tracking-tight sm:px-6 xl:px-14">
 			<div class="flex flex-wrap items-baseline gap-x-1.5">
 				<span class="uppercase">{dayjs(post.data.date).format('D MMM YYYY')}</span>
-				{post.data.date_updated && (
+				{post.data.date_updated && post.data.date_updated !== post.data.date && (
 					<span class="uppercase">[++ {dayjs(post.data.date_updated).format('D MMM YYYY')}]</span>
 				)}
 				<span class="text-base-content/30">/</span>
