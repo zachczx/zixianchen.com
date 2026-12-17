@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import WebsiteFooter from '../components/WebsiteFooter.astro';
+---
+
+<BaseLayout
+	title="404 | Zixian Chen"
+	description="This page could not be found."
+	pathname="/404"
+	noindex
+	analytics={false}>
+	<div class="bg-base-200 text-base-content grid min-h-dvh grid-rows-[1fr_auto]">
+		<Nav navCurrent="" pathName="/404" />
+		<main class="mx-auto grid w-full max-w-6xl content-center px-4 pt-24 pb-10 sm:px-6">
+			<h1 class="text-8xl leading-none font-extrabold tracking-tight lg:text-9xl">404</h1>
+			<p class="text-base-content/70 mt-4 text-lg leading-relaxed">This page could not be found.</p>
+			<a
+				href="/"
+				class="border-base-content/20 text-base-content/80 hover:border-base-content/40 hover:bg-base-100 hover:text-base-content focus-visible:outline-focus mt-6 inline-flex min-h-11 items-center justify-self-start border px-3.5 text-sm font-semibold no-underline transition-[border-color,background-color,color] focus-visible:outline-2 focus-visible:outline-offset-2">
+				Go home
+			</a>
+		</main>
+		<WebsiteFooter />
+	</div>
+</BaseLayout>

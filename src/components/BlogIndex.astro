@@ -47,12 +47,12 @@ const filters = [
 				placeholder="Search every post…"
 				autocomplete="off"
 				aria-controls="blog-post-list"
-				class="border-base-content/15 bg-base-100/65 text-base-content placeholder:text-base-content/60 focus:border-accent focus:ring-accent/30 focus:bg-base-100 min-h-12 w-full rounded-md border py-3 pr-12 pl-11 text-base transition-[border-color,box-shadow,background-color] outline-none focus:ring-3"
+				class="border-base-content/15 bg-base-100/65 text-base-content placeholder:text-base-content/60 focus:border-accent focus:ring-accent/30 focus:bg-base-100 min-h-12 w-full border py-3 pr-12 pl-11 text-base transition-[border-color,box-shadow,background-color] outline-none focus:ring-3"
 			/>
 			<button
 				data-clear-search
 				type="button"
-				class="text-base-content/45 hover:bg-base-content/[0.07] hover:text-base-content focus-visible:outline-focus absolute top-1/2 right-2 grid size-11 -translate-y-1/2 cursor-pointer place-items-center rounded focus-visible:outline-2 focus-visible:outline-offset-2"
+				class="text-base-content/45 hover:bg-base-content/[0.07] hover:text-base-content focus-visible:outline-focus absolute top-1/2 right-2 grid size-11 -translate-y-1/2 cursor-pointer place-items-center focus-visible:outline-2 focus-visible:outline-offset-2"
 				aria-label="Clear blog search">
 				<Icon name="x" class="size-4" />
 			</button>
@@ -68,7 +68,7 @@ const filters = [
 					type="button"
 					aria-pressed={index === 0 ? 'true' : 'false'}
 					class:list={[
-						'focus-visible:outline-focus inline-flex min-h-11 cursor-pointer items-center gap-2 rounded px-3 font-mono text-sm transition-[background-color,color] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2',
+						'focus-visible:outline-focus inline-flex min-h-11 cursor-pointer items-center gap-2 px-3 font-mono text-sm transition-[background-color,color] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2',
 						index === 0
 							? 'bg-accent text-accent-foreground'
 							: 'text-base-content/65 hover:bg-base-content/[0.06] hover:text-base-content',
@@ -77,7 +77,7 @@ const filters = [
 					<span
 						data-filter-count
 						class:list={[
-							'min-w-5 rounded-sm px-1.5 py-0.5 text-center text-xs leading-none tabular-nums transition-[background-color,color] duration-150 ease-out',
+							'min-w-5 px-1.5 py-0.5 text-center text-xs leading-none tabular-nums transition-[background-color,color] duration-150 ease-out',
 							index === 0 ? 'bg-accent-foreground/15 text-accent-foreground' : 'bg-accent/20 text-base-content/75',
 						]}>
 						{filter.count}
@@ -253,9 +253,9 @@ const filters = [
 					(index) => `
 			<div class="border-base-content/10 px-4 py-6 lg:px-6${index > 0 ? ' border-t' : ''}" aria-hidden="true">
 				<div class="grid gap-3 motion-safe:animate-pulse">
-					<div class="flex items-center gap-2"><div class="bg-base-content/10 h-5 w-6 shrink-0 rounded-sm"></div><div class="bg-base-content/10 h-6 rounded-sm ${index === 0 ? 'w-3/4' : index === 1 ? 'w-2/3' : 'w-4/5'}"></div></div>
-					<div class="grid max-w-2xl gap-2"><div class="bg-base-content/[0.07] h-4 w-full rounded-sm"></div><div class="bg-base-content/[0.07] h-4 rounded-sm ${index === 1 ? 'w-4/5' : 'w-3/5'}"></div></div>
-					<div class="flex items-center gap-2"><div class="bg-base-content/[0.07] h-3.5 w-14 rounded-sm"></div><div class="bg-base-content/[0.07] h-3.5 w-20 rounded-sm"></div></div>
+					<div class="flex items-center gap-2"><div class="bg-base-content/10 h-5 w-6 shrink-0"></div><div class="bg-base-content/10 h-6 ${index === 0 ? 'w-3/4' : index === 1 ? 'w-2/3' : 'w-4/5'}"></div></div>
+					<div class="grid max-w-2xl gap-2"><div class="bg-base-content/[0.07] h-4 w-full"></div><div class="bg-base-content/[0.07] h-4 ${index === 1 ? 'w-4/5' : 'w-3/5'}"></div></div>
+					<div class="flex items-center gap-2"><div class="bg-base-content/[0.07] h-3.5 w-14"></div><div class="bg-base-content/[0.07] h-3.5 w-20"></div></div>
 				</div>
 			</div>`,
 				)

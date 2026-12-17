@@ -19,6 +19,9 @@
 	--color-warning: #d0342c;
 	--color-neutral: #0e0e0e;
 	--color-success: rgba(34, 187, 51);
+	--radius-selector: 0rem;
+	--radius-field: 0rem;
+	--radius-box: 0rem;
 }
 
 @plugin 'daisyui/theme' {
@@ -37,6 +40,9 @@
 	--color-warning: #d0342c;
 	--color-neutral: #0e0e0e;
 	--color-success: rgba(34, 187, 51);
+	--radius-selector: 0rem;
+	--radius-field: 0rem;
+	--radius-box: 0rem;
 }
 
 /* jetbrains-mono-latin-wght-normal */
