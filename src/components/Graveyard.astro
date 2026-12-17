@@ -1,0 +1,74 @@
+---
+import Icon from './Icon.astro';
+import GraveyardRow from './GraveyardRow.astro';
+import { descriptions } from '$lib/ProjectDescriptions';
+
+const archiveOrder = [
+	'apptitude',
+	'cancelninja',
+	'roamichi',
+	'eatyourmeds',
+	'rankamate',
+	'btonomics-wordpress',
+	'appraize',
+	'grumplr',
+	'meetrics',
+	'rinku',
+	'wronged',
+];
+const archive = archiveOrder.map((slug) => ({ slug, ...descriptions[slug] }));
+---
+
+<section class="grid w-full gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
+	<div>
+		<h3 class="text-3xl font-bold tracking-tight lg:text-4xl">Graveyard</h3>
+		<p class="text-night-content/65 mt-3 max-w-xl text-sm leading-relaxed lg:text-base">
+			Retired projects, prototypes, and older builds that fed into current ones.
+		</p>
+	</div>
+	<div>
+		<dl class="border-night-overlay/15 border-t">
+			{archive.slice(0, 3).map((item) => (
+				<GraveyardRow {...item} />
+			))}
+		</dl>
+		{archive.length > 3 && (
+			<details class="archive-disclosure group border-night-overlay/15 border-b">
+				<summary class="focus-visible:outline-focus text-night-content/65 hover:text-night-content flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-3 font-mono text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2">
+					<span>
+						<span class="archive-when-closed">Show</span>
+						<span class="archive-when-open">Hide</span> {archive.length - 3} more retired builds
+					</span>
+					<Icon
+						name="chevron-right"
+						data-motion="spatial"
+						class="size-4 shrink-0 transition-transform group-open:rotate-90"
+					/>
+				</summary>
+				<dl>
+					{archive.slice(3).map((item) => (
+						<GraveyardRow {...item} />
+					))}
+				</dl>
+			</details>
+		)}
+	</div>
+</section>
+
+<style>
+	.archive-disclosure summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.archive-when-open {
+		display: none;
+	}
+
+	.archive-disclosure[open] .archive-when-closed {
+		display: none;
+	}
+
+	.archive-disclosure[open] .archive-when-open {
+		display: inline;
+	}
+</style>
