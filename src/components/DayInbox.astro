@@ -8,6 +8,8 @@ interface Props {
 const { jobs } = Astro.props;
 const currentIndex = jobs.findIndex((job) => job.endDate === null);
 const hasCurrent = currentIndex === 0;
+// The message open on load, which therefore starts out read.
+const openIndex = 0;
 ---
 
 <div class="mail mt-10 lg:mt-14" data-mail-root>
@@ -46,7 +48,7 @@ const hasCurrent = currentIndex === 0;
 						</svg>
 						<span>Inbox</span>
 						<span class="mail-folder-count" data-mail-unread-count aria-live="polite">
-							{jobs.length}
+							{jobs.length - 1}
 						</span>
 					</span>
 				</li>
@@ -195,10 +197,14 @@ const hasCurrent = currentIndex === 0;
 								name="mail-open"
 								id={`mail-${index}`}
 								class="mail-select sr-only"
-								checked={index === 0}
+								checked={index === openIndex}
 							/>
-							{/* Every role starts unread; clicking marks it read and right-click toggles via the Outlook menu. */}
-							<label for={`mail-${index}`} class="mail-row" data-unread="" data-mail-row={index}>
+							{/* Every role except the open one starts unread; clicking marks it read and right-click toggles via the Outlook menu. */}
+							<label
+								for={`mail-${index}`}
+								class="mail-row"
+								data-unread={index === openIndex ? undefined : ''}
+								data-mail-row={index}>
 								<span class="mail-avatar" data-tone={job.tone} aria-hidden="true">
 									{job.monogram}
 								</span>
@@ -580,7 +586,13 @@ const hasCurrent = currentIndex === 0;
 		window.addEventListener('scroll', () => closeMenu(), { passive: true });
 		window.addEventListener('resize', () => closeMenu());
 
-		syncUnreadCount();
+		// The browser may restore a different selection on reload or back navigation, after this script runs;
+		// that message is read too. Pages resumed from the back/forward cache keep their own state.
+		window.addEventListener('pageshow', (event) => {
+			if (event.persisted) return;
+			const open = inputs.findIndex((input) => input.checked);
+			setRowUnread(open, false);
+		});
 	}
 </script>
 
@@ -1192,10 +1204,10 @@ const hasCurrent = currentIndex === 0;
 			border: 0;
 			border-radius: 4px;
 			background: transparent;
-			color: var(--mail-blue);
 		}
 
 		.mail-action-btn {
+			color: var(--mail-blue);
 			text-decoration: none;
 			cursor: pointer;
 			transition: background-color 120ms ease;
@@ -1205,8 +1217,10 @@ const hasCurrent = currentIndex === 0;
 			background: var(--mail-blue-soft);
 		}
 
+		/* Fluent disabled foreground: present for the Outlook look, but not interactive. */
 		.mail-action-deco {
-			opacity: 0.78;
+			color: #bdbdbd;
+			cursor: default;
 		}
 
 		.mail-action-more {

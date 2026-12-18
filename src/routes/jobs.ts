@@ -3,7 +3,7 @@ import dayjs from 'dayjs';
 export type JobAvatarTone = 'blue' | 'teal' | 'ochre' | 'plum' | 'sage' | 'terracotta';
 
 export interface Job {
-	/** Official title, shown in the reading-pane Role line and accessibility labels. */
+	/** Official title, shown in the reading-pane signature and accessibility labels. */
 	title: string;
 	/** Concise noun-phrase headline used as the email Subject line and inbox preview. */
 	subject: string;
@@ -11,7 +11,7 @@ export interface Job {
 	sender: string;
 	/** Role or rank line shown beneath the directorate in the inbox list. */
 	role: string;
-	/** Agency short name used in the GAL sender name and email signature. */
+	/** Agency short name used in the GAL sender name in the From line. */
 	agency: 'MINDEF' | 'PMO';
 	/** Work email address shown in the reading pane From line. */
 	email: string;
@@ -19,8 +19,6 @@ export interface Job {
 	monogram: string;
 	/** Muted Outlook-style contact tint for the avatar circle. */
 	tone: JobAvatarTone;
-	/** Short summary of the role. */
-	desc: string;
 	startDate: string; // ISO date: 'YYYY-MM-DD'
 	endDate: string | null; // Inclusive ISO date: 'YYYY-MM-DD' or null for Present
 	/** Key work bullets shown in the reading pane and mobile expansion. */
@@ -37,7 +35,6 @@ export const jobs: Job[] = [
 		email: 'chen_zixian@mindef.gov.sg',
 		monogram: 'SD',
 		tone: 'blue',
-		desc: "Build, run stuff for citizens + employees services. Also dismantle what doesn't work.",
 		startDate: '2023-12-01',
 		endDate: null,
 		details: [
@@ -54,7 +51,6 @@ export const jobs: Job[] = [
 		email: 'chen_zixian@pmo.gov.sg',
 		monogram: 'PG',
 		tone: 'teal',
-		desc: 'Policies & funding for Govt cloud, on-prem hosting, SG Tech Stack, endpoint devices, dev toolchains.',
 		startDate: '2021-11-01',
 		endDate: '2023-11-30',
 		details: [
@@ -72,7 +68,6 @@ export const jobs: Job[] = [
 		email: 'chen_zixian@mindef.gov.sg',
 		monogram: 'CT',
 		tone: 'ochre',
-		desc: 'Developed & bought media analytic products. Led investments in NLP & CV research.',
 		startDate: '2018-11-01',
 		endDate: '2021-10-31',
 		details: [
@@ -89,7 +84,6 @@ export const jobs: Job[] = [
 		email: 'chen_zixian@mindef.gov.sg',
 		monogram: 'CS',
 		tone: 'plum',
-		desc: 'Developed comms campaigns and strategies.',
 		startDate: '2017-11-01',
 		endDate: '2018-10-31',
 		details: [
@@ -106,7 +100,6 @@ export const jobs: Job[] = [
 		email: 'chen_zixian@mindef.gov.sg',
 		monogram: 'MR',
 		tone: 'sage',
-		desc: 'Campaigns, media ops, crisis comms, speeches, and earned publicity.',
 		startDate: '2015-09-01',
 		endDate: '2017-10-31',
 		details: [
@@ -124,7 +117,6 @@ export const jobs: Job[] = [
 		email: 'chen_zixian@mindef.gov.sg',
 		monogram: 'NS',
 		tone: 'terracotta',
-		desc: 'Policy reviews, papers, tricky case work, and Committee to Strengthen NS.',
 		startDate: '2013-06-01',
 		endDate: '2015-08-31',
 		details: [
@@ -161,12 +153,11 @@ export interface JobWithTenure extends Job {
 	dateRange: string;
 	durationMonths: number;
 	durationText: string;
-	units: number; // 6-month blocks
 }
 
 const formatMonthYear = (date: string) => dayjs(date).format('MMM YYYY');
 
-export function getJobsWithTenure(referenceDate: Date = new Date(), unitMonths: number = 6): JobWithTenure[] {
+export function getJobsWithTenure(referenceDate: Date = new Date()): JobWithTenure[] {
 	return jobs.map((job) => {
 		const durationMonths = getJobDurationMonths(job, referenceDate);
 
@@ -177,26 +168,6 @@ export function getJobsWithTenure(referenceDate: Date = new Date(), unitMonths: 
 			dateRange: `${formatMonthYear(job.startDate)} to ${job.endDate ? formatMonthYear(job.endDate) : 'Present'}`,
 			durationMonths,
 			durationText: formatDuration(durationMonths),
-			units: Math.max(1, Math.round(durationMonths / unitMonths)),
 		};
 	});
-}
-
-export function getCareerSpan(referenceDate: Date = new Date()): { range: string; totalDuration: string } {
-	const earliest = jobs.reduce((min, job) => (job.startDate < min ? job.startDate : min), jobs[0].startDate);
-	const hasCurrent = jobs.some((job) => job.endDate === null);
-	const latest = jobs.reduce((max, job) => {
-		if (!job.endDate) return max;
-		return job.endDate > max ? job.endDate : max;
-	}, earliest);
-
-	const endExclusive = hasCurrent ? dayjs(referenceDate) : dayjs(latest).add(1, 'day');
-	const totalMonths = Math.max(1, endExclusive.diff(dayjs(earliest), 'month'));
-	const startYear = dayjs(earliest).format('YYYY');
-	const endLabel = hasCurrent ? 'Present' : dayjs(latest).format('YYYY');
-
-	return {
-		range: `${startYear} to ${endLabel}`,
-		totalDuration: formatDuration(totalMonths),
-	};
 }
