@@ -22,9 +22,7 @@ const { path, title } = Astro.props;
 				{['Yes', 'Somewhat', 'No'].map((answer) => (
 					<label class="feedback-choice relative cursor-pointer">
 						<input class="sr-only" type="radio" name="relevance" value={answer} required />
-						<span class="inline-flex min-h-11 min-w-20 items-center justify-center rounded-md border px-4 py-2">
-							{answer}
-						</span>
+						<span class="inline-flex min-h-11 min-w-20 items-center justify-center border px-4 py-2">{answer}</span>
 					</label>
 				))}
 			</div>
@@ -37,9 +35,9 @@ const { path, title } = Astro.props;
 				id="article-feedback-note"
 				maxlength="2000"
 				rows="3"
-				class="mt-2 block w-full resize-y rounded-md border px-3 py-2"></textarea>
+				class="mt-2 block w-full resize-y border px-3 py-2"></textarea>
 		</div>
-		<button type="submit" disabled class="feedback-submit mt-4 min-h-11 rounded-md px-5 py-2 font-semibold">
+		<button type="submit" disabled class="feedback-submit mt-4 min-h-11 px-5 py-2 font-semibold">
 			Send feedback
 		</button>
 		<p role="alert" class="mt-2 text-sm"></p>

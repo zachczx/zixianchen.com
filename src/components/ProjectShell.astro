@@ -145,18 +145,18 @@ const usesSplitHero = heroLayout === 'split' && hasHero;
 		<div class="mx-auto max-w-5xl px-5 py-12">
 			{stack.length > 0 && (
 				<>
-					<p class="text-base-content/55 text-xs tracking-wide">Built with</p>
+					<p class="text-base-content/70 text-xs tracking-wide">Built with</p>
 					<dl class="mt-4 max-w-md">
 						{stack.map((row) => (
 							<div class="border-base-content/10 grid grid-cols-[8rem_1fr] gap-4 border-b py-2 last:border-b-0">
-								<dt class="text-base-content/55 text-[0.7rem] font-semibold tracking-wider uppercase">{row.role}</dt>
+								<dt class="text-base-content/70 text-xs font-semibold tracking-wider uppercase">{row.role}</dt>
 								<dd class="text-base-content/85 text-sm">{row.tools}</dd>
 							</div>
 						))}
 					</dl>
 				</>
 			)}
-			{removed && <p class="text-base-content/55 mt-4 max-w-md text-sm leading-relaxed">{removed}</p>}
+			{removed && <p class="text-base-content/70 mt-4 max-w-md text-sm leading-relaxed">{removed}</p>}
 		</div>
 	</section>
 

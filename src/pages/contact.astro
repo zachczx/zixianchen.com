@@ -11,7 +11,7 @@ import WebsiteFooter from '../components/WebsiteFooter.astro';
 		<Nav navCurrent="" pathName={Astro.url.pathname} themeToggle />
 		<main class="contact-main flex w-full items-center px-4 pt-24 pb-10 sm:px-6 sm:pt-28 lg:px-8 lg:pb-16">
 			<section class="contact-section mx-auto w-full max-w-2xl">
-				<div class="contact-panel border-base-content/15 bg-base-100 rounded-2xl border p-5 sm:p-8 lg:p-10">
+				<div class="contact-panel border-base-content/15 bg-base-100 border p-5 sm:p-8 lg:p-10">
 					<h1 class="contact-title mb-8 text-5xl font-bold">Say Something</h1>
 					<form id="contact-form" class="relative grid w-full gap-y-6">
 						<div
@@ -278,7 +278,6 @@ import WebsiteFooter from '../components/WebsiteFooter.astro';
 	.contact-submit {
 		min-height: 3.25rem;
 		border: 1px solid var(--contact-button);
-		border-radius: 0.75rem;
 		background-color: var(--contact-button);
 		color: var(--contact-button-ink);
 		white-space: nowrap;
