@@ -12,7 +12,7 @@ import CubbyDashboardRecent from '$lib/screenshots/cubby/dashboard-recent.webp';
 type FeaturedProject = {
 	slug: string;
 	stack: string;
-	/** Two phone screens, cropped from the top. */
+	/** Two phones side by side: whole on small screens, running off the bottom of their window above that. */
 	phones?: ImageMetadata[];
 	/** One browser screenshot, cropped in on the part worth reading. */
 	browser?: { src: ImageMetadata; alt: string; frame: string; crop: string; sizes: string };
@@ -32,7 +32,7 @@ const featured: FeaturedProject[] = [
 			alt: 'Lingo search results showing four meanings of DC',
 			frame: 'aspect-4/3',
 			crop: 'h-auto w-[145.6%] max-w-none -ml-[22.8%] -mt-[6.6%]',
-			sizes: '(min-width: 72rem) 63rem, 146vw',
+			sizes: '(min-width: 72rem) 66rem, 146vw',
 		},
 	},
 	{
@@ -43,7 +43,7 @@ const featured: FeaturedProject[] = [
 			alt: 'BTOnomics homepage',
 			frame: 'aspect-video',
 			crop: 'h-auto w-[121.5%] max-w-none -ml-[10.8%]',
-			sizes: '(min-width: 72rem) 53rem, 120vw',
+			sizes: '(min-width: 72rem) 56rem, 120vw',
 		},
 	},
 ];
@@ -54,33 +54,20 @@ const featured: FeaturedProject[] = [
 		{featured.map((project) => {
 			const meta = descriptions[project.slug];
 			const domain = meta.url.replace(/^https?:\/\//, '').replace(/\/+$/, '');
+
 			return (
 				<a
 					href={`/projects/${project.slug}`}
-					class="group focus-visible:outline-focus grid focus-visible:outline-2 focus-visible:outline-offset-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-x-16">
-					<TermPrompt command={`cd projects/${project.slug}`} class="project-prompt pb-4 lg:col-span-2" />
-					<div
-						style={`view-transition-name: project-hero-${project.slug};`}
-						class="border-night-overlay/10 overflow-hidden border lg:order-last">
-						{project.phones && (
-							<div class="grid aspect-square grid-cols-2 gap-px sm:aspect-4/3">
-								{project.phones.map((shot, index) => (
-									<div class="overflow-hidden">
-										<Image
-											src={shot}
-											alt={`${meta.name} screenshot ${index + 1}`}
-											width={360}
-											densities={[1, 2, 3]}
-											loading="lazy"
-											data-motion="spatial"
-											class="block h-auto w-full transition-transform duration-500 ease-out group-focus-visible:scale-[1.02] group-hover:scale-[1.02]"
-										/>
-									</div>
-								))}
-							</div>
-						)}
-						{project.browser && (
-							<div class={`overflow-hidden ${project.browser.frame}`}>
+					class="group focus-visible:outline-focus grid gap-3 focus-visible:outline-2 focus-visible:outline-offset-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+					<div class="window flex flex-col lg:order-last">
+						<div class="window-bar justify-center">
+							<span class:list={{ 'window-address': project.browser }}>{domain}</span>
+						</div>
+						{/* The aspect ratio is a minimum: beside a taller terminal, this grows to match, showing more of the screenshot if there is any left. */}
+						<div
+							style={`view-transition-name: project-hero-${project.slug};`}
+							class:list={['grow overflow-hidden', project.browser?.frame ?? 'sm:aspect-4/3']}>
+							{project.browser && (
 								<Image
 									src={project.browser.src}
 									alt={project.browser.alt}
@@ -90,24 +77,56 @@ const featured: FeaturedProject[] = [
 									data-motion="spatial"
 									class={`block transition-transform duration-500 ease-out group-focus-visible:scale-[1.02] group-hover:scale-[1.02] ${project.browser.crop}`}
 								/>
-							</div>
-						)}
+							)}
+							{project.phones && (
+								<div class="grid grid-cols-2 gap-2 p-2 sm:gap-4 sm:p-4">
+									{project.phones.map((shot, index) => (
+										<div class="phone">
+											<div class="overflow-hidden">
+												<Image
+													src={shot}
+													alt={`${meta.name} screenshot ${index + 1}`}
+													width={360}
+													densities={[1, 2, 3]}
+													loading="lazy"
+													data-motion="spatial"
+													class="block h-auto w-full transition-transform duration-500 ease-out group-focus-visible:scale-[1.02] group-hover:scale-[1.02]"
+												/>
+											</div>
+										</div>
+									))}
+								</div>
+							)}
+						</div>
 					</div>
-					<div class="project-text flex flex-col pt-6 lg:pt-0">
-						<h3 class="decoration-accent text-2xl font-bold tracking-tight decoration-4 underline-offset-4 group-hover:underline group-focus-visible:underline lg:text-3xl">
-							{meta.name}
-						</h3>
-						<p class="text-night-content/80 mt-3 text-sm leading-relaxed lg:text-base">{meta.subtitle}</p>
-						<p class="text-night-content/65 mt-2 text-xs">{project.stack}</p>
-						<div class="text-night-content/75 mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 pt-5 text-sm">
-							<span class="text-night-content/65">{domain}</span>
-							<span class="flex items-center gap-1 font-semibold">
+					<div class="window flex flex-col">
+						<div class="window-bar" aria-hidden="true">
+							~/projects/{project.slug}
+						</div>
+						<div class="flex grow flex-col p-4">
+							<TermPrompt command="cat README.md" class="pb-5" />
+							<h3 class="decoration-accent text-2xl font-bold tracking-tight [overflow-wrap:anywhere] decoration-4 underline-offset-4 group-hover:underline group-focus-visible:underline lg:text-3xl">
+								{meta.name}
+							</h3>
+							<p class="text-night-content/80 mt-3 text-sm leading-relaxed lg:text-base">{meta.subtitle}</p>
+							<ul class="text-night-content/65 mt-5 grid gap-1 text-sm">
+								{project.stack.split(' · ').map((item) => (
+									<li class="flex gap-[1ch]">
+										<span aria-hidden="true">-</span>
+										{item}
+									</li>
+								))}
+							</ul>
+							<div class="mt-auto flex items-center gap-[1ch] pt-8 text-sm font-semibold">
+								<span class="text-accent font-bold" aria-hidden="true">
+									$
+								</span>
 								Read case study
 								<Icon
 									name="chevron-right"
 									class="size-3.5 transition-transform duration-200 ease-out group-focus-visible:translate-x-1 group-hover:translate-x-1"
 								/>
-							</span>
+							</div>
 						</div>
 					</div>
 				</a>
@@ -117,25 +136,41 @@ const featured: FeaturedProject[] = [
 </section>
 
 <style>
-	/* Below the two-column layout the pinned moon passes behind the text, so the text
-	   gets a full-bleed backing that fades out like cloud into the gap underneath. */
-	@media (max-width: 63.99rem) {
-		.project-text {
-			position: relative;
-		}
-
-		.project-text::before {
-			content: '';
-			position: absolute;
-			inset: 0 -1rem -3.5rem;
-			z-index: -1;
-			background: linear-gradient(to top, transparent, var(--color-night-background) 3.5rem);
-		}
+	.window {
+		min-width: 0;
+		overflow: hidden;
+		border: 1px solid color-mix(in oklab, var(--color-night-overlay) 18%, transparent);
+		background: var(--color-night-background);
+		transition: border-color 200ms;
 	}
 
-	@media (min-width: 40rem) and (max-width: 63.99rem) {
-		.project-text::before {
-			inset-inline: -1.5rem;
-		}
+	.group:hover .window,
+	.group:focus-visible .window {
+		border-color: color-mix(in oklab, var(--color-night-overlay) 36%, transparent);
+	}
+
+	.window-bar {
+		display: flex;
+		align-items: center;
+		height: 2.25rem;
+		padding-inline: 1rem;
+		border-bottom: 1px solid color-mix(in oklab, var(--color-night-overlay) 12%, transparent);
+		background: color-mix(in oklab, var(--color-night-overlay) 7%, var(--color-night-background));
+		color: var(--color-night-muted-foreground);
+		font-size: 0.75rem;
+	}
+
+	.window-address {
+		width: min(100%, 22rem);
+		padding-block: 0.1875rem;
+		background: var(--color-night-background);
+		text-align: center;
+	}
+
+	.phone {
+		min-width: 0;
+		padding: 0.25rem;
+		border: 1px solid color-mix(in oklab, var(--color-night-overlay) 18%, transparent);
+		background: color-mix(in oklab, var(--color-night-overlay) 7%, var(--color-night-background));
 	}
 </style>
