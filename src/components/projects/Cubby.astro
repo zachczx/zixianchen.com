@@ -19,6 +19,7 @@ import coffee from '$lib/screenshots/cubby/coffee.webp';
 import meals from '$lib/screenshots/cubby/meals.webp';
 import illness from '$lib/screenshots/cubby/illness.webp';
 import journalRecap from '$lib/screenshots/cubby/journal-recap.webp';
+import feedDesktop from '$lib/screenshots/cubby/feed-desktop.webp';
 import growingUp from '$lib/screenshots/cubby/growing-up.webp';
 import enrichment from '$lib/screenshots/cubby/enrichment.webp';
 import screentimer from '$lib/screenshots/cubby/screentimer.webp';
@@ -230,8 +231,21 @@ const heroScreenshots = [
 	},
 	{
 		full: dashboardRecent,
-		alt: "Cubby Home's quick log for coffee, meals, and prices, with recent meals and household jobs",
-		caption: 'Home: quick log and recent',
+		alt: "Cubby Home's quick log for meals, moments, jobs, coffee, prices and sleep, with a photo of a child's bike under Lately",
+		caption: 'Home: quick log and lately',
+	},
+];
+
+const recapScreenshots = [
+	{
+		full: journalRecap,
+		alt: "Cubby's old Journal open on its November recap, with photos and counts of meals, tasks and workouts",
+		caption: 'Recap, in the old Journal',
+	},
+	{
+		full: feedDesktop,
+		alt: "Cubby Feed on desktop, with a photo of a first bike ride, its hearts and comments, and the day's logs beside it",
+		caption: 'Feed',
 	},
 ];
 
@@ -574,21 +588,22 @@ const index: IndexItem[] = [
 					</section>
 				))}
 
-				<section id="recap" class="scroll-mt-20 py-16">
+				<section
+					id="recap"
+					class="scroll-mt-20 py-16"
+					data-screenshot-gallery
+					data-gallery-dialog-id="cubby-recap-dialog">
 					<div class="grid items-start gap-10 sm:grid-cols-[auto_1fr] sm:gap-12">
-						<div
-							data-screenshot-gallery
-							data-gallery-dialog-id="cubby-recap-dialog"
-							class="mx-auto w-full max-w-[230px]">
+						<div class="mx-auto w-full max-w-[230px]">
 							<button
 								type="button"
 								data-gallery-open="0"
-								data-gallery-caption="Recap"
+								data-gallery-caption={recapScreenshots[0].caption}
 								class="group border-base-content/20 hover:border-base-content/45 relative block w-full cursor-pointer overflow-hidden border transition-colors"
-								aria-label="Open full-size screenshot: Recap">
+								aria-label={`Open full-size screenshot: ${recapScreenshots[0].caption}`}>
 								<Image
-									src={journalRecap}
-									alt="Cubby recap"
+									src={recapScreenshots[0].full}
+									alt={recapScreenshots[0].alt}
 									width={230}
 									densities={[1, 2, 3]}
 									loading="lazy"
@@ -601,10 +616,6 @@ const index: IndexItem[] = [
 									<Icon name="expand" class="size-4" />
 								</span>
 							</button>
-							<ScreenshotDialog
-								id="cubby-recap"
-								images={[{ full: journalRecap, alt: 'Cubby recap', caption: 'Recap' }]}
-							/>
 						</div>
 						<div class="sm:pt-2">
 							<h2 class="text-2xl font-bold lg:text-3xl">Looking back at the week</h2>
@@ -618,6 +629,28 @@ const index: IndexItem[] = [
 							</p>
 						</div>
 					</div>
+					<button
+						type="button"
+						data-gallery-open="1"
+						data-gallery-caption={recapScreenshots[1].caption}
+						class="group/shot border-base-content/20 hover:border-base-content/45 relative block mt-10 w-full cursor-pointer overflow-hidden border transition-colors"
+						aria-label={`Open full-size screenshot: ${recapScreenshots[1].caption}`}>
+						<Image
+							src={recapScreenshots[1].full}
+							alt={recapScreenshots[1].alt}
+							width={960}
+							densities={[1, 2]}
+							loading="lazy"
+							decoding="async"
+							class="block h-auto w-full"
+						/>
+						<span
+							class="absolute right-1.5 bottom-1.5 grid size-8 place-items-center bg-neutral-950/85 text-white opacity-0 transition-opacity group-hover/shot:opacity-100 group-focus-visible/shot:opacity-100"
+							aria-hidden="true">
+							<Icon name="expand" class="size-4" />
+						</span>
+					</button>
+					<ScreenshotDialog id="cubby-recap" images={recapScreenshots} />
 				</section>
 			</section>
 
