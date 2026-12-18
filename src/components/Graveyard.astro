@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import GraveyardRow from './GraveyardRow.astro';
+import TermPrompt from './TermPrompt.astro';
 import { descriptions } from '$lib/ProjectDescriptions';
 
 const archiveOrder = [
@@ -21,12 +22,13 @@ const archive = archiveOrder.map((slug) => ({ slug, ...descriptions[slug] }));
 
 <section class="grid w-full gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
 	<div>
-		<h3 class="text-3xl font-bold tracking-tight lg:text-4xl">Graveyard</h3>
-		<p class="text-night-content/65 mt-3 max-w-xl text-sm leading-relaxed lg:text-base">
+		<h3 class="text-2xl font-bold tracking-tight lg:text-3xl">Graveyard</h3>
+		<p class="text-night-content/65 mt-3 max-w-xl text-sm leading-relaxed">
 			Retired projects, prototypes, and older builds that fed into current ones.
 		</p>
 	</div>
 	<div>
+		<TermPrompt command="ls graveyard | head -3" class="pb-4" />
 		<dl class="border-night-overlay/15 border-t">
 			{archive.slice(0, 3).map((item) => (
 				<GraveyardRow {...item} />
@@ -34,7 +36,7 @@ const archive = archiveOrder.map((slug) => ({ slug, ...descriptions[slug] }));
 		</dl>
 		{archive.length > 3 && (
 			<details class="archive-disclosure group border-night-overlay/15 border-b">
-				<summary class="focus-visible:outline-focus text-night-content/65 hover:text-night-content flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-3 font-mono text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2">
+				<summary class="focus-visible:outline-focus text-night-content/65 hover:text-night-content flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2">
 					<span>
 						<span class="archive-when-closed">Show</span>
 						<span class="archive-when-open">Hide</span> {archive.length - 3} more retired builds

@@ -138,9 +138,9 @@ const mobileLinks = links.slice(0, 5);
 	};
 	// `finished` rejects when a newer tone change cancels the animation; that is expected.
 	const ignoreCancel = () => undefined;
-	// Night falls while the dusk section (the one between Day and Night) is the only thing on screen. That
-	// section is at least a viewport tall, so once its top is this close to the nav bar, Day has scrolled out
-	// above it and Night has not yet come into view below it: neither half is ever painted in the other's colors.
+	// Night falls when the dusk element (on the homepage, the Night block itself) reaches the nav bar. Day has
+	// scrolled out above it by then, so Day is never painted in Night's colors. Night's opening heading comes
+	// into view in Day's colors and the lights go out as it arrives at the top.
 	const duskLine = 96;
 	const dusk = document.querySelector<HTMLElement>('[data-home-dusk]');
 	const nightHasBegun = (nightStart: HTMLElement) =>
