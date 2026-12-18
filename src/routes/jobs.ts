@@ -5,6 +5,7 @@ export interface Job {
 	desc: string;
 	startDate: string; // ISO date: 'YYYY-MM-DD'
 	endDate: string | null; // Inclusive ISO date: 'YYYY-MM-DD' or null for Present
+	details?: string[]; // The bullet points in the homepage reading pane, one per entry
 }
 
 export const jobs: Job[] = [

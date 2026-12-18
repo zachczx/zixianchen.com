@@ -1,0 +1,34 @@
+---
+// One line of the homepage's Night terminal: the prompt and the command that "produced" the block under it.
+// It is set dressing for sighted readers; the headings next to it carry the meaning, so it stays out of the
+// accessibility tree.
+interface Props {
+	command?: string;
+	/** End the line with a block cursor, for the prompt that is still waiting. */
+	cursor?: boolean;
+	class?: string;
+}
+
+const { command, cursor = false, class: className = '' } = Astro.props;
+---
+
+<p aria-hidden="true" class:list={['term-prompt text-night-content flex items-center gap-[1ch] text-sm', className]}>
+	<span class="text-accent font-bold">$</span>
+	{command && <span class="min-w-0 break-words">{command}</span>}
+	{cursor && <span class="term-cursor bg-accent"></span>}
+</p>
+
+<style>
+	.term-cursor {
+		display: inline-block;
+		width: 1ch;
+		height: 1.15em;
+		animation: term-blink 1.1s steps(1) infinite;
+	}
+
+	@keyframes term-blink {
+		50% {
+			opacity: 0;
+		}
+	}
+</style>

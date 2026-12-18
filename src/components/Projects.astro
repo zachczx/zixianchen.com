@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Icon from './Icon.astro';
+import TermPrompt from './TermPrompt.astro';
 import { descriptions } from '$lib/ProjectDescriptions';
 import LingoSearch from '$lib/screenshots/lingo/terms-search-dc.webp';
 import BtonomicsMain from '$lib/screenshots/btonomics/main.webp';
@@ -56,7 +57,8 @@ const featured: FeaturedProject[] = [
 			return (
 				<a
 					href={`/projects/${project.slug}`}
-					class="group focus-visible:outline-focus grid focus-visible:outline-2 focus-visible:outline-offset-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
+					class="group focus-visible:outline-focus grid focus-visible:outline-2 focus-visible:outline-offset-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-x-16">
+					<TermPrompt command={`cd projects/${project.slug}`} class="project-prompt pb-4 lg:col-span-2" />
 					<div
 						style={`view-transition-name: project-hero-${project.slug};`}
 						class="border-night-overlay/10 overflow-hidden border lg:order-last">
@@ -92,11 +94,11 @@ const featured: FeaturedProject[] = [
 						)}
 					</div>
 					<div class="project-text flex flex-col pt-6 lg:pt-0">
-						<h3 class="decoration-accent text-3xl font-bold tracking-tight decoration-4 underline-offset-4 group-hover:underline group-focus-visible:underline lg:text-4xl">
+						<h3 class="decoration-accent text-2xl font-bold tracking-tight decoration-4 underline-offset-4 group-hover:underline group-focus-visible:underline lg:text-3xl">
 							{meta.name}
 						</h3>
-						<p class="text-night-content/80 mt-3 text-base leading-relaxed lg:text-lg">{meta.subtitle}</p>
-						<p class="text-night-content/65 mt-2 text-sm">{project.stack}</p>
+						<p class="text-night-content/80 mt-3 text-sm leading-relaxed lg:text-base">{meta.subtitle}</p>
+						<p class="text-night-content/65 mt-2 text-xs">{project.stack}</p>
 						<div class="text-night-content/75 mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 pt-5 text-sm">
 							<span class="text-night-content/65">{domain}</span>
 							<span class="flex items-center gap-1 font-semibold">
