@@ -195,8 +195,12 @@ const groups = [
 			{
 				src: vouchers,
 				alt: 'Cubby vouchers',
-				headline: 'TODO: vouchers headline',
-				paragraphs: ['TODO: your copy for vouchers.'],
+				headline: 'Free money with a last day',
+				paragraphs: [
+					"We get CDC, SG60 and LifeSG vouchers and credits from the government, and each one has a last day. Whatever we haven't spent by then is just gone, and a few of them end on 31 December 2026. So I put them in Finance with the amount, where we can spend them, and that last day.",
+					"Cubby can't show the actual balance because RedeemSG, LifeSG and MySkillsFuture all sit behind Singpass. So it only tracks the dates, and there's a Check link that opens the official site when I want the real number. Once a voucher is within 45 days of its last day it shows up as expiring soon, and I mark it Used up after we've spent it.",
+					"Later I added the Singapore schemes as presets so I didn't have to type them out. CDC vouchers come as two halves, one for hawkers and heartland shops and one for supermarkets, so a tranche goes in as both.",
+				],
 			},
 		],
 	},
@@ -235,10 +239,19 @@ const stack = [
 	{ role: 'Runtime', tools: 'Go' },
 	{ role: 'Frontend', tools: 'SvelteKit, Tailwind' },
 	{ role: 'Distribution', tools: 'Progressive Web App' },
+	{ role: 'Android', tools: 'Trusted Web Activity, in testing on Google Play' },
 	{ role: 'Data', tools: 'PostgreSQL' },
 	{ role: 'Auth', tools: 'Stytch' },
-	{ role: 'Receipt OCR', tools: 'PaddleOCR' },
+	{ role: 'Receipt OCR', tools: 'PaddleOCR models, Rust, ONNX Runtime' },
 	{ role: 'Observability', tools: 'Grafana Cloud, PostHog, Uptime Kuma' },
+];
+
+// Counted on 18 Dec 2026: first commit 12 Sep 2025, 4,778 commits, and the 28 apps in Cubby's nav map.
+const facts = [
+	{ label: 'Started', value: 'September 2025' },
+	{ label: 'Household', value: '3 people and a dog' },
+	{ label: 'Apps inside', value: '28' },
+	{ label: 'Commits', value: 'About 4,800' },
 ];
 
 const featureName = (alt: string) => {
@@ -270,6 +283,7 @@ const index: IndexItem[] = [
 			{ id: 'dashboard-design', label: 'Making room without making a mess' },
 			{ id: 'visual-feedback', label: 'How it felt after repeated use' },
 			{ id: 'another-user', label: 'Someone else has to want to use it' },
+			{ id: 'took-out', label: 'What I took back out' },
 		],
 	},
 	{
@@ -438,6 +452,14 @@ const index: IndexItem[] = [
 							</div>
 						</div>
 					</div>
+					<dl class="border-base-content/15 mt-12 grid grid-cols-2 gap-x-6 gap-y-6 border-t pt-8 sm:mt-16 sm:grid-cols-4">
+						{facts.map((fact) => (
+							<div>
+								<dt class="text-base-content/55 text-xs font-semibold tracking-wider uppercase">{fact.label}</dt>
+								<dd class="mt-1.5 text-lg leading-snug font-bold">{fact.value}</dd>
+							</div>
+						))}
+					</dl>
 				</div>
 			</section>
 
@@ -502,29 +524,52 @@ const index: IndexItem[] = [
 								id={`cubby-${groupId(group.label)}`}
 								images={group.items.map((item) => ({ full: item.src, alt: item.alt, caption: featureName(item.alt) }))}
 							/>
-						</div>
-						<div class="border-base-content/15 mt-10 border-t">
-							{group.items.map((item) => (
-								<details
-									id={featureId(item.alt)}
-									class="cubby-feature group border-base-content/15 scroll-mt-20 border-b">
-									<summary class="grid min-h-11 cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-4 sm:grid-cols-[8rem_minmax(0,1fr)_auto]">
-										<span class="text-base-content/50 col-span-2 text-xs font-semibold tracking-wider uppercase sm:col-span-1">
-											{featureName(item.alt)}
-										</span>
-										<h4 class="text-lg leading-snug font-bold sm:text-xl">{item.headline}</h4>
-										<Icon
-											name="chevron-right"
-											class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
-										/>
-									</summary>
-									<div class="text-base-content/85 grid max-w-2xl gap-4 pb-8 leading-relaxed sm:pl-36">
-										{item.paragraphs.map((paragraph) => (
-											<p>{paragraph}</p>
-										))}
-									</div>
-								</details>
-							))}
+							<div class="border-base-content/15 mt-10 border-t">
+								{group.items.map((item, index) => (
+									<details
+										id={featureId(item.alt)}
+										class="cubby-feature group border-base-content/15 scroll-mt-20 border-b">
+										<summary class="grid min-h-11 cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-4 sm:grid-cols-[8rem_minmax(0,1fr)_auto]">
+											<span class="text-base-content/50 col-span-2 text-xs font-semibold tracking-wider uppercase sm:col-span-1">
+												{featureName(item.alt)}
+											</span>
+											<h4 class="text-lg leading-snug font-bold sm:text-xl">{item.headline}</h4>
+											<Icon
+												name="chevron-right"
+												class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+											/>
+										</summary>
+										<div class="grid items-start gap-x-4 gap-y-5 pb-8 sm:grid-cols-[8rem_minmax(0,1fr)]">
+											<button
+												type="button"
+												data-gallery-open={index}
+												data-gallery-caption={featureName(item.alt)}
+												class="group/shot border-base-content/20 hover:border-base-content/45 relative hidden w-32 cursor-pointer overflow-hidden border transition-colors sm:block"
+												aria-label={`Open full-size screenshot: ${featureName(item.alt)}`}>
+												<Image
+													src={item.src}
+													alt=""
+													width={230}
+													densities={[1, 2, 3]}
+													loading="lazy"
+													decoding="async"
+													class="block h-auto w-full"
+												/>
+												<span
+													class="absolute right-1.5 bottom-1.5 grid size-8 place-items-center bg-neutral-950/85 text-white opacity-0 transition-opacity group-hover/shot:opacity-100 group-focus-visible/shot:opacity-100"
+													aria-hidden="true">
+													<Icon name="expand" class="size-4" />
+												</span>
+											</button>
+											<div class="text-base-content/85 grid max-w-[33rem] gap-4 leading-relaxed">
+												{item.paragraphs.map((paragraph) => (
+													<p>{paragraph}</p>
+												))}
+											</div>
+										</div>
+									</details>
+								))}
+							</div>
 						</div>
 					</section>
 				))}
@@ -602,7 +647,7 @@ const index: IndexItem[] = [
 							removed both along with the AI model behind them.
 						</p>
 					</div>
-					<details class="cubby-feature group border-base-content/20 mt-10 max-w-3xl border-t pt-5">
+					<details class="cubby-feature group border-base-content/20 mt-10 max-w-3xl border-t pt-5" open>
 						<summary class="cubby-accent inline-flex cursor-pointer list-none items-center gap-2 py-2 font-semibold focus-visible:outline-2 focus-visible:outline-offset-4">
 							Development notes
 							<Icon
@@ -629,6 +674,17 @@ const index: IndexItem[] = [
 								Moving the static frontend to Cloudflare Workers freed the VPS to run the services that needed a server,
 								and the free tier covered the frontend. On the backend side, the API only redeploys when its container
 								image has actually changed.
+							</p>
+							<p>
+								The receipt reader used to be a Python service running RapidOCR. I ported it to Rust on ONNX Runtime
+								with the same PaddleOCR models, and the image went from 749 MB to 153 MB. Reading a real receipt photo
+								also dropped from about 10 seconds of CPU to about 2.
+							</p>
+							<p>
+								The Android app is a Trusted Web Activity, so it's really the same web app opened full screen, and a web
+								deploy reaches it without a store release. I added a home screen widget for ticking off a task or adding
+								to a limit, and timers show their countdown as Live Updates on Android 16. It's still in testing on
+								Google Play, so I add each tester by hand.
 							</p>
 						</div>
 					</details>

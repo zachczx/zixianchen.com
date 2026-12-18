@@ -13,22 +13,22 @@ const homeScreenshots = [
 	{
 		full: homeClassic,
 		alt: 'Classic Cubby desktop Home with stacked Tasks, Limits and Expiry in the old operational dashboard.',
-		caption: 'Classic — one long operational Home',
+		caption: 'Classic: one long operational Home',
 	},
 	{
 		full: homeBubbly,
 		alt: 'Bubbly Cubby desktop Home with a green Daily Life chapter and yellow Household chapter containing white cards.',
-		caption: 'Bubbly — colored chapter containers',
+		caption: 'Bubbly: colored chapter containers',
 	},
 	{
 		full: homeFlat,
 		alt: 'Flat Cubby desktop Home with the colorless Wellbeing and Family areas, including Gym and Coffee among the longer surface.',
-		caption: 'Flat — cleaner, but harder to find things',
+		caption: 'Flat: cleaner, but harder to find things',
 	},
 	{
 		full: homeCurrent,
 		alt: 'Tabbed Cubby desktop Home with Needs You cards and predictable category tabs.',
-		caption: 'Tabs — Needs You and predictable categories',
+		caption: 'Tabs: Needs You and predictable categories',
 	},
 ];
 ---
@@ -249,12 +249,12 @@ const homeScreenshots = [
 			<ScreenshotDialog id="cubby-home-evolution" images={homeScreenshots} />
 		</div>
 
-		<footer class="home-prose home-afterword mt-20 border-t pt-8 sm:mt-28 sm:pt-10">
+		<footer id="home-landed" class="home-prose home-afterword mt-20 scroll-mt-20 border-t pt-8 sm:mt-28 sm:pt-10">
 			<h3 class="min-w-0 text-2xl font-bold">Where it has landed for now</h3>
 			<div class="text-base-content/85 grid min-w-0 gap-4 leading-relaxed">
 				<p>
 					The desktop tabs didn't last. I hardly used any of them besides Overview, and the sidebar already went to the
-					same places. I tried Home without them first, then took them out, so desktop Home is now just Overview, with
+					same places. I tried Home without them first, then took them out, so desktop Home became just Overview, with
 					what needs us and a message when we're all clear.
 				</p>
 				<p>
@@ -267,6 +267,22 @@ const homeScreenshots = [
 					Splitting the compositions also gives mobile and desktop different visual budgets. I can keep some of the
 					color and personality without asking every domain to shout at once. The data and actions underneath are still
 					shared; what changes is what each screen puts in front of me.
+				</p>
+				<p>
+					Desktop has since got the phone's Today panel too. It opens on the date and the most urgent thing, and I can
+					deal with that right there, with the record cards below. So both screens lead with the same item now, even
+					though the rest of each page is laid out differently.
+				</p>
+				<p>
+					Recent came off the phone's Home in December. It showed meals, jobs and moments as cards, so we'd tap in
+					thinking we could add one, but it only led to the Feed and the add button there makes a moment. Now Quick log
+					shows all six logs, and the Feed keeps what was just logged.
+				</p>
+				<p>
+					Some of the color I stripped out is coming back too, just not in the same place. I asked for a review of how
+					Cubby looks, and it turns out the landing page was prettier than the app even with the same font, greens and
+					objects, because it let one thing be big and gave color a whole surface. So most apps now open on their own
+					tint with a large object at the top, and Home keeps its sage.
 				</p>
 			</div>
 		</footer>
