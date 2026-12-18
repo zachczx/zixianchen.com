@@ -6,6 +6,7 @@ import homeClassic from '$lib/screenshots/cubby/home-classic.webp';
 import homeBubbly from '$lib/screenshots/cubby/home-bubbly.webp';
 import homeFlat from '$lib/screenshots/cubby/home-flat.webp';
 import homeCurrent from '$lib/screenshots/cubby/home-current.webp';
+import homeLanded from '$lib/screenshots/cubby/dashboard-desktop.webp';
 
 // Historical provenance: Classic 5b483fdd, Bubbly 1d728caf, Flat ab713495.
 // Tabs 2dc9a4a0 is the first Needs You + desktop-tabs baseline; Cubby #2214 retired the tabs on 5 Dec 2026.
@@ -29,6 +30,14 @@ const homeScreenshots = [
 		full: homeCurrent,
 		alt: 'Tabbed Cubby desktop Home with Needs You cards and predictable category tabs.',
 		caption: 'Tabs: Needs You and predictable categories',
+	},
+];
+
+const landedScreenshots = [
+	{
+		full: homeLanded,
+		alt: "Cubby's desktop Home in December 2026, opening on a sage Today panel with the date and two expired foods, with cards for finance, stock, limits and repairs below and the day's timeline beside them.",
+		caption: 'Home on desktop, December 2026',
 	},
 ];
 ---
@@ -249,9 +258,34 @@ const homeScreenshots = [
 			<ScreenshotDialog id="cubby-home-evolution" images={homeScreenshots} />
 		</div>
 
-		<footer id="home-landed" class="home-prose home-afterword mt-20 scroll-mt-20 border-t pt-8 sm:mt-28 sm:pt-10">
+		<footer
+			id="home-landed"
+			class="home-afterword mt-20 scroll-mt-20 border-t pt-8 sm:mt-28 sm:pt-10"
+			data-screenshot-gallery
+			data-gallery-dialog-id="cubby-home-landed-dialog">
 			<h3 class="min-w-0 text-2xl font-bold">Where it has landed for now</h3>
-			<div class="text-base-content/85 grid min-w-0 gap-4 leading-relaxed">
+			<button
+				type="button"
+				data-gallery-open="0"
+				data-gallery-caption={landedScreenshots[0].caption}
+				class="group/shot border-base-content/20 hover:border-base-content/45 relative block mt-6 w-full cursor-pointer overflow-hidden border transition-colors"
+				aria-label={`Open full-size screenshot: ${landedScreenshots[0].caption}`}>
+				<Image
+					src={landedScreenshots[0].full}
+					alt={landedScreenshots[0].alt}
+					width={1200}
+					densities={[1, 2]}
+					loading="lazy"
+					decoding="async"
+					class="block h-auto w-full"
+				/>
+				<span
+					class="absolute right-1.5 bottom-1.5 grid size-8 place-items-center bg-neutral-950/85 text-white opacity-0 transition-opacity group-hover/shot:opacity-100 group-focus-visible/shot:opacity-100"
+					aria-hidden="true">
+					<Icon name="expand" class="size-4" />
+				</span>
+			</button>
+			<div class="home-prose text-base-content/85 mt-8 leading-relaxed">
 				<p>
 					The desktop tabs didn't last. I hardly used any of them besides Overview, and the sidebar already went to the
 					same places. I tried Home without them first, then took them out, so desktop Home became just Overview, with
@@ -279,12 +313,18 @@ const homeScreenshots = [
 					shows all six logs, and the Feed keeps what was just logged.
 				</p>
 				<p>
+					I did put one photo back at the very bottom, under Lately. It's the latest moment we've posted in the past
+					month, and tapping it just opens that moment. There's no add button beside it this time, and since it sits
+					below everything else, nothing we were used to had to move.
+				</p>
+				<p>
 					Some of the color I stripped out is coming back too, just not in the same place. I asked for a review of how
 					Cubby looks, and it turns out the landing page was prettier than the app even with the same font, greens and
 					objects, because it let one thing be big and gave color a whole surface. So most apps now open on their own
 					tint with a large object at the top, and Home keeps its sage.
 				</p>
 			</div>
+			<ScreenshotDialog id="cubby-home-landed" images={landedScreenshots} />
 		</footer>
 	</div>
 </section>

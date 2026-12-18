@@ -7,6 +7,10 @@ import illness from '$lib/screenshots/cubby/illness.webp';
 import sleep from '$lib/screenshots/cubby/sleep.webp';
 import tasks from '$lib/screenshots/cubby/tasks.webp';
 import limits from '$lib/screenshots/cubby/limits.webp';
+import timeline from '$lib/screenshots/cubby/timeline.webp';
+import beep from '$lib/screenshots/cubby/beep.webp';
+import beepDriverTrip from '$lib/screenshots/cubby/beep-driver-trip.webp';
+import busDriverCab from '$lib/screenshots/cubby/bus-driver-cab.webp';
 
 // The buttons in the entries below open these by position.
 const decisionShots = [
@@ -15,7 +19,28 @@ const decisionShots = [
 	{ full: sleep, alt: 'Cubby sleep', caption: 'Sleep' },
 	{ full: tasks, alt: 'Cubby tasks', caption: 'Tasks' },
 	{ full: limits, alt: 'Cubby limits', caption: 'Limits' },
+	{
+		full: timeline,
+		alt: 'Cubby Timeline for one day, with coffee, vitamins, an art class and drinks in the order they happened',
+		caption: 'Timeline',
+	},
+	{
+		full: busDriverCab,
+		alt: 'Bus Driver with bus 7 leaving Orchard on a 3D street map, its next stops listed above',
+		caption: 'Bus Driver: bus 7 from Orchard',
+	},
+	{
+		full: beepDriverTrip,
+		alt: 'Beep Driver on Holland Road beside the Botanic Gardens, with the next turn and the passenger to pick up',
+		caption: 'Beep Driver: on the way to a pickup',
+	},
+	{
+		full: beep,
+		alt: 'Beep with a pretend ride from Changi Airport to Singapore Zoo drawn across the island, and three cars to choose from',
+		caption: 'Beep: booking a pretend ride',
+	},
 ];
+const firstPlayShot = 6;
 ---
 
 <div class="py-16 sm:py-24" data-screenshot-gallery data-gallery-dialog-id="cubby-decisions-dialog">
@@ -255,6 +280,11 @@ const decisionShots = [
 									it. I could write the observation down immediately and use the more specific inputs when I needed
 									them.
 								</p>
+								<p>
+									Note isn't first anymore though. In December I reordered the buttons by how often we log each one, so
+									Medicine leads now and Note is fourth. All six still fit on the screen, so writing something down is
+									still one tap away.
+								</p>
 							</div>
 							<a
 								class="mt-5 inline-block py-2 text-sm font-semibold underline underline-offset-4"
@@ -439,23 +469,47 @@ const decisionShots = [
 							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
 						/>
 					</summary>
-					<div class="pb-8">
-						<div class="grid gap-4 leading-relaxed">
-							<p>
-								Time was a connection I actually wanted across Cubby. Medicine timings could sit near illness
-								observations, and a day could include meals as well as a workout. I wanted to see what had just happened
-								and what was coming up, which gave Timeline a purpose that the common hub had struggled to find.
-							</p>
-							<p>
-								I considered making it the main screen, but chronology couldn't decide everything that deserved my
-								attention. An overdue Task or a frequently used Limit could matter more than whichever event happened to
-								come next.
-							</p>
-							<p>
-								I kept a compact Timeline on Home, with a full view when I wanted more detail. It tells me roughly where
-								we are in the day without turning Home into a chronological feed.
-							</p>
+					<div class="grid items-start gap-x-8 gap-y-6 pb-8 sm:grid-cols-[minmax(0,1fr)_10rem]">
+						<div>
+							<div class="grid gap-4 leading-relaxed">
+								<p>
+									Time was a connection I actually wanted across Cubby. Medicine timings could sit near illness
+									observations, and a day could include meals as well as a workout. I wanted to see what had just
+									happened and what was coming up, which gave Timeline a purpose that the common hub had struggled to
+									find.
+								</p>
+								<p>
+									I considered making it the main screen, but chronology couldn't decide everything that deserved my
+									attention. An overdue Task or a frequently used Limit could matter more than whichever event happened
+									to come next.
+								</p>
+								<p>
+									I kept a compact Timeline on Home, with a full view when I wanted more detail. It tells me roughly
+									where we are in the day without turning Home into a chronological feed.
+								</p>
+							</div>
 						</div>
+						<button
+							type="button"
+							data-gallery-open="5"
+							data-gallery-caption={decisionShots[5].caption}
+							class="group/shot border-base-content/20 hover:border-base-content/45 relative block w-40 cursor-pointer overflow-hidden border transition-colors"
+							aria-label={`Open full-size screenshot: ${decisionShots[5].caption}`}>
+							<Image
+								src={decisionShots[5].full}
+								alt={decisionShots[5].alt}
+								width={230}
+								densities={[1, 2, 3]}
+								loading="lazy"
+								decoding="async"
+								class="block h-auto w-full"
+							/>
+							<span
+								class="absolute right-1.5 bottom-1.5 grid size-8 place-items-center bg-neutral-950/85 text-white opacity-0 transition-opacity group-hover/shot:opacity-100 group-focus-visible/shot:opacity-100"
+								aria-hidden="true">
+								<Icon name="expand" class="size-4" />
+							</span>
+						</button>
 					</div>
 				</details>
 			</section>
@@ -848,6 +902,31 @@ const decisionShots = [
 								nothing is really booked or paid. I ended up adding actual Singapore bus models with their own engine
 								sounds, and he can drive on real streets or in a pretend town called Toy Town.
 							</p>
+						</div>
+						<div class="mt-6 grid grid-cols-3 items-start gap-3 sm:gap-4">
+							{decisionShots.slice(firstPlayShot).map((shot, index) => (
+								<button
+									type="button"
+									data-gallery-open={firstPlayShot + index}
+									data-gallery-caption={shot.caption}
+									class="group/shot border-base-content/20 hover:border-base-content/45 relative block w-full cursor-pointer overflow-hidden border transition-colors"
+									aria-label={`Open full-size screenshot: ${shot.caption}`}>
+									<Image
+										src={shot.full}
+										alt={shot.alt}
+										width={230}
+										densities={[1, 2, 3]}
+										loading="lazy"
+										decoding="async"
+										class="block h-auto w-full"
+									/>
+									<span
+										class="absolute right-1.5 bottom-1.5 grid size-8 place-items-center bg-neutral-950/85 text-white opacity-0 transition-opacity group-hover/shot:opacity-100 group-focus-visible/shot:opacity-100"
+										aria-hidden="true">
+										<Icon name="expand" class="size-4" />
+									</span>
+								</button>
+							))}
 						</div>
 						<a
 							class="mt-5 inline-block py-2 text-sm font-semibold underline underline-offset-4"
