@@ -17,6 +17,9 @@ import LingoConfusablesOverview from '$lib/screenshots/lingo/confusables-overvie
 import LingoConfusablesDifferentMeanings from '$lib/screenshots/lingo/confusables-different-meanings.webp';
 import LingoConfusablesUsageAndGrammar from '$lib/screenshots/lingo/confusables-usage-and-grammar.webp';
 import LingoConfusablesWordForms from '$lib/screenshots/lingo/confusables-word-forms.webp';
+import LingoTermPage from '$lib/screenshots/lingo/term-mom.webp';
+import LingoAgencyPage from '$lib/screenshots/lingo/agency-govtech.webp';
+import LingoMethodologyEvidence from '$lib/screenshots/lingo/methodology-evidence.webp';
 
 const stack = [
 	{ role: 'Application', tools: 'SvelteKit, Go' },
@@ -24,7 +27,7 @@ const stack = [
 	{ role: 'Data and identity', tools: 'Embedded JSON, PostgreSQL, Stytch' },
 	{ role: 'Product analytics', tools: 'PostHog, Umami' },
 	{ role: 'Observability', tools: 'Grafana Cloud, OpenTelemetry' },
-	{ role: 'Delivery', tools: 'GitHub Actions, Playwright, Coolify' },
+	{ role: 'Delivery', tools: 'GitHub Actions, Playwright, Cloudflare Workers, Coolify' },
 ];
 
 const exploreScreenshots = [
@@ -61,13 +64,19 @@ const newbieScreenshots = [
 		alt: 'Lingo newbie guide showing terms used when attending a meeting',
 		caption: 'Terms that come up in meetings, with explanations and examples.',
 	},
+	{
+		thumbnail: LingoAgencyPage,
+		full: LingoAgencyPage,
+		alt: 'Lingo agency page listing the terms recorded for the Government Technology Agency',
+		caption: 'An agency page lists the terms Lingo records for one agency.',
+	},
 ];
 
 const quizScreenshots = [
 	{
 		thumbnail: LingoQuizRound,
 		full: LingoQuizRound,
-		alt: 'A Lingo starter quiz showing a correct answer for the workplace term Staff',
+		alt: 'A Lingo starter quiz showing a correct answer for the workplace term Working-level',
 		caption: 'A ten-question Starter practice round.',
 	},
 	{
@@ -143,7 +152,7 @@ const confusablesScreenshots = [
 			class="border-base-content/15 grid border-y py-5 lg:grid-cols-[12rem_1fr] lg:gap-8"
 			aria-label="Inside Lingo">
 			<p class="text-base-content/70 font-mono text-xs tracking-wide uppercase">Inside Lingo</p>
-			<ol class="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:mt-0 lg:grid-cols-5">
+			<ol class="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:mt-0 lg:grid-cols-6">
 				<li>
 					<a class="chapter-link" href="#why">
 						Why it exists
@@ -162,6 +171,11 @@ const confusablesScreenshots = [
 				<li>
 					<a class="chapter-link" href="#trust">
 						Earning trust
+					</a>
+				</li>
+				<li>
+					<a class="chapter-link" href="#labs">
+						Trying changes
 					</a>
 				</li>
 				<li>
@@ -210,11 +224,19 @@ const confusablesScreenshots = [
 							<dd>4,831 entries</dd>
 						</div>
 						<div>
+							<dt>Source checked</dt>
+							<dd>4,642 entries</dd>
+						</div>
+						<div>
 							<dt>Newbie guide</dt>
 							<dd>413 terms</dd>
 						</div>
+						<div>
+							<dt>Confusables</dt>
+							<dd>167 guides</dd>
+						</div>
 					</dl>
-					<p class="artifact-caption">As of 17 December 2026.</p>
+					<p class="artifact-caption">As of 18 December 2026.</p>
 				</figure>
 			</div>
 		</section>
@@ -283,6 +305,35 @@ const confusablesScreenshots = [
 						session identifiers are not stored with searches.
 					</p>
 				</div>
+				<div>
+					<h3 class="text-sm font-bold">Review the misses each month</h3>
+					<p class="text-base-content/75 mt-2 text-sm leading-relaxed">
+						Failed searches have already added terms such as EAWG, supernum, VAA and DCS. A monthly review now decides
+						whether each repeated miss needs a new entry, an alias, a search fix or nothing.
+					</p>
+				</div>
+				<div>
+					<h3 class="text-sm font-bold">Suggest while typing</h3>
+					<p class="text-base-content/75 mt-2 text-sm leading-relaxed">
+						Suggestions appear as someone types, and equal matches put newbie guide terms first, so “ki” offers KIV
+						before KidSTART. On the homepage, Enter goes straight to the term page when all of its exact meanings sit on
+						one page.
+					</p>
+				</div>
+				<div>
+					<h3 class="text-sm font-bold">Find the term inside a question</h3>
+					<p class="text-base-content/75 mt-2 text-sm leading-relaxed">
+						A search such as “what is MFA” used to match nothing. Lingo now searches again for the term in the question
+						and says which term the results are for.
+					</p>
+				</div>
+				<div>
+					<h3 class="text-sm font-bold">Tell shared short forms apart</h3>
+					<p class="text-base-content/75 mt-2 text-sm leading-relaxed">
+						86 short forms have two meanings in the same domain, so the domain alone could not separate them. Exact
+						meanings now also show the agency and an example, where the entry records them.
+					</p>
+				</div>
 			</div>
 		</section>
 
@@ -305,6 +356,10 @@ const confusablesScreenshots = [
 					<p>
 						Confusables extends that help to words and phrases that are easy to mix up. Its source-checked guides cover
 						different meanings, word forms, usage and grammar, and Singapore usage.
+					</p>
+					<p>
+						Each agency named by at least eight entries also has its own page, 72 of them for now, so someone joining
+						one can see its vocabulary in one place.
 					</p>
 				</div>
 			</div>
@@ -405,6 +460,11 @@ const confusablesScreenshots = [
 						reports, survey responses and analytics sit in one private panel, while the public forms warn contributors
 						to leave out classified, sensitive or personal information.
 					</p>
+					<p>
+						Almost every entry is source checked, so that label was not the one readers needed to see first. A
+						highlighted tag now appears only when someone should check before using a term, with labels such as “Older
+						term”, “Not yet in force” and “Check current use”, and each tag links to its definition.
+					</p>
 				</div>
 
 				<aside class="border-base-content/25 border-l-2 pl-5">
@@ -414,6 +474,73 @@ const confusablesScreenshots = [
 						references. The models do not answer live searches or publish entries.
 					</p>
 				</aside>
+			</div>
+
+			<figure class="mt-10 min-w-0">
+				<Image
+					src={LingoMethodologyEvidence}
+					alt="Lingo methodology page defining the evidence labels Source checked, Practitioner confirmed, Use may vary, Meaning not confirmed and Not yet reviewed"
+					width={1500}
+					class="border-base-content/20 block w-full border shadow-sm"
+				/>
+				<figcaption class="artifact-caption">The methodology page says what each evidence label means.</figcaption>
+			</figure>
+		</section>
+
+		<section id="labs" class="border-base-content/15 border-t py-16 lg:py-24">
+			<div class="grid items-start gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+				<div>
+					<p class="chapter-kicker">Trying changes</p>
+					<h2 class="chapter-title">A new design is tried beside the page it would replace.</h2>
+					<div class="body-copy">
+						<p>
+							Design changes used to be judged from branch previews or by replacing the live page. Labs now publish a
+							prototype on the live site, with the real glossary, so it can be compared with the page it would replace
+							before anything changes.
+						</p>
+						<p>
+							Labs are never indexed or linked from the site, and each one ends by being promoted into the real page or
+							deleted.
+						</p>
+						<p>
+							Two changes came before Labs. The grey palette gave Lingo little identity of its own, so it became moss
+							green. Lingo also started following the system's dark setting, with a switch in the header for anyone who
+							wants the other one.
+						</p>
+					</div>
+				</div>
+
+				<div class="min-w-0">
+					<figure>
+						<Image
+							src={LingoTermPage}
+							alt="Lingo term page for MOM with Ministry of Manpower set large and the letters M, o and M lit up"
+							width={1500}
+							class="border-base-content/20 block w-full border shadow-sm"
+						/>
+						<figcaption class="artifact-caption">A term page after the lit letters lab was promoted.</figcaption>
+					</figure>
+					<dl class="technical-ledger mt-8">
+						<div>
+							<dt>One search box</dt>
+							<dd>
+								The lab showed that the gain was the search box and not the layout, so only the box was promoted to the
+								homepage.
+							</dd>
+						</div>
+						<div>
+							<dt>Lit letters</dt>
+							<dd>
+								Promoted on 18 December, so a full name is now set large with the letters of its short form lit up, and
+								each fact about an entry sits on its own colour tile.
+							</dd>
+						</div>
+						<div>
+							<dt>Still open</dt>
+							<dd>A homepage that says what Lingo is, and suggestions that mark the words someone typed.</dd>
+						</div>
+					</dl>
+				</div>
 			</div>
 		</section>
 
@@ -434,19 +561,41 @@ const confusablesScreenshots = [
 						<dd>
 							Lingo started as a Go/Templ app. That worked well when it was smaller, but the template fragments got
 							unwieldy as more features were added. I moved the web app to SvelteKit and kept Go as a separate API. The
-							migration was mostly mechanical, with the existing design and behaviour left alone.
+							migration was mostly mechanical, with the existing design and behaviour left alone. The pages are now
+							built ahead of time and served as static files behind a Cloudflare Worker, so there is no Node server, and
+							the reading pages are complete before any JavaScript runs.
+						</dd>
+					</div>
+					<div>
+						<dt>Accounts</dt>
+						<dd>
+							Login used to serve only saved terms on the public site, and almost nobody used it. Saved terms now stay
+							in the browser with no account, and a service worker keeps them readable offline. The last five lookups
+							are kept the same way, and only editors still log in.
 						</dd>
 					</div>
 					<div>
 						<dt>Analytics</dt>
 						<dd>
-							PostHog loads only on selected public pages. Recording stops when someone types a search, and query pages
-							use event tracking without replay. Authentication, submissions and the admin panel are excluded.
+							PostHog loads only on selected public pages. It used to load a full 261 KiB bundle on most of them. I
+							removed session replay, heatmaps and autocapture, so each page now loads one 92 KiB event runtime.
+							Authentication, submissions and the admin panel are excluded.
+						</dd>
+					</div>
+					<div>
+						<dt>Budgets</dt>
+						<dd>
+							Every build reports client JavaScript by route. It fails when a route goes over 102 KiB gzipped, or when
+							the analytics runtime goes over 100 KiB.
 						</dd>
 					</div>
 					<div>
 						<dt>Release</dt>
-						<dd>A typical self-hosted GitHub Actions runner handles CI.</dd>
+						<dd>
+							A typical self-hosted GitHub Actions runner handles CI. A push that changes the API builds the search
+							index for that version first and only then asks Coolify to deploy, so the running API keeps serving until
+							its replacement has an index.
+						</dd>
 					</div>
 				</dl>
 			</div>
