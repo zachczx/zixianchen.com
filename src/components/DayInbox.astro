@@ -1,0 +1,1362 @@
+---
+import type { JobWithTenure } from '../routes/jobs';
+
+interface Props {
+	jobs: JobWithTenure[];
+}
+
+const { jobs } = Astro.props;
+const currentIndex = jobs.findIndex((job) => job.endDate === null);
+const hasCurrent = currentIndex === 0;
+---
+
+<div class="mail mt-10 lg:mt-14" data-mail-root>
+	<div class="mail-workspace">
+		{/* Left Outlook folder rail (wide desktop), with working site links */}
+		<aside class="mail-sidebar" aria-label="Mail folders">
+			<p class="mail-folder-heading" aria-hidden="true">
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					class="size-3">
+					<path d="m6 9 6 6 6-6" />
+				</svg>
+				<span>Favorites</span>
+			</p>
+			<ul class="mail-folder-list">
+				<li>
+					<span class="mail-folder-item" data-active aria-current="true">
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.85"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							class="mail-folder-icon"
+							aria-hidden="true">
+							<polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+							<path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
+						</svg>
+						<span>Inbox</span>
+						<span class="mail-folder-count" data-mail-unread-count aria-live="polite">
+							{jobs.length}
+						</span>
+					</span>
+				</li>
+				<li>
+					<a
+						href="#projects"
+						class="mail-folder-item focus-visible:outline-focus focus-visible:outline-2 focus-visible:outline-offset-[-2px]">
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.85"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							class="mail-folder-icon"
+							aria-hidden="true">
+							<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+						</svg>
+						<span>Night</span>
+					</a>
+				</li>
+				<li>
+					<a
+						href="/blog"
+						class="mail-folder-item focus-visible:outline-focus focus-visible:outline-2 focus-visible:outline-offset-[-2px]">
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.85"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							class="mail-folder-icon"
+							aria-hidden="true">
+							<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+							<path d="M14 2v4a2 2 0 0 0 2 2h4" />
+							<path d="M10 9H8" />
+							<path d="M16 13H8" />
+							<path d="M16 17H8" />
+						</svg>
+						<span>Blog</span>
+					</a>
+				</li>
+				<li>
+					<a
+						href="/contact"
+						class="mail-folder-item focus-visible:outline-focus focus-visible:outline-2 focus-visible:outline-offset-[-2px]">
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.85"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							class="mail-folder-icon"
+							aria-hidden="true">
+							<path d="m22 2-7 20-4-9-9-4Z" />
+							<path d="M22 2 11 13" />
+						</svg>
+						<span>Contact</span>
+					</a>
+				</li>
+				<li>
+					<a
+						href="https://www.linkedin.com/in/zixianchen/"
+						target="_blank"
+						rel="me noopener noreferrer"
+						aria-label="LinkedIn (opens in a new tab)"
+						class="mail-folder-item focus-visible:outline-focus focus-visible:outline-2 focus-visible:outline-offset-[-2px]">
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.85"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							class="mail-folder-icon"
+							aria-hidden="true">
+							<path d="M15 3h6v6" />
+							<path d="M10 14 21 3" />
+							<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+						</svg>
+						<span>LinkedIn</span>
+					</a>
+				</li>
+			</ul>
+		</aside>
+
+		{/* Two-column radio grid: Message List card (col 1) + Reading Pane card (col 2) */}
+		<div
+			class="mail-split"
+			role="radiogroup"
+			aria-label="Career roles"
+			style={`--mail-rows: ${jobs.length + (hasCurrent ? 3 : 1)}`}>
+			<div class="mail-list-surface" aria-hidden="true"></div>
+
+			<div class="mail-pivot">
+				<span class="mail-tab" data-active aria-hidden="true">
+					Focused
+				</span>
+				<a
+					href="#projects"
+					class="mail-tab focus-visible:outline-focus focus-visible:outline-2 focus-visible:outline-offset-[-2px]">
+					Other
+				</a>
+				<span class="mail-filter-icon" aria-hidden="true">
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.85"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						class="size-4">
+						<path d="M3 6h18" />
+						<path d="M7 12h10" />
+						<path d="M10 18h4" />
+					</svg>
+				</span>
+			</div>
+
+			{hasCurrent && (
+				<div class="mail-group-head" style="--grid-row: 2" aria-hidden="true">
+					<span>Current</span>
+				</div>
+			)}
+
+			{jobs.map((job, index) => {
+				const isCurrent = job.endDate === null;
+				const gridRow = hasCurrent ? (index === 0 ? 3 : index + 4) : index + 2;
+				return (
+					<>
+						{hasCurrent && index === 1 && (
+							<div class="mail-group-head" style="--grid-row: 4" aria-hidden="true">
+								<span>Earlier</span>
+							</div>
+						)}
+						<div class="mail-item" style={`--mail-row: ${gridRow}`} data-mail-item={index}>
+							<input
+								type="radio"
+								name="mail-open"
+								id={`mail-${index}`}
+								class="mail-select sr-only"
+								checked={index === 0}
+							/>
+							{/* Every role starts unread; clicking marks it read and right-click toggles via the Outlook menu. */}
+							<label for={`mail-${index}`} class="mail-row" data-unread="" data-mail-row={index}>
+								<span class="mail-avatar" data-tone={job.tone} aria-hidden="true">
+									{job.monogram}
+								</span>
+								<span class="mail-body">
+									<span class="mail-line-top">
+										<span class="mail-sender">{job.sender}</span>
+										<span class="mail-date">{job.year}</span>
+									</span>
+									<span class="mail-line-mid">
+										<span class="mail-role">{job.role}</span>
+										<span class="mail-tenure">
+											<span class="sr-only">Tenure: </span>
+											{job.durationText}
+										</span>
+									</span>
+									<span class="mail-preview">{job.subject}</span>
+								</span>
+							</label>
+
+							{/* Authentic Outlook Reading Pane: single-line Subject, From/To envelope, body, and signature */}
+							<article class="mail-pane" aria-label={job.title}>
+								<header class="mail-pane-subject">
+									<div class="mail-subject-line">
+										<span class="mail-field-key">Subject:</span>
+										<h3>{job.subject}</h3>
+									</div>
+									{isCurrent && <span class="mail-current-badge">Current</span>}
+								</header>
+
+								<div class="mail-pane-sender">
+									<span class="mail-avatar mail-avatar-lg" data-tone="blue" aria-hidden="true">
+										ZC
+									</span>
+									<div class="mail-envelope-rows">
+										<div class="mail-envelope-row">
+											<p class="mail-from-row">
+												<span class="mail-field-key">From:</span>
+												<span class="mail-from-name">Zixian CHEN ({job.agency})</span>
+												<span class="mail-from-role">&lt;{job.email}&gt;</span>
+											</p>
+											<div class="mail-actions">
+												<a
+													href="/contact"
+													title="Reply via contact page"
+													class="mail-action-btn focus-visible:outline-focus focus-visible:outline-2 focus-visible:outline-offset-2"
+													aria-label={`Reply about ${job.title}`}>
+													<svg
+														xmlns="http://www.w3.org/2000/svg"
+														viewBox="0 0 24 24"
+														fill="none"
+														stroke="currentColor"
+														stroke-width="1.85"
+														stroke-linecap="round"
+														stroke-linejoin="round"
+														class="size-4"
+														aria-hidden="true">
+														<polyline points="9 17 4 12 9 7" />
+														<path d="M20 18v-2a4 4 0 0 0-4-4H4" />
+													</svg>
+												</a>
+												<span class="mail-action-deco" aria-hidden="true">
+													<svg
+														xmlns="http://www.w3.org/2000/svg"
+														viewBox="0 0 24 24"
+														fill="none"
+														stroke="currentColor"
+														stroke-width="1.85"
+														stroke-linecap="round"
+														stroke-linejoin="round"
+														class="size-4">
+														<polyline points="7 17 2 12 7 7" />
+														<polyline points="12 17 7 12 12 7" />
+														<path d="M22 18v-2a4 4 0 0 0-4-4H7" />
+													</svg>
+												</span>
+												<span class="mail-action-deco" aria-hidden="true">
+													<svg
+														xmlns="http://www.w3.org/2000/svg"
+														viewBox="0 0 24 24"
+														fill="none"
+														stroke="currentColor"
+														stroke-width="1.85"
+														stroke-linecap="round"
+														stroke-linejoin="round"
+														class="size-4">
+														<polyline points="15 17 20 12 15 7" />
+														<path d="M4 18v-2a4 4 0 0 1 4-4h12" />
+													</svg>
+												</span>
+												<button
+													type="button"
+													title="More actions"
+													aria-label={`More actions for ${job.title}`}
+													aria-haspopup="menu"
+													aria-expanded="false"
+													data-mail-more={index}
+													class="mail-action-btn mail-action-more focus-visible:outline-focus focus-visible:outline-2 focus-visible:outline-offset-2">
+													<svg
+														xmlns="http://www.w3.org/2000/svg"
+														viewBox="0 0 24 24"
+														fill="none"
+														stroke="currentColor"
+														stroke-width="2"
+														stroke-linecap="round"
+														stroke-linejoin="round"
+														class="size-4"
+														aria-hidden="true">
+														<circle cx="5" cy="12" r="1" />
+														<circle cx="12" cy="12" r="1" />
+														<circle cx="19" cy="12" r="1" />
+													</svg>
+												</button>
+											</div>
+										</div>
+										<div class="mail-envelope-row">
+											<p class="mail-meta-line">
+												<span class="mail-field-key">To:</span>
+												<span>You</span>
+											</p>
+											<p class="mail-pane-time">{job.sentDate}</p>
+										</div>
+									</div>
+								</div>
+
+								<div class="mail-pane-body">
+									<p class="mail-body-period">
+										{job.dateRange} ({job.durationText})
+									</p>
+									<ul class="mail-pane-points">
+										{job.details.map((point) => (
+											<li>{point}</li>
+										))}
+									</ul>
+
+									<div class="mail-signature">
+										<p class="mail-sig-closing">Regards,</p>
+										<div class="mail-sig-block">
+											<p class="mail-sig-name">Zixian Chen</p>
+											<p class="mail-sig-role">{job.title}</p>
+										</div>
+									</div>
+								</div>
+							</article>
+						</div>
+					</>
+				);
+			})}
+		</div>
+	</div>
+
+	{/* Outlook-style context menu opened by right-clicking a message row or clicking More (...) */}
+	<div class="mail-menu" role="menu" aria-label="Message actions" data-mail-menu hidden>
+		<a href="/contact" role="menuitem" class="mail-menu-item">
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.85"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				class="mail-menu-icon"
+				aria-hidden="true">
+				<polyline points="9 17 4 12 9 7" />
+				<path d="M20 18v-2a4 4 0 0 0-4-4H4" />
+			</svg>
+			<span>Reply</span>
+		</a>
+		<button type="button" role="menuitem" class="mail-menu-item" data-mail-action="toggle-unread">
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.85"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				class="mail-menu-icon"
+				aria-hidden="true">
+				<rect width="20" height="16" x="2" y="4" rx="2" />
+				<path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+			</svg>
+			<span data-mail-toggle-label>Mark as unread</span>
+		</button>
+		<div class="mail-menu-sep" role="separator"></div>
+		<button type="button" role="menuitem" class="mail-menu-item" data-mail-action="toggle-all">
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.85"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				class="mail-menu-icon"
+				aria-hidden="true">
+				<path d="M18 6 7 17l-5-5" />
+				<path d="m22 10-7.5 7.5L13 16" />
+			</svg>
+			<span data-mail-all-label>Mark all as read</span>
+		</button>
+		<a
+			href="https://www.linkedin.com/in/zixianchen/"
+			target="_blank"
+			rel="me noopener noreferrer"
+			role="menuitem"
+			class="mail-menu-item">
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.85"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				class="mail-menu-icon"
+				aria-hidden="true">
+				<path d="M15 3h6v6" />
+				<path d="M10 14 21 3" />
+				<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+			</svg>
+			<span>LinkedIn</span>
+		</a>
+	</div>
+</div>
+
+<script>
+	const roots = document.querySelectorAll<HTMLElement>('[data-mail-root]');
+
+	for (const root of roots) {
+		const rows = Array.from(root.querySelectorAll<HTMLElement>('[data-mail-row]'));
+		const inputs = Array.from(root.querySelectorAll<HTMLInputElement>('.mail-select'));
+		const countEl = root.querySelector<HTMLElement>('[data-mail-unread-count]');
+		const menu = root.querySelector<HTMLElement>('[data-mail-menu]');
+		const toggleBtn = menu?.querySelector<HTMLButtonElement>('[data-mail-action="toggle-unread"]');
+		const toggleLabel = menu?.querySelector<HTMLElement>('[data-mail-toggle-label]');
+		const allBtn = menu?.querySelector<HTMLButtonElement>('[data-mail-action="toggle-all"]');
+		const allLabel = menu?.querySelector<HTMLElement>('[data-mail-all-label]');
+		const moreBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-mail-more]'));
+
+		let activeIndex: number | null = null;
+		let activeTrigger: HTMLElement | null = null;
+
+		const isUnread = (row: HTMLElement) => row.hasAttribute('data-unread');
+
+		const syncUnreadCount = () => {
+			if (!countEl) return;
+			const unread = rows.filter(isUnread).length;
+			countEl.textContent = unread > 0 ? String(unread) : '';
+			countEl.hidden = unread === 0;
+		};
+
+		const setRowUnread = (index: number, unread: boolean) => {
+			const row = rows[index];
+			if (!row) return;
+			if (unread) {
+				row.setAttribute('data-unread', '');
+			} else {
+				row.removeAttribute('data-unread');
+			}
+			syncUnreadCount();
+		};
+
+		const closeMenu = (restoreFocus = false) => {
+			if (!menu || menu.hidden) return;
+			menu.hidden = true;
+			if (activeTrigger) {
+				activeTrigger.setAttribute('aria-expanded', 'false');
+				if (restoreFocus) activeTrigger.focus();
+			}
+			activeIndex = null;
+			activeTrigger = null;
+		};
+
+		const openMenu = (index: number, x: number, y: number, trigger: HTMLElement | null = null) => {
+			if (!menu || !toggleLabel || !allLabel) return;
+			const row = rows[index];
+			if (!row) return;
+
+			if (activeTrigger && activeTrigger !== trigger) {
+				activeTrigger.setAttribute('aria-expanded', 'false');
+			}
+
+			activeIndex = index;
+			activeTrigger = trigger;
+			toggleLabel.textContent = isUnread(row) ? 'Mark as read' : 'Mark as unread';
+			const unreadCount = rows.filter(isUnread).length;
+			allLabel.textContent = unreadCount > 0 ? 'Mark all as read' : 'Mark all as unread';
+
+			menu.hidden = false;
+			const rect = menu.getBoundingClientRect();
+			const pad = 8;
+			const left = Math.max(pad, Math.min(x, window.innerWidth - rect.width - pad));
+			const top = Math.max(pad, Math.min(y, window.innerHeight - rect.height - pad));
+			menu.style.left = `${left}px`;
+			menu.style.top = `${top}px`;
+
+			if (trigger) {
+				trigger.setAttribute('aria-expanded', 'true');
+			}
+		};
+
+		// Clicking a row or switching via keyboard marks that message as read.
+		rows.forEach((row, index) => {
+			row.addEventListener('click', () => {
+				closeMenu();
+				setRowUnread(index, false);
+			});
+
+			row.addEventListener('contextmenu', (event) => {
+				event.preventDefault();
+				openMenu(index, event.clientX, event.clientY);
+			});
+		});
+
+		inputs.forEach((input, index) => {
+			input.addEventListener('change', () => {
+				if (input.checked) {
+					setRowUnread(index, false);
+				}
+			});
+		});
+
+		moreBtns.forEach((btn) => {
+			btn.addEventListener('click', (event) => {
+				event.stopPropagation();
+				const index = Number(btn.dataset.mailMore);
+				if (activeTrigger === btn && menu && !menu.hidden) {
+					closeMenu();
+					return;
+				}
+				const rect = btn.getBoundingClientRect();
+				openMenu(index, rect.right - 180, rect.bottom + 4, btn);
+				menu?.querySelector<HTMLElement>('[role="menuitem"]')?.focus();
+			});
+		});
+
+		toggleBtn?.addEventListener('click', () => {
+			if (activeIndex === null) return;
+			const row = rows[activeIndex];
+			if (row) {
+				setRowUnread(activeIndex, !isUnread(row));
+			}
+			closeMenu(Boolean(activeTrigger));
+		});
+
+		allBtn?.addEventListener('click', () => {
+			const shouldMarkUnread = rows.filter(isUnread).length === 0;
+			rows.forEach((_, index) => setRowUnread(index, shouldMarkUnread));
+			closeMenu(Boolean(activeTrigger));
+		});
+
+		menu?.addEventListener('keydown', (event) => {
+			const items = Array.from(menu.querySelectorAll<HTMLElement>('[role="menuitem"]'));
+			const current = items.indexOf(document.activeElement as HTMLElement);
+			if (event.key === 'Escape') {
+				event.preventDefault();
+				closeMenu(true);
+			} else if (event.key === 'ArrowDown') {
+				event.preventDefault();
+				items[(current + 1) % items.length]?.focus();
+			} else if (event.key === 'ArrowUp') {
+				event.preventDefault();
+				items[(current - 1 + items.length) % items.length]?.focus();
+			}
+		});
+
+		document.addEventListener('click', (event) => {
+			if (!menu || menu.hidden) return;
+			if (!menu.contains(event.target as Node) && event.target !== activeTrigger) {
+				closeMenu();
+			}
+		});
+
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape') closeMenu(true);
+		});
+
+		window.addEventListener('scroll', () => closeMenu(), { passive: true });
+		window.addEventListener('resize', () => closeMenu());
+
+		syncUnreadCount();
+	}
+</script>
+
+<style>
+	/* Day is styled after New Outlook for Windows: a Fluent gray shell holding the Favorites
+	   folder rail, message list with Current/Earlier groups, and a reading pane with Subject,
+	   avatar + From/To envelope, icon actions, body, and signature. */
+	.mail {
+		--mail-blue: #0f6cbd;
+		--mail-blue-soft: #ebf3fc;
+		--mail-blue-pill: #cfe4fa;
+		--mail-shell: #f3f2f1;
+		--mail-panel: #ffffff;
+		--mail-line: #e1dfdd;
+		--mail-line-soft: #edebe9;
+		--mail-ink: #242424;
+		--mail-soft: #424242;
+		--mail-muted: #616161;
+		--mail-hover: #f5f5f5;
+		--mail-radius: 6px;
+		border: 1px solid var(--mail-line);
+		border-radius: 8px;
+		background: var(--mail-shell);
+		box-shadow:
+			0 1px 2px oklch(0% 0 0 / 0.05),
+			0 14px 34px -18px oklch(0% 0 0 / 0.18);
+		color: var(--mail-ink);
+		font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+		font-size: 0.875rem;
+		line-height: 1.45;
+		overflow: hidden;
+	}
+
+	.mail-workspace {
+		padding: 0.5rem;
+	}
+
+	.mail-sidebar {
+		display: none;
+	}
+
+	.mail-split {
+		position: relative;
+		border: 1px solid var(--mail-line);
+		border-radius: var(--mail-radius);
+		background: var(--mail-panel);
+		overflow: hidden;
+	}
+
+	.mail-list-surface {
+		display: none;
+	}
+
+	.mail-pivot {
+		display: flex;
+		align-items: center;
+		border-bottom: 1px solid var(--mail-line);
+		padding-inline: 0.5rem 0.875rem;
+	}
+
+	.mail-tab {
+		position: relative;
+		display: inline-flex;
+		min-height: 2.5rem;
+		align-items: center;
+		padding-inline: 0.75rem;
+		color: var(--mail-muted);
+		font-size: 0.875rem;
+		font-weight: 600;
+		text-decoration: none;
+		transition: color 140ms ease;
+	}
+
+	.mail-tab[data-active] {
+		color: var(--mail-ink);
+	}
+
+	.mail-tab[data-active]::after {
+		content: '';
+		position: absolute;
+		inset: auto 0.75rem 0;
+		height: 2.5px;
+		border-radius: 2px 2px 0 0;
+		background: var(--mail-blue);
+	}
+
+	a.mail-tab:hover {
+		color: var(--mail-ink);
+	}
+
+	.mail-filter-icon {
+		display: inline-flex;
+		margin-left: auto;
+		align-items: center;
+		color: var(--mail-muted);
+	}
+
+	.mail-group-head {
+		border-bottom: 1px solid var(--mail-line-soft);
+		background: #faf9f8;
+		padding: 0.4375rem 0.875rem;
+		color: var(--mail-soft);
+		font-size: 0.75rem;
+		font-weight: 600;
+	}
+
+	.mail-item {
+		position: relative;
+		border-bottom: 1px solid var(--mail-line-soft);
+	}
+
+	.mail-item:last-child {
+		border-bottom: 0;
+	}
+
+	.mail-row {
+		position: relative;
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		column-gap: 0.75rem;
+		align-items: start;
+		padding: 0.8125rem 0.875rem 0.8125rem 1rem;
+		cursor: pointer;
+		transition: background-color 120ms ease;
+	}
+
+	.mail-row:hover {
+		background: var(--mail-hover);
+	}
+
+	/* Left blue rail belongs strictly to unread messages, matching Outlook's unread vs selected states. */
+	.mail-row[data-unread] {
+		box-shadow: inset 3px 0 0 var(--mail-blue);
+	}
+
+	.mail-select:checked + .mail-row {
+		background: var(--mail-blue-soft);
+	}
+
+	.mail-select:focus-visible + .mail-row {
+		outline: 2px solid var(--mail-blue);
+		outline-offset: -2px;
+	}
+
+	.mail-avatar {
+		display: grid;
+		width: 2rem;
+		height: 2rem;
+		margin-top: 0.125rem;
+		flex: none;
+		place-items: center;
+		border-radius: 9999px;
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.02em;
+	}
+
+	.mail-avatar[data-tone='blue'] {
+		background: oklch(91% 0.036 252);
+		color: oklch(34% 0.1 252);
+	}
+
+	.mail-avatar[data-tone='teal'] {
+		background: oklch(91% 0.03 205);
+		color: oklch(34% 0.075 205);
+	}
+
+	.mail-avatar[data-tone='ochre'] {
+		background: oklch(92% 0.038 78);
+		color: oklch(37% 0.078 70);
+	}
+
+	.mail-avatar[data-tone='plum'] {
+		background: oklch(91% 0.03 312);
+		color: oklch(35% 0.082 312);
+	}
+
+	.mail-avatar[data-tone='sage'] {
+		background: oklch(91% 0.032 152);
+		color: oklch(34% 0.078 152);
+	}
+
+	.mail-avatar[data-tone='terracotta'] {
+		background: oklch(91% 0.036 38);
+		color: oklch(36% 0.088 38);
+	}
+
+	.mail-body {
+		display: grid;
+		min-width: 0;
+		gap: 0.1rem;
+	}
+
+	.mail-line-top,
+	.mail-line-mid {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem;
+		min-width: 0;
+	}
+
+	.mail-sender {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font-size: 0.875rem;
+		font-weight: 500;
+		line-height: 1.3;
+		color: var(--mail-ink);
+	}
+
+	.mail-row[data-unread] .mail-sender {
+		font-weight: 700;
+	}
+
+	.mail-date {
+		flex: none;
+		color: var(--mail-muted);
+		font-size: 0.75rem;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+
+	.mail-row[data-unread] .mail-date {
+		color: var(--mail-blue);
+		font-weight: 700;
+	}
+
+	.mail-role {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font-size: 0.8125rem;
+		font-weight: 400;
+		color: var(--mail-soft);
+	}
+
+	.mail-row[data-unread] .mail-role {
+		color: var(--mail-blue);
+		font-weight: 600;
+	}
+
+	.mail-tenure {
+		flex: none;
+		color: var(--mail-muted);
+		font-size: 0.75rem;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+
+	.mail-preview {
+		display: -webkit-box;
+		overflow: hidden;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		margin-top: 0.1rem;
+		color: var(--mail-muted);
+		font-size: 0.8125rem;
+		line-height: 1.38;
+	}
+
+	/* Below desktop, selected row and its inline details share one continuous blue-tinted block. */
+	.mail-item:has(> .mail-select:checked) {
+		background: var(--mail-blue-soft);
+	}
+
+	.mail-item:has(> .mail-row[data-unread]):has(> .mail-select:checked) {
+		box-shadow: inset 3px 0 0 var(--mail-blue);
+	}
+
+	.mail-item:has(> .mail-select:checked) > .mail-row {
+		background: transparent;
+		box-shadow: none;
+	}
+
+	.mail-pane {
+		display: none;
+		padding: 0 1rem 1rem 3.75rem;
+	}
+
+	.mail-select:checked ~ .mail-pane {
+		display: block;
+	}
+
+	.mail-pane-subject,
+	.mail-avatar-lg,
+	.mail-from-row,
+	.mail-actions,
+	.mail-meta-line,
+	.mail-pane-time,
+	.mail-signature {
+		display: none;
+	}
+
+	.mail-body-period {
+		color: var(--mail-muted);
+		font-size: 0.8125rem;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.mail-pane-points {
+		max-width: 58ch;
+		margin-top: 0.5rem;
+		padding-left: 1.125rem;
+		list-style: disc;
+		color: var(--mail-soft);
+		font-size: 0.875rem;
+		line-height: 1.55;
+	}
+
+	.mail-pane-points li + li {
+		margin-top: 0.375rem;
+	}
+
+	/* Outlook Fluent context menu */
+	.mail-menu {
+		position: fixed;
+		z-index: 60;
+		min-width: 12rem;
+		border: 1px solid var(--mail-line);
+		border-radius: 6px;
+		background: var(--mail-panel);
+		padding: 0.25rem;
+		box-shadow:
+			0 2px 6px oklch(0% 0 0 / 0.08),
+			0 12px 28px -8px oklch(0% 0 0 / 0.2);
+		color: var(--mail-ink);
+		font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+		font-size: 0.8125rem;
+	}
+
+	.mail-menu[hidden] {
+		display: none;
+	}
+
+	.mail-menu-item {
+		display: flex;
+		width: 100%;
+		align-items: center;
+		gap: 0.625rem;
+		border: 0;
+		border-radius: 4px;
+		background: transparent;
+		padding: 0.4375rem 0.625rem;
+		color: var(--mail-ink);
+		font-size: inherit;
+		text-align: left;
+		text-decoration: none;
+		cursor: pointer;
+		transition: background-color 100ms ease;
+	}
+
+	.mail-menu-item:hover,
+	.mail-menu-item:focus-visible {
+		background: var(--mail-blue-soft);
+		outline: none;
+	}
+
+	.mail-menu-icon {
+		width: 0.9375rem;
+		height: 0.9375rem;
+		flex: none;
+		color: var(--mail-blue);
+	}
+
+	.mail-menu-sep {
+		height: 1px;
+		margin: 0.25rem 0.375rem;
+		background: var(--mail-line-soft);
+	}
+
+	@media (min-width: 40rem) {
+		.mail-row {
+			column-gap: 0.875rem;
+			padding: 0.875rem 1.125rem;
+		}
+
+		.mail-avatar {
+			width: 2.125rem;
+			height: 2.125rem;
+		}
+
+		.mail-pane {
+			padding: 0 1.125rem 1rem 4.125rem;
+		}
+	}
+
+	@media (min-width: 60rem) {
+		.mail-workspace {
+			padding: 0.625rem;
+		}
+
+		/* Two distinct floating white panels on the Fluent gray shell, separated by a 10px gutter. */
+		.mail-split {
+			display: grid;
+			grid-template-columns: 21.5rem minmax(0, 1fr);
+			grid-template-rows: repeat(var(--mail-rows), auto) 1fr;
+			column-gap: 0.625rem;
+			border: 0;
+			border-radius: 0;
+			background: transparent;
+			overflow: visible;
+		}
+
+		.mail-list-surface {
+			display: block;
+			grid-column: 1;
+			grid-row: 1 / -1;
+			border: 1px solid var(--mail-line);
+			border-radius: var(--mail-radius);
+			background: var(--mail-panel);
+			pointer-events: none;
+		}
+
+		.mail-pivot {
+			position: relative;
+			z-index: 1;
+			grid-column: 1;
+			grid-row: 1;
+			margin: 1px 1px 0;
+			border-radius: calc(var(--mail-radius) - 1px) calc(var(--mail-radius) - 1px) 0 0;
+			background: var(--mail-panel);
+		}
+
+		.mail-group-head {
+			position: relative;
+			z-index: 1;
+			grid-column: 1;
+			grid-row: var(--grid-row);
+			margin-inline: 1px;
+		}
+
+		.mail-item {
+			display: contents;
+			border-bottom: 0;
+		}
+
+		.mail-item:has(> .mail-select:checked),
+		.mail-item:has(> .mail-row[data-unread]):has(> .mail-select:checked) {
+			background: transparent;
+			box-shadow: none;
+		}
+
+		.mail-item:has(> .mail-select:checked) > .mail-row {
+			background: var(--mail-blue-soft);
+		}
+
+		.mail-item:has(> .mail-select:checked) > .mail-row[data-unread] {
+			box-shadow: inset 3px 0 0 var(--mail-blue);
+		}
+
+		.mail-select,
+		.mail-row {
+			position: relative;
+			z-index: 1;
+			grid-column: 1;
+			grid-row: var(--mail-row);
+		}
+
+		.mail-row {
+			margin-inline: 1px;
+			border-bottom: 1px solid var(--mail-line-soft);
+			padding: 0.75rem 0.875rem 0.75rem 1rem;
+		}
+
+		.mail-item:last-child > .mail-row {
+			margin-bottom: 1px;
+			border-bottom-left-radius: calc(var(--mail-radius) - 1px);
+			border-bottom-right-radius: calc(var(--mail-radius) - 1px);
+		}
+
+		.mail-preview {
+			-webkit-line-clamp: 1;
+		}
+
+		/* Right white Reading Pane matching the New Outlook reading-pane layout. */
+		.mail-pane {
+			grid-column: 2;
+			grid-row: 1 / -1;
+			border: 1px solid var(--mail-line);
+			border-radius: var(--mail-radius);
+			background: var(--mail-panel);
+			padding: 0;
+			overflow: hidden;
+		}
+
+		.mail-select:checked ~ .mail-pane {
+			display: flex;
+			flex-direction: column;
+		}
+
+		.mail-pane-subject {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 0.75rem;
+			border-bottom: 1px solid var(--mail-line-soft);
+			padding: 0.9375rem 1.25rem;
+		}
+
+		.mail-subject-line {
+			display: flex;
+			align-items: baseline;
+			gap: 0.4375rem;
+			min-width: 0;
+		}
+
+		.mail-field-key {
+			flex: none;
+			color: var(--mail-muted);
+			font-size: 0.8125rem;
+			font-weight: 500;
+		}
+
+		.mail-pane-subject h3 {
+			font-size: 0.96875rem;
+			font-weight: 600;
+			line-height: 1.35;
+			color: var(--mail-ink);
+		}
+
+		.mail-current-badge {
+			flex: none;
+			border-radius: 4px;
+			background: var(--mail-blue-soft);
+			padding: 0.125rem 0.5rem;
+			color: var(--mail-blue);
+			font-size: 0.75rem;
+			font-weight: 600;
+		}
+
+		.mail-pane-sender {
+			display: grid;
+			grid-template-columns: auto minmax(0, 1fr);
+			align-items: start;
+			gap: 0.75rem;
+			border-bottom: 1px solid var(--mail-line-soft);
+			padding: 0.9375rem 1.25rem;
+		}
+
+		.mail-avatar-lg {
+			display: grid;
+			width: 2.25rem;
+			height: 2.25rem;
+			margin-top: 0.125rem;
+			font-size: 0.75rem;
+		}
+
+		.mail-envelope-rows {
+			display: grid;
+			gap: 0.25rem;
+			min-width: 0;
+		}
+
+		.mail-envelope-row {
+			display: flex;
+			align-items: baseline;
+			justify-content: space-between;
+			gap: 0.75rem;
+			min-width: 0;
+		}
+
+		.mail-from-row {
+			display: flex;
+			align-items: baseline;
+			gap: 0.35rem;
+			min-width: 0;
+			font-size: 0.8125rem;
+			line-height: 1.35;
+			white-space: nowrap;
+		}
+
+		.mail-from-name {
+			color: var(--mail-ink);
+			font-weight: 600;
+		}
+
+		.mail-from-role {
+			overflow: hidden;
+			text-overflow: ellipsis;
+			color: var(--mail-muted);
+			font-size: 0.8125rem;
+		}
+
+		.mail-meta-line {
+			display: flex;
+			align-items: baseline;
+			gap: 0.35rem;
+			min-width: 0;
+			color: var(--mail-soft);
+			font-size: 0.8125rem;
+			line-height: 1.35;
+		}
+
+		.mail-actions {
+			display: inline-flex;
+			flex: none;
+			align-items: center;
+			gap: 0.125rem;
+		}
+
+		.mail-action-btn,
+		.mail-action-deco {
+			display: inline-grid;
+			width: 1.625rem;
+			height: 1.625rem;
+			place-items: center;
+			border: 0;
+			border-radius: 4px;
+			background: transparent;
+			color: var(--mail-blue);
+		}
+
+		.mail-action-btn {
+			text-decoration: none;
+			cursor: pointer;
+			transition: background-color 120ms ease;
+		}
+
+		.mail-action-btn:hover {
+			background: var(--mail-blue-soft);
+		}
+
+		.mail-action-deco {
+			opacity: 0.78;
+		}
+
+		.mail-action-more {
+			color: var(--mail-muted);
+		}
+
+		.mail-pane-time {
+			display: block;
+			flex: none;
+			color: var(--mail-muted);
+			font-size: 0.75rem;
+			font-variant-numeric: tabular-nums;
+			white-space: nowrap;
+		}
+
+		.mail-pane-body {
+			padding: 1.25rem 1.25rem 1.75rem;
+		}
+
+		.mail-body-period {
+			margin-bottom: 0.75rem;
+			color: var(--mail-muted);
+			font-size: 0.8125rem;
+			font-weight: 500;
+		}
+
+		.mail-pane-points {
+			margin-top: 0;
+			color: var(--mail-ink);
+			font-size: 0.9375rem;
+			line-height: 1.65;
+		}
+
+		.mail-pane-points li + li {
+			margin-top: 0.625rem;
+		}
+
+		.mail-signature {
+			display: block;
+			margin-top: 1.5rem;
+		}
+
+		.mail-sig-closing {
+			color: var(--mail-ink);
+			font-size: 0.9375rem;
+			line-height: 1.6;
+		}
+
+		.mail-sig-block {
+			margin-top: 0.875rem;
+			font-family: 'Aptos', 'Calibri', 'Segoe UI', system-ui, sans-serif;
+			line-height: 1.45;
+		}
+
+		.mail-sig-name {
+			color: color-mix(in oklab, var(--mail-blue) 76%, var(--mail-ink));
+			font-size: 1.0625rem;
+			font-weight: 700;
+			letter-spacing: -0.01em;
+		}
+
+		.mail-sig-role {
+			margin-top: 0.125rem;
+			color: var(--mail-soft);
+			font-size: 0.9375rem;
+			font-style: italic;
+		}
+	}
+
+	/* Add the left Outlook Favorites folder rail on full desktop widths (>= 70rem). */
+	@media (min-width: 70rem) {
+		.mail-workspace {
+			display: grid;
+			grid-template-columns: 9.25rem minmax(0, 1fr);
+			gap: 0.5rem;
+			padding: 0.625rem 0.625rem 0.625rem 0.375rem;
+		}
+
+		.mail-sidebar {
+			display: block;
+			padding: 0.25rem;
+		}
+
+		.mail-folder-heading {
+			display: flex;
+			align-items: center;
+			gap: 0.375rem;
+			padding: 0.375rem 0.5rem;
+			color: var(--mail-ink);
+			font-size: 0.8125rem;
+			font-weight: 600;
+		}
+
+		.mail-folder-list {
+			display: grid;
+			gap: 0.125rem;
+			margin-top: 0.25rem;
+			list-style: none;
+			padding: 0;
+		}
+
+		.mail-folder-item {
+			display: flex;
+			align-items: center;
+			gap: 0.5625rem;
+			border-radius: 4px;
+			padding: 0.4375rem 0.625rem;
+			color: var(--mail-soft);
+			font-size: 0.8125rem;
+			font-weight: 500;
+			text-decoration: none;
+			transition: background-color 120ms ease;
+		}
+
+		a.mail-folder-item:hover {
+			background: #e5e4e2;
+			color: var(--mail-ink);
+		}
+
+		.mail-folder-item[data-active] {
+			background: var(--mail-blue-pill);
+			color: var(--mail-ink);
+			font-weight: 600;
+		}
+
+		.mail-folder-icon {
+			width: 0.9375rem;
+			height: 0.9375rem;
+			flex: none;
+			color: var(--mail-muted);
+		}
+
+		.mail-folder-item[data-active] .mail-folder-icon {
+			color: var(--mail-blue);
+		}
+
+		.mail-folder-count {
+			margin-left: auto;
+			color: var(--mail-blue);
+			font-size: 0.75rem;
+			font-weight: 600;
+			font-variant-numeric: tabular-nums;
+		}
+
+		.mail-folder-count[hidden] {
+			display: none;
+		}
+
+		.mail-split {
+			grid-template-columns: 21.25rem minmax(0, 1fr);
+		}
+	}
+</style>
