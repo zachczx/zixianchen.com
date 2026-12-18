@@ -1,8 +1,24 @@
 ---
+import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
+import ScreenshotDialog from '../ScreenshotDialog.astro';
+import stock from '$lib/screenshots/cubby/stock.webp';
+import illness from '$lib/screenshots/cubby/illness.webp';
+import sleep from '$lib/screenshots/cubby/sleep.webp';
+import tasks from '$lib/screenshots/cubby/tasks.webp';
+import limits from '$lib/screenshots/cubby/limits.webp';
+
+// The buttons in the entries below open these by position.
+const decisionShots = [
+	{ full: stock, alt: 'Cubby stock', caption: 'Stock' },
+	{ full: illness, alt: 'Cubby illness log', caption: 'Illness log' },
+	{ full: sleep, alt: 'Cubby sleep', caption: 'Sleep' },
+	{ full: tasks, alt: 'Cubby tasks', caption: 'Tasks' },
+	{ full: limits, alt: 'Cubby limits', caption: 'Limits' },
+];
 ---
 
-<div class="py-16 sm:py-24">
+<div class="py-16 sm:py-24" data-screenshot-gallery data-gallery-dialog-id="cubby-decisions-dialog">
 	<header class="max-w-2xl">
 		<h2 id="decisions-title" class="text-3xl font-bold tracking-tight sm:text-4xl">
 			Designing Cubby by living with it
@@ -19,6 +35,38 @@ import Icon from '../Icon.astro';
 				<h3 class="border-base-content/30 border-t pt-6 pb-2 text-3xl leading-snug font-bold">
 					What I reach for every day
 				</h3>
+				<details
+					id="shared-hub"
+					class="cubby-feature group border-base-content/15 scroll-mt-28 border-b last:border-b-0"
+					open>
+					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
+						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">
+							I tried to put too much into the same interaction
+						</h4>
+						<Icon
+							name="chevron-right"
+							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+						/>
+					</summary>
+					<div class="pb-8">
+						<div class="grid gap-4 leading-relaxed">
+							<p>
+								I kept coming back to the idea of a common hub for Tasks, Limits and the other logs. They had quite a
+								lot in common underneath, especially timestamps and histories, so it seemed like there should be a way
+								to bring them together. Each attempt mostly felt like I'd put several features next to each other.
+							</p>
+							<p>
+								Logging a drink takes almost no thought, but a Task might need me to decide whether to do it now or
+								leave it. With an illness, I might want to write quite a bit about what happened.
+							</p>
+							<p>
+								A Limit also needs to show how the week is going after I add something. An illness entry might need a
+								photo or a medicine dose. I still wanted to reuse code where it helped. I think the shared schema fooled
+								me into thinking the UI should be shared too.
+							</p>
+						</div>
+					</div>
+				</details>
 				<details
 					id="daily-actions"
 					class="cubby-feature group border-base-content/15 scroll-mt-28 border-b last:border-b-0">
@@ -50,38 +98,6 @@ import Icon from '../Icon.astro';
 						<a class="mt-5 inline-block py-2 text-sm font-semibold underline underline-offset-4" href="#home-design">
 							See how Home evolved
 						</a>
-					</div>
-				</details>
-				<details
-					id="shared-hub"
-					class="cubby-feature group border-base-content/15 scroll-mt-28 border-b last:border-b-0"
-					open>
-					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
-						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">
-							I tried to put too much into the same interaction
-						</h4>
-						<Icon
-							name="chevron-right"
-							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
-						/>
-					</summary>
-					<div class="pb-8">
-						<div class="grid gap-4 leading-relaxed">
-							<p>
-								I kept coming back to the idea of a common hub for Tasks, Limits and the other logs. They had quite a
-								lot in common underneath, especially timestamps and histories, so it seemed like there should be a way
-								to bring them together. Each attempt mostly felt like I'd put several features next to each other.
-							</p>
-							<p>
-								Logging a drink takes almost no thought, but a Task might need me to decide whether to do it now or
-								leave it. With an illness, I might want to write quite a bit about what happened.
-							</p>
-							<p>
-								A Limit also needs to show how the week is going after I add something. An illness entry might need a
-								photo or a medicine dose. I still wanted to reuse code where it helped. I think the shared schema fooled
-								me into thinking the UI should be shared too.
-							</p>
-						</div>
 					</div>
 				</details>
 				<details
@@ -143,6 +159,68 @@ import Icon from '../Icon.astro';
 					Where the data model stopped helping
 				</h3>
 				<details
+					id="stock-domain"
+					class="cubby-feature group border-base-content/15 scroll-mt-28 border-b last:border-b-0"
+					open>
+					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
+						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">
+							Stock outgrew the task it started on
+						</h4>
+						<Icon
+							name="chevron-right"
+							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+						/>
+					</summary>
+					<div class="grid items-start gap-x-8 gap-y-6 pb-8 sm:grid-cols-[minmax(0,1fr)_10rem]">
+						<div>
+							<div class="grid gap-4 leading-relaxed">
+								<p>
+									My first go at stock was to add it to Tasks. A recurring "Check kibble" task could record how much was
+									left each time I logged it, with an amount to order below. It reused the due dates and reminders I
+									already had.
+								</p>
+								<p>
+									Ticking the task from Home never asked for an amount, though, and no screen showed what we had, so the
+									readings sat on a task page I rarely opened. Each supply also needed a task of its own, so kibble,
+									NexGard and soap would have been three separate checks.
+								</p>
+								<p>
+									I split Stock out into supplies, readings of what's left, and stocktakes that group several supplies
+									into one check. A stocktake is still a task underneath, so it keeps the schedule, delays and vacation
+									pauses, but checking it means going down a list and noting an amount for each supply. The tasks I'd
+									set up moved across with their readings.
+								</p>
+							</div>
+							<a
+								class="mt-5 inline-block py-2 text-sm font-semibold underline underline-offset-4"
+								href="#feature-stock">
+								See the stock feature
+							</a>
+						</div>
+						<button
+							type="button"
+							data-gallery-open="0"
+							data-gallery-caption={decisionShots[0].caption}
+							class="group/shot border-base-content/20 hover:border-base-content/45 relative block w-40 cursor-pointer overflow-hidden border transition-colors"
+							aria-label={`Open full-size screenshot: ${decisionShots[0].caption}`}>
+							<Image
+								src={decisionShots[0].full}
+								alt={decisionShots[0].alt}
+								width={230}
+								densities={[1, 2, 3]}
+								loading="lazy"
+								decoding="async"
+								class="block h-auto w-full"
+							/>
+							<span
+								class="absolute right-1.5 bottom-1.5 grid size-8 place-items-center bg-neutral-950/85 text-white opacity-0 transition-opacity group-hover/shot:opacity-100 group-focus-visible/shot:opacity-100"
+								aria-hidden="true">
+								<Icon name="expand" class="size-4" />
+							</span>
+						</button>
+					</div>
+				</details>
+				<details
 					id="natural-capture"
 					class="cubby-feature group border-base-content/15 scroll-mt-28 border-b last:border-b-0">
 					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
@@ -152,35 +230,59 @@ import Icon from '../Icon.astro';
 							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
 						/>
 					</summary>
-					<div class="pb-8">
-						<div class="grid gap-4 leading-relaxed">
-							<p>
-								I had structured symptoms in the illness tracker because I thought they'd be useful to compare later.
-								But when my son was unwell, I often just wanted to record what I'd noticed. Something like a small ulcer
-								under his tongue the night before, then a painful sore on his foot in the morning, although he otherwise
-								seemed well.
-							</p>
-							<p>
-								Choosing symptom categories felt like too much work. I could write down what I saw without having to
-								decide exactly what to call it. Temperature and medicine timings were different because those were
-								already specific things I wanted to record.
-							</p>
-							<p>
-								A photo could help me see how something had changed, while a doctor's note kept what had been assessed
-								or advised. Those were useful things to capture in their own forms. Structured symptoms might still be
-								useful later. But when my son was unwell, categorizing everything while I was trying to record what
-								happened was just annoying.
-							</p>
-							<p>
-								So I made Note the first action in Add an update, with structured symptoms still available alongside it.
-								I could write the observation down immediately and use the more specific inputs when I needed them.
-							</p>
+					<div class="grid items-start gap-x-8 gap-y-6 pb-8 sm:grid-cols-[minmax(0,1fr)_10rem]">
+						<div>
+							<div class="grid gap-4 leading-relaxed">
+								<p>
+									I had structured symptoms in the illness tracker because I thought they'd be useful to compare later.
+									But when my son was unwell, I often just wanted to record what I'd noticed. Something like a small
+									ulcer under his tongue the night before, then a painful sore on his foot in the morning, although he
+									otherwise seemed well.
+								</p>
+								<p>
+									Choosing symptom categories felt like too much work. I could write down what I saw without having to
+									decide exactly what to call it. Temperature and medicine timings were different because those were
+									already specific things I wanted to record.
+								</p>
+								<p>
+									A photo could help me see how something had changed, while a doctor's note kept what had been assessed
+									or advised. Those were useful things to capture in their own forms. Structured symptoms might still be
+									useful later. But when my son was unwell, categorizing everything while I was trying to record what
+									happened was just annoying.
+								</p>
+								<p>
+									So I made Note the first action in Add an update, with structured symptoms still available alongside
+									it. I could write the observation down immediately and use the more specific inputs when I needed
+									them.
+								</p>
+							</div>
+							<a
+								class="mt-5 inline-block py-2 text-sm font-semibold underline underline-offset-4"
+								href="#feature-illness-log">
+								See the illness feature
+							</a>
 						</div>
-						<a
-							class="mt-5 inline-block py-2 text-sm font-semibold underline underline-offset-4"
-							href="#feature-illness-log">
-							See the illness feature
-						</a>
+						<button
+							type="button"
+							data-gallery-open="1"
+							data-gallery-caption={decisionShots[1].caption}
+							class="group/shot border-base-content/20 hover:border-base-content/45 relative block w-40 cursor-pointer overflow-hidden border transition-colors"
+							aria-label={`Open full-size screenshot: ${decisionShots[1].caption}`}>
+							<Image
+								src={decisionShots[1].full}
+								alt={decisionShots[1].alt}
+								width={230}
+								densities={[1, 2, 3]}
+								loading="lazy"
+								decoding="async"
+								class="block h-auto w-full"
+							/>
+							<span
+								class="absolute right-1.5 bottom-1.5 grid size-8 place-items-center bg-neutral-950/85 text-white opacity-0 transition-opacity group-hover/shot:opacity-100 group-focus-visible/shot:opacity-100"
+								aria-hidden="true">
+								<Icon name="expand" class="size-4" />
+							</span>
+						</button>
 					</div>
 				</details>
 				<details
@@ -195,64 +297,52 @@ import Icon from '../Icon.astro';
 							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
 						/>
 					</summary>
-					<div class="pb-8">
-						<div class="grid gap-4 leading-relaxed">
-							<p>
-								When I wanted to record sleepwalking, I already had Tasks and Illness in Cubby. It would have been
-								convenient to put the episode into whichever existing feature was closest, but neither felt like a
-								convincing fit. An unusual observation didn't automatically belong in an illness record.
-							</p>
-							<p>
-								A generic event log would have lost the sleep context too. I wanted to keep an episode with the night it
-								happened, alongside sleep and wake times. Naps and patterns across nights also made more sense together,
-								so Sleep got its own model.
-							</p>
-							<p>
-								Even then, midnight turned out to be the wrong place to end a sleep day, because Timeline split days
-								there and pushed a 1 AM episode onto the next day instead of keeping it with the evening before. Now a
-								sleep day starts when he wakes up and runs through his nap, bedtime, and the last episode of the night.
-							</p>
-							<p>
-								That still left a separate question about where it should appear. Sleep could have its own proper record
-								without automatically earning a card on Home or a prime navigation slot.
-							</p>
+					<div class="grid items-start gap-x-8 gap-y-6 pb-8 sm:grid-cols-[minmax(0,1fr)_10rem]">
+						<div>
+							<div class="grid gap-4 leading-relaxed">
+								<p>
+									When I wanted to record sleepwalking, I already had Tasks and Illness in Cubby. It would have been
+									convenient to put the episode into whichever existing feature was closest, but neither felt like a
+									convincing fit. An unusual observation didn't automatically belong in an illness record.
+								</p>
+								<p>
+									A generic event log would have lost the sleep context too. I wanted to keep an episode with the night
+									it happened, alongside sleep and wake times. Naps and patterns across nights also made more sense
+									together, so Sleep got its own model.
+								</p>
+								<p>
+									Even then, midnight turned out to be the wrong place to end a sleep day, because Timeline split days
+									there and pushed a 1 AM episode onto the next day instead of keeping it with the evening before. Now a
+									sleep day starts when he wakes up and runs through his nap, bedtime, and the last episode of the
+									night.
+								</p>
+								<p>
+									That still left a separate question about where it should appear. Sleep could have its own proper
+									record without automatically earning a card on Home or a prime navigation slot.
+								</p>
+							</div>
 						</div>
-					</div>
-				</details>
-				<details
-					id="stock-domain"
-					class="cubby-feature group border-base-content/15 scroll-mt-28 border-b last:border-b-0">
-					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
-						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">
-							Stock outgrew the task it started on
-						</h4>
-						<Icon
-							name="chevron-right"
-							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
-						/>
-					</summary>
-					<div class="pb-8">
-						<div class="grid gap-4 leading-relaxed">
-							<p>
-								My first go at stock was to add it to Tasks. A recurring "Check kibble" task could record how much was
-								left each time I logged it, with an amount to order below. It reused the due dates and reminders I
-								already had.
-							</p>
-							<p>
-								Ticking the task from Home never asked for an amount, though, and no screen showed what we had, so the
-								readings sat on a task page I rarely opened. Each supply also needed a task of its own, so kibble,
-								NexGard and soap would have been three separate checks.
-							</p>
-							<p>
-								I split Stock out into supplies, readings of what's left, and stocktakes that group several supplies
-								into one check. A stocktake is still a task underneath, so it keeps the schedule, delays and vacation
-								pauses, but checking it means going down a list and noting an amount for each supply. The tasks I'd set
-								up moved across with their readings.
-							</p>
-						</div>
-						<a class="mt-5 inline-block py-2 text-sm font-semibold underline underline-offset-4" href="#feature-stock">
-							See the stock feature
-						</a>
+						<button
+							type="button"
+							data-gallery-open="2"
+							data-gallery-caption={decisionShots[2].caption}
+							class="group/shot border-base-content/20 hover:border-base-content/45 relative block w-40 cursor-pointer overflow-hidden border transition-colors"
+							aria-label={`Open full-size screenshot: ${decisionShots[2].caption}`}>
+							<Image
+								src={decisionShots[2].full}
+								alt={decisionShots[2].alt}
+								width={230}
+								densities={[1, 2, 3]}
+								loading="lazy"
+								decoding="async"
+								class="block h-auto w-full"
+							/>
+							<span
+								class="absolute right-1.5 bottom-1.5 grid size-8 place-items-center bg-neutral-950/85 text-white opacity-0 transition-opacity group-hover/shot:opacity-100 group-focus-visible/shot:opacity-100"
+								aria-hidden="true">
+								<Icon name="expand" class="size-4" />
+							</span>
+						</button>
 					</div>
 				</details>
 				<details
@@ -290,34 +380,6 @@ import Icon from '../Icon.astro';
 					</div>
 				</details>
 				<details
-					id="watch-for-removal"
-					class="cubby-feature group border-base-content/15 scroll-mt-28 border-b last:border-b-0">
-					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
-						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">
-							Symptoms on a task became a second illness log
-						</h4>
-						<Icon
-							name="chevron-right"
-							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
-						/>
-					</summary>
-					<div class="pb-8">
-						<div class="grid gap-4 leading-relaxed">
-							<p>
-								Tasks used to have a Watch for field so I could log something like congestion right next to my kid's
-								spray routine, since I wanted to see whether symptoms flared up whenever we missed a few days. In
-								practice, though, whenever someone was actually unwell we opened Illness, so the symptom notes ended up
-								split across two places.
-							</p>
-							<p>
-								On top of that, matching individual doses against symptoms didn't tell me much about a treatment that
-								takes months to work anyway. I took Watch for out and migrated the existing notes into Illness so
-								nothing was lost.
-							</p>
-						</div>
-					</div>
-				</details>
-				<details
 					id="task-grouping"
 					class="cubby-feature group border-base-content/15 scroll-mt-28 border-b last:border-b-0">
 					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
@@ -329,19 +391,42 @@ import Icon from '../Icon.astro';
 							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
 						/>
 					</summary>
-					<div class="pb-8">
-						<div class="grid gap-4 leading-relaxed">
-							<p>
-								Tasks could have been divided up according to their dates and statuses. But when I opened the page, I
-								was usually working out what to deal with soon and what I'd already let slip. The things I could leave
-								until later needed somewhere to sit too.
-							</p>
-							<p>
-								I settled on Today &amp; Tomorrow, Delayed, and Backlog. Those headings did some of the interpretation
-								I'd otherwise have to do each time I scanned the dates. I could see the kind of decision I needed to
-								make before reading every item.
-							</p>
+					<div class="grid items-start gap-x-8 gap-y-6 pb-8 sm:grid-cols-[minmax(0,1fr)_10rem]">
+						<div>
+							<div class="grid gap-4 leading-relaxed">
+								<p>
+									Tasks could have been divided up according to their dates and statuses. But when I opened the page, I
+									was usually working out what to deal with soon and what I'd already let slip. The things I could leave
+									until later needed somewhere to sit too.
+								</p>
+								<p>
+									I settled on Today &amp; Tomorrow, Delayed, and Backlog. Those headings did some of the interpretation
+									I'd otherwise have to do each time I scanned the dates. I could see the kind of decision I needed to
+									make before reading every item.
+								</p>
+							</div>
 						</div>
+						<button
+							type="button"
+							data-gallery-open="3"
+							data-gallery-caption={decisionShots[3].caption}
+							class="group/shot border-base-content/20 hover:border-base-content/45 relative block w-40 cursor-pointer overflow-hidden border transition-colors"
+							aria-label={`Open full-size screenshot: ${decisionShots[3].caption}`}>
+							<Image
+								src={decisionShots[3].full}
+								alt={decisionShots[3].alt}
+								width={230}
+								densities={[1, 2, 3]}
+								loading="lazy"
+								decoding="async"
+								class="block h-auto w-full"
+							/>
+							<span
+								class="absolute right-1.5 bottom-1.5 grid size-8 place-items-center bg-neutral-950/85 text-white opacity-0 transition-opacity group-hover/shot:opacity-100 group-focus-visible/shot:opacity-100"
+								aria-hidden="true">
+								<Icon name="expand" class="size-4" />
+							</span>
+						</button>
 					</div>
 				</details>
 				<details
@@ -369,37 +454,6 @@ import Icon from '../Icon.astro';
 							<p>
 								I kept a compact Timeline on Home, with a full view when I wanted more detail. It tells me roughly where
 								we are in the day without turning Home into a chronological feed.
-							</p>
-						</div>
-					</div>
-				</details>
-				<details
-					id="travel-removal"
-					class="cubby-feature group border-base-content/15 scroll-mt-28 border-b last:border-b-0"
-					open>
-					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
-						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">Travel had to go back out</h4>
-						<Icon
-							name="chevron-right"
-							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
-						/>
-					</summary>
-					<div class="pb-8">
-						<div class="grid gap-4 leading-relaxed">
-							<p>
-								I'd folded Roamichi into Cubby because trip details were scattered across emails, chats and PDFs. In
-								October I kept building on it, with offline packs, packing suggestions and an inbox for booking emails.
-								Most of that came from a plan I'd written, and I hadn't checked it against how we actually travelled.
-							</p>
-							<p>
-								When I looked back at our recent trips, I'd read flights and hotels straight from Gmail and looked up
-								sights somewhere else. Packing was one small list we made the day before. Turns out the hotels all had
-								universal sockets too, so the adapter advice never came up.
-							</p>
-							<p>
-								Cubby also kept a vacation and a trip as two separate records, so the calendar showed every time we were
-								away twice. So I took Travel out and kept Vacations as the one record of us being away. The travel work
-								went back to Roamichi, where it can grow on its own.
 							</p>
 						</div>
 					</div>
@@ -527,6 +581,10 @@ import Icon from '../Icon.astro';
 								A back arrow can stay compact because its meaning is familiar. I'd taken that too far with actions that
 								actually needed words. Now if a label doesn't fit, I try fixing the layout before deleting the label.
 							</p>
+							<p>
+								The dock is floating again though. I brought it back in November, but this time it's a solid cream bar
+								with a label under every icon, for five places plus Apps.
+							</p>
 						</div>
 						<a class="mt-5 inline-block py-2 text-sm font-semibold underline underline-offset-4" href="#home-design">
 							See the current Home model
@@ -534,10 +592,12 @@ import Icon from '../Icon.astro';
 					</div>
 				</details>
 				<details
-					id="recently-deleted"
+					id="home-hold"
 					class="cubby-feature group border-base-content/15 scroll-mt-28 border-b last:border-b-0">
 					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
-						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">I never used Undo</h4>
+						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">
+							I kept rearranging Home, so I stopped for a month
+						</h4>
 						<Icon
 							name="chevron-right"
 							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
@@ -546,14 +606,20 @@ import Icon from '../Icon.astro';
 					<div class="pb-8">
 						<div class="grid gap-4 leading-relaxed">
 							<p>
-								Most desktop toasts used to have an Undo button just because that's what a lot of apps do, yet I never
-								actually clicked it. A toast sits at the edge of the screen for a few seconds while my eyes are still on
-								whatever I just changed, so by the time I noticed a mistake it was already gone.
+								In the first two weeks of December I changed the dock and the order of Home about a dozen times. Two of
+								those went wrong once we were actually using them. Meals, jobs and prices were gone from where we'd been
+								looking for them, and a hint to swipe up on the dock made us swipe the phone's own gesture bar, which
+								closed Cubby instead.
 							</p>
 							<p>
-								Now deleted records sit in Recently deleted for 30 days, and if I get a log wrong, clicking the toast
-								opens its editor instead. Once I had a proper way to fix or recover things, the Undo button didn't
-								really have a job anymore, so I took it out.
+								Every change seemed reasonable when I made it, but stuff kept moving and we kept losing things we used
+								every day. So I've stopped touching the dock and Home's order until mid-January, after I've had another
+								look at the usage numbers. I can still add a missing link to an app or fix a wrong label.
+							</p>
+							<p>
+								For bigger changes I now build a trial version in Cubby Labs first, so I can compare it with the current
+								one before I switch. The phone's shorter top, the Apps row after Today and the desktop rail all started
+								there.
 							</p>
 						</div>
 					</div>
@@ -603,24 +669,47 @@ import Icon from '../Icon.astro';
 							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
 						/>
 					</summary>
-					<div class="pb-8">
-						<div class="grid gap-4 leading-relaxed">
-							<p>
-								When I add to a Limit, the moving fill shows me that it registered. Haptic feedback helps too,
-								especially when I'm logging something while doing something else and would otherwise have to check the
-								screen again.
-							</p>
-							<p>
-								Some completions get a brief star effect, and a bigger moment can have confetti. I initially thought of
-								these as polish, but using the same quick actions several times a day made an ambiguous response more
-								annoying than I'd expected. Just felt nicer.
-							</p>
-							<p>
-								The filled squircle is a good example. Watching the water move connects the action to the allowance I
-								have left, without another message to read. That made the animation useful even before I considered
-								whether I liked how it looked.
-							</p>
+					<div class="grid items-start gap-x-8 gap-y-6 pb-8 sm:grid-cols-[minmax(0,1fr)_10rem]">
+						<div>
+							<div class="grid gap-4 leading-relaxed">
+								<p>
+									When I add to a Limit, the moving fill shows me that it registered. Haptic feedback helps too,
+									especially when I'm logging something while doing something else and would otherwise have to check the
+									screen again.
+								</p>
+								<p>
+									Some completions get a brief star effect, and a bigger moment can have confetti. I initially thought
+									of these as polish, but using the same quick actions several times a day made an ambiguous response
+									more annoying than I'd expected. Just felt nicer.
+								</p>
+								<p>
+									The filled squircle is a good example. Watching the water move connects the action to the allowance I
+									have left, without another message to read. That made the animation useful even before I considered
+									whether I liked how it looked.
+								</p>
+							</div>
 						</div>
+						<button
+							type="button"
+							data-gallery-open="4"
+							data-gallery-caption={decisionShots[4].caption}
+							class="group/shot border-base-content/20 hover:border-base-content/45 relative block w-40 cursor-pointer overflow-hidden border transition-colors"
+							aria-label={`Open full-size screenshot: ${decisionShots[4].caption}`}>
+							<Image
+								src={decisionShots[4].full}
+								alt={decisionShots[4].alt}
+								width={230}
+								densities={[1, 2, 3]}
+								loading="lazy"
+								decoding="async"
+								class="block h-auto w-full"
+							/>
+							<span
+								class="absolute right-1.5 bottom-1.5 grid size-8 place-items-center bg-neutral-950/85 text-white opacity-0 transition-opacity group-hover/shot:opacity-100 group-focus-visible/shot:opacity-100"
+								aria-hidden="true">
+								<Icon name="expand" class="size-4" />
+							</span>
+						</button>
 					</div>
 				</details>
 				<details
@@ -735,9 +824,142 @@ import Icon from '../Icon.astro';
 						</div>
 					</div>
 				</details>
+				<details
+					id="play-for-our-son"
+					class="cubby-feature group border-base-content/15 scroll-mt-28 border-b last:border-b-0">
+					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
+						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">
+							Our son loves buses, so we built him Play
+						</h4>
+						<Icon
+							name="chevron-right"
+							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+						/>
+					</summary>
+					<div class="pb-8">
+						<div class="grid gap-4 leading-relaxed">
+							<p>
+								Our son loves buses and driving a taxi, so we built him Play. Beep is a pretend Grab where he can be the
+								driver or the passenger, and Bus Driver lets him drive a bus from stop to stop, with the doors and the
+								bell.
+							</p>
+							<p>
+								He plays on one phone by himself, or on two with one of us as the passenger ringing the bell, and
+								nothing is really booked or paid. I ended up adding actual Singapore bus models with their own engine
+								sounds, and he can drive on real streets or in a pretend town called Toy Town.
+							</p>
+						</div>
+						<a
+							class="mt-5 inline-block py-2 text-sm font-semibold underline underline-offset-4"
+							href="https://cubby.day/demo"
+							target="_blank"
+							rel="noopener">
+							Try Beep in the demo
+						</a>
+					</div>
+				</details>
+			</section>
+			<section id="took-out" class="scroll-mt-28 pb-16 last:pb-0">
+				<h3 class="border-base-content/30 border-t pt-6 pb-2 text-3xl leading-snug font-bold">What I took back out</h3>
+				<details
+					id="travel-removal"
+					class="cubby-feature group border-base-content/15 scroll-mt-28 border-b last:border-b-0"
+					open>
+					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
+						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">Travel had to go back out</h4>
+						<Icon
+							name="chevron-right"
+							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+						/>
+					</summary>
+					<div class="pb-8">
+						<div class="grid gap-4 leading-relaxed">
+							<p>
+								I'd folded Roamichi into Cubby because trip details were scattered across emails, chats and PDFs. In
+								October I kept building on it, with offline packs, packing suggestions and an inbox for booking emails.
+								Most of that came from a plan I'd written, and I hadn't checked it against how we actually travelled.
+							</p>
+							<p>
+								When I looked back at our recent trips, I'd read flights and hotels straight from Gmail and looked up
+								sights somewhere else. Packing was one small list we made the day before. Turns out the hotels all had
+								universal sockets too, so the adapter advice never came up.
+							</p>
+							<p>
+								Cubby also kept a vacation and a trip as two separate records, so the calendar showed every time we were
+								away twice. So I took Travel out and kept Vacations as the one record of us being away. The travel work
+								went back to Roamichi, where it can grow on its own.
+							</p>
+						</div>
+					</div>
+				</details>
+				<details
+					id="watch-for-removal"
+					class="cubby-feature group border-base-content/15 scroll-mt-28 border-b last:border-b-0">
+					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
+						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">
+							Symptoms on a task became a second illness log
+						</h4>
+						<Icon
+							name="chevron-right"
+							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+						/>
+					</summary>
+					<div class="pb-8">
+						<div class="grid gap-4 leading-relaxed">
+							<p>
+								Tasks used to have a Watch for field so I could log something like congestion right next to my kid's
+								spray routine, since I wanted to see whether symptoms flared up whenever we missed a few days. In
+								practice, though, whenever someone was actually unwell we opened Illness, so the symptom notes ended up
+								split across two places.
+							</p>
+							<p>
+								On top of that, matching individual doses against symptoms didn't tell me much about a treatment that
+								takes months to work anyway. I took Watch for out and migrated the existing notes into Illness so
+								nothing was lost.
+							</p>
+						</div>
+					</div>
+				</details>
+				<details
+					id="recently-deleted"
+					class="cubby-feature group border-base-content/15 scroll-mt-28 border-b last:border-b-0">
+					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
+						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">I never used Undo</h4>
+						<Icon
+							name="chevron-right"
+							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+						/>
+					</summary>
+					<div class="pb-8">
+						<div class="grid gap-4 leading-relaxed">
+							<p>
+								Most desktop toasts used to have an Undo button just because that's what a lot of apps do, yet I never
+								actually clicked it. A toast sits at the edge of the screen for a few seconds while my eyes are still on
+								whatever I just changed, so by the time I noticed a mistake it was already gone.
+							</p>
+							<p>
+								Now deleted records sit in Recently deleted for 30 days, and if I get a log wrong, clicking the toast
+								opens its editor instead. Once I had a proper way to fix or recover things, the Undo button didn't
+								really have a job anymore, so I took it out.
+							</p>
+						</div>
+					</div>
+				</details>
+				<p class="text-base-content/70 mt-6 text-sm leading-relaxed">
+					I also took out the desktop Home tabs, Sentry and OpenRouter. The tabs are at{' '}
+					<a class="font-semibold underline underline-offset-4" href="#home-landed">
+						the end of the Home story
+					</a>{' '}
+					and the two tools are under{' '}
+					<a class="font-semibold underline underline-offset-4" href="#built-with">
+						Built with
+					</a>{' '}
+					further down.
+				</p>
 			</section>
 		</div>
 	</div>
+	<ScreenshotDialog id="cubby-decisions" images={decisionShots} />
 </div>
 
 <style>

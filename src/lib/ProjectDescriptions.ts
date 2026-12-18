@@ -92,7 +92,7 @@ export const descriptions: ProjectDescriptions = {
 		url: 'https://roamichi.com',
 		archived: true,
 		stack: 'SvelteKit, Go, Postgres, Stytch',
-		lineage: 'Folded into Cubby',
+		lineage: 'Folded into Cubby, then out again',
 	},
 	'btonomics-wordpress': {
 		name: 'BTOnomics (Wordpress)',
