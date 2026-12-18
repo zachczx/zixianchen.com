@@ -32,7 +32,7 @@ const featured: FeaturedProject[] = [
 			alt: 'Lingo search results showing four meanings of DC',
 			frame: 'aspect-4/3',
 			crop: 'h-auto w-[145.6%] max-w-none -ml-[22.8%] -mt-[6.6%]',
-			sizes: '(min-width: 72rem) 63rem, 146vw',
+			sizes: '(min-width: 72rem) 66rem, 146vw',
 		},
 	},
 	{
@@ -60,10 +60,10 @@ const featured: FeaturedProject[] = [
 					href={`/projects/${project.slug}`}
 					class="group focus-visible:outline-focus grid gap-3 focus-visible:outline-2 focus-visible:outline-offset-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
 					<div class="window flex flex-col lg:order-last">
-						<div class="window-bar justify-center" aria-hidden="true">
+						<div class="window-bar justify-center">
 							<span class:list={{ 'window-address': project.browser }}>{domain}</span>
 						</div>
-						{/* The aspect ratio is a minimum: beside a taller terminal, this grows and crops less of the screenshot. */}
+						{/* The aspect ratio is a minimum: beside a taller terminal, this grows to match, showing more of the screenshot if there is any left. */}
 						<div
 							style={`view-transition-name: project-hero-${project.slug};`}
 							class:list={['grow overflow-hidden', project.browser?.frame ?? 'sm:aspect-4/3']}>
@@ -105,7 +105,7 @@ const featured: FeaturedProject[] = [
 						</div>
 						<div class="flex grow flex-col p-4">
 							<TermPrompt command="cat README.md" class="pb-5" />
-							<h3 class="decoration-accent text-2xl font-bold tracking-tight decoration-4 underline-offset-4 group-hover:underline group-focus-visible:underline lg:text-3xl">
+							<h3 class="decoration-accent text-2xl font-bold tracking-tight [overflow-wrap:anywhere] decoration-4 underline-offset-4 group-hover:underline group-focus-visible:underline lg:text-3xl">
 								{meta.name}
 							</h3>
 							<p class="text-night-content/80 mt-3 text-sm leading-relaxed lg:text-base">{meta.subtitle}</p>
