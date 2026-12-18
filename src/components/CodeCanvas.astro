@@ -33,8 +33,10 @@ const { animated = true, glyphMask, class: className = '' } = Astro.props;
 <style>
 	canvas {
 		color: var(--color-primary-content);
-		--code-canvas-background: #0f172a;
-		--code-canvas-cursor: var(--color-accent);
+		/* The Z is cut from the Night surface. --color-neutral holds the same value as the Night background
+		   and, unlike that token, is not remapped to the live palette inside the homepage's <main>. */
+		--code-canvas-background: var(--color-neutral);
+		--code-canvas-cursor: var(--color-night-accent);
 		--code-canvas-mask: #000;
 	}
 </style>

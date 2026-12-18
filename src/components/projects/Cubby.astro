@@ -369,7 +369,7 @@ const index: IndexItem[] = [
 								type="button"
 								data-gallery-open={index}
 								data-gallery-caption={shot.caption}
-								class="group border-neutral/20 hover:border-neutral/45 bg-base-100 relative block w-full cursor-pointer overflow-hidden border transition-colors"
+								class="group border-base-content/20 hover:border-base-content/45 bg-base-100 relative block w-full cursor-pointer overflow-hidden border transition-colors"
 								aria-label={`Open full-size screenshot: ${shot.caption}`}>
 								<Image
 									src={shot.full}
@@ -405,7 +405,7 @@ const index: IndexItem[] = [
 				</nav>
 			</details>
 
-			<section id="overview" aria-labelledby="overview-title" class="border-neutral/15 scroll-mt-20 lg:border-t">
+			<section id="overview" aria-labelledby="overview-title" class="border-base-content/15 scroll-mt-20 lg:border-t">
 				<div class="py-16 sm:py-24">
 					<div class="grid gap-8 sm:grid-cols-[1fr_1.5fr] sm:gap-12">
 						<h2 id="overview-title" class="text-3xl font-bold tracking-tight sm:text-4xl">
@@ -441,15 +441,15 @@ const index: IndexItem[] = [
 				</div>
 			</section>
 
-			<section id="home-design" aria-labelledby="home-title" class="border-neutral/15 scroll-mt-20 border-t">
+			<section id="home-design" aria-labelledby="home-title" class="border-base-content/15 scroll-mt-20 border-t">
 				<CubbyHomeEvolution />
 			</section>
 
-			<section id="decisions" aria-labelledby="decisions-title" class="border-neutral/15 scroll-mt-20 border-t">
+			<section id="decisions" aria-labelledby="decisions-title" class="border-base-content/15 scroll-mt-20 border-t">
 				<CubbyDecisions />
 			</section>
 
-			<section id="features" aria-labelledby="features-title" class="border-neutral/15 scroll-mt-20 border-t">
+			<section id="features" aria-labelledby="features-title" class="border-base-content/15 scroll-mt-20 border-t">
 				<div class="pt-16 pb-4 sm:pt-24">
 					<h2 id="features-title" class="text-3xl font-bold tracking-tight sm:text-4xl">
 						What I built, and why it stayed
@@ -462,7 +462,7 @@ const index: IndexItem[] = [
 
 				{groups.map((group) => (
 					<section id={groupId(group.label)} class="scroll-mt-20 pt-14">
-						<div class="border-neutral/20 flex flex-wrap items-baseline gap-3 border-b pb-3">
+						<div class="border-base-content/20 flex flex-wrap items-baseline gap-3 border-b pb-3">
 							<h3 class="text-base-content/85 text-sm font-semibold tracking-[0.18em] uppercase">{group.label}</h3>
 							<span class="text-base-content/50 text-xs">{group.note}</span>
 						</div>
@@ -475,7 +475,7 @@ const index: IndexItem[] = [
 											type="button"
 											data-gallery-open={index}
 											data-gallery-caption={featureName(item.alt)}
-											class="group border-neutral/20 hover:border-neutral/45 relative block w-full cursor-pointer overflow-hidden border transition-colors"
+											class="group border-base-content/20 hover:border-base-content/45 relative block w-full cursor-pointer overflow-hidden border transition-colors"
 											aria-label={`Open full-size screenshot: ${featureName(item.alt)}`}>
 											<Image
 												src={item.src}
@@ -503,9 +503,11 @@ const index: IndexItem[] = [
 								images={group.items.map((item) => ({ full: item.src, alt: item.alt, caption: featureName(item.alt) }))}
 							/>
 						</div>
-						<div class="border-neutral/15 mt-10 border-t">
+						<div class="border-base-content/15 mt-10 border-t">
 							{group.items.map((item) => (
-								<details id={featureId(item.alt)} class="cubby-feature group border-neutral/15 scroll-mt-20 border-b">
+								<details
+									id={featureId(item.alt)}
+									class="cubby-feature group border-base-content/15 scroll-mt-20 border-b">
 									<summary class="grid min-h-11 cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-4 sm:grid-cols-[8rem_minmax(0,1fr)_auto]">
 										<span class="text-base-content/50 col-span-2 text-xs font-semibold tracking-wider uppercase sm:col-span-1">
 											{featureName(item.alt)}
@@ -537,7 +539,7 @@ const index: IndexItem[] = [
 								type="button"
 								data-gallery-open="0"
 								data-gallery-caption="Recap"
-								class="group border-neutral/20 hover:border-neutral/45 relative block w-full cursor-pointer overflow-hidden border transition-colors"
+								class="group border-base-content/20 hover:border-base-content/45 relative block w-full cursor-pointer overflow-hidden border transition-colors"
 								aria-label="Open full-size screenshot: Recap">
 								<Image
 									src={journalRecap}
@@ -574,7 +576,7 @@ const index: IndexItem[] = [
 				</section>
 			</section>
 
-			<section id="built-with" aria-labelledby="built-with-title" class="border-neutral/15 scroll-mt-20 border-t">
+			<section id="built-with" aria-labelledby="built-with-title" class="border-base-content/15 scroll-mt-20 border-t">
 				<div class="py-16 sm:py-24">
 					<div>
 						<h2
@@ -584,7 +586,7 @@ const index: IndexItem[] = [
 						</h2>
 						<dl class="mt-4 max-w-md">
 							{stack.map((row) => (
-								<div class="border-neutral/10 grid grid-cols-[8rem_1fr] gap-4 border-b py-2 last:border-b-0">
+								<div class="border-base-content/10 grid grid-cols-[8rem_1fr] gap-4 border-b py-2 last:border-b-0">
 									<dt class="text-base-content/55 text-[0.7rem] font-semibold tracking-wider uppercase">{row.role}</dt>
 									<dd class="text-base-content/85 text-sm">{row.tools}</dd>
 								</div>
@@ -600,7 +602,7 @@ const index: IndexItem[] = [
 							removed both along with the AI model behind them.
 						</p>
 					</div>
-					<details class="cubby-feature group border-neutral/20 mt-10 max-w-3xl border-t pt-5">
+					<details class="cubby-feature group border-base-content/20 mt-10 max-w-3xl border-t pt-5">
 						<summary class="cubby-accent inline-flex cursor-pointer list-none items-center gap-2 py-2 font-semibold focus-visible:outline-2 focus-visible:outline-offset-4">
 							Development notes
 							<Icon
@@ -662,6 +664,14 @@ const index: IndexItem[] = [
 		--color-base-200: #f5f2e9;
 		--color-base-content: #25382c;
 		--cubby-accent: #365c43;
+	}
+
+	/* Dark reading theme: Cubby's greens carried over to a dark surface in place of its cream. */
+	:global([data-theme='dark']) .cubby-case-study {
+		--color-base-100: #171d19;
+		--color-base-200: #0f1411;
+		--color-base-content: #dfe6dc;
+		--cubby-accent: #93c4a1;
 	}
 
 	.cubby-accent,

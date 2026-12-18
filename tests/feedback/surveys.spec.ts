@@ -116,7 +116,7 @@ for (const width of [390, 768, 1280]) {
 			await page.screenshot({ path: `.tmp/feedback-review/dark-${width}.png` });
 		}
 		const dark = await section(page).evaluate((el) => getComputedStyle(el).color);
-		await page.getByRole('button', { name: 'Switch blog to light mode' }).click();
+		await page.getByRole('button', { name: 'Switch to light mode' }).click();
 		await expect.poll(() => section(page).evaluate((el) => getComputedStyle(el).color)).not.toBe(dark);
 		await choose(page);
 		if (process.env.FEEDBACK_SCREENSHOTS) await page.screenshot({ path: `.tmp/feedback-review/light-${width}.png` });
@@ -175,7 +175,7 @@ test('blocked feedback leaves reading and theme controls usable', async ({ page 
 	await interceptPostHog(page, true);
 	await page.goto(article);
 	await expect(section(page)).toBeHidden();
-	await page.getByRole('button', { name: 'Switch blog to light mode' }).click();
+	await page.getByRole('button', { name: 'Switch to light mode' }).click();
 	await expect(page.locator('#blog-shell')).toHaveAttribute('data-theme', 'light');
 });
 

@@ -14,7 +14,7 @@ const posts = (await getCollection('blog', ({ data }) => data.published && data.
 	description="Published posts kept outside the main blog index."
 	pathname="/blog/unlisted"
 	noindex
-	theme="dark">
+	theme="system">
 	<BlogShell pathName={Astro.url.pathname}>
 		<header class="border-base-content/10 border-b px-4 pt-2 pb-8 lg:px-6">
 			<a

@@ -12,7 +12,8 @@
 	--color-primary: #f93827;
 	--color-secondary: #f93827;
 	--color-info: #16c47f;
-	--color-accent: #ffd65a;
+	/* One amber accent sitewide; dark enough here to carry text and the filter chip on light surfaces. */
+	--color-accent: oklch(49% 0.1 66);
 	--color-base-100: #fafafa;
 	--color-base-200: #ecf0f2;
 	--color-base-300: #e4f7c2;
@@ -29,11 +30,12 @@
 	--color-primary: #f93827;
 	--color-secondary: #f93827;
 	--color-info: #16c47f;
-	--color-accent: #ffd65a;
-	--color-base-100: #1b1b1f;
-	--color-base-200: #141417;
-	--color-base-300: #0e0e0e;
-	--color-base-content: #e8e8ea;
+	--color-accent: var(--color-night-accent);
+	/* The reading theme's dark is the homepage's Night: same surface, same ink. */
+	--color-base-100: #18181b;
+	--color-base-200: var(--color-night-background);
+	--color-base-300: #242428;
+	--color-base-content: var(--color-night-content);
 	--color-warning: #d0342c;
 	--color-neutral: #0e0e0e;
 	--color-success: rgba(34, 187, 51);
@@ -80,12 +82,13 @@
 	--color-muted: var(--color-base-200);
 	--color-muted-foreground: color-mix(in oklab, var(--color-base-content) 65%, transparent);
 
-	/* Fixed homepage Night composition; values intentionally preserve current rendering. */
+	/* Night: the homepage's Night half and the dark reading theme share these. */
 	--color-night-background: #0e0e0e;
 	--color-night-content: oklch(92% 0.004 286.32);
 	--color-night-muted-foreground: color-mix(in oklab, var(--color-night-content) 60%, transparent);
 	--color-night-overlay: #fff;
-	--color-accent-foreground: var(--color-neutral);
+	--color-night-accent: oklch(76% 0.075 78);
+	--color-accent-foreground: white;
 	--color-destructive: var(--color-warning);
 	--color-border: color-mix(in oklab, var(--color-base-content) 18%, transparent);
 	--color-input: color-mix(in oklab, var(--color-base-content) 18%, transparent);
@@ -118,31 +121,35 @@
 		scrollbar-gutter: stable;
 	}
 
-	/* Blog: the site's own Day/Night surfaces with one amber accent. The [data-theme] attribute keeps
-	 * these ahead of daisyUI's theme rules, which set the same custom properties on the same element.
+	/* Blog: the site's own surfaces and accent. The [data-theme] attribute keeps these ahead of daisyUI's
+	 * theme rules, which set the same custom properties on the same element.
 	 */
 	.blog-shell[data-theme] {
-		--blog-accent: oklch(76% 0.075 78);
+		--blog-accent: var(--color-accent);
 		--blog-muted: color-mix(in oklab, var(--color-base-content) 68%, transparent);
 		--blog-rule: color-mix(in oklab, var(--color-base-content) 18%, transparent);
 		--blog-surface-hover: color-mix(in oklab, var(--color-base-content) 7%, var(--color-base-200));
 
 		--color-base-300: var(--blog-surface-hover);
-		--color-accent: var(--blog-accent);
-		--color-accent-foreground: var(--color-neutral);
 		--color-ring: var(--blog-accent);
 	}
 
-	/* Darker in light mode so amber text and the filter chip keep readable contrast. */
-	.blog-shell[data-theme='light'] {
-		--blog-accent: oklch(49% 0.1 66);
-		--color-accent-foreground: white;
+	/* Amber is light on dark surfaces, so what sits on it turns dark. */
+	[data-theme='dark'] {
+		--color-accent-foreground: var(--color-night-background);
+	}
+
+	/* The homepage stays in the light theme and flips its own palette, so Night brings its own accent,
+	   to the page and to the nav bar above it. */
+	main[data-home-tone='night'],
+	[data-nav-tone='dark'] {
+		--color-accent: var(--color-night-accent);
 	}
 
 	[data-nav-tone='dark'],
 	[data-nav-tone-section='dark'],
 	main[data-home-tone='night'],
-	.blog-shell[data-theme='dark'] {
+	[data-theme='dark'] {
 		--color-focus: var(--color-accent);
 	}
 
@@ -186,19 +193,9 @@
 		}
 
 		&:not(:has(> span)) {
-			color: #3d1510 !important;
-			background-color: rgba(249, 56, 39, 0.08) !important;
+			color: var(--color-base-content) !important;
+			background-color: color-mix(in oklab, var(--color-accent) 18%, transparent) !important;
 		}
-	}
-
-	[data-theme='dark'] code:not(:has(> span)) {
-		color: #ff8f6b !important;
-		background-color: rgba(249, 56, 39, 0.16) !important;
-	}
-
-	.blog-shell[data-theme] code:not(:has(> span)) {
-		color: var(--color-base-content) !important;
-		background-color: color-mix(in oklab, var(--blog-accent) 18%, transparent) !important;
 	}
 
 	/* Force a classic, always-visible horizontal scrollbar on code blocks so it

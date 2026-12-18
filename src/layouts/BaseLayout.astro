@@ -12,7 +12,8 @@ interface Props {
 	publishedTime?: string;
 	modifiedTime?: string;
 	structuredData?: Record<string, unknown> | Record<string, unknown>[];
-	theme?: 'light' | 'dark';
+	/** 'system' leaves the theme to a wrapper that follows the reader's setting (see ThemeInit). */
+	theme?: 'light' | 'system';
 }
 
 const {
@@ -55,7 +56,7 @@ const jsonLd = resolvedStructuredData ? JSON.stringify(resolvedStructuredData).r
 ---
 
 <!doctype html>
-<html lang="en" class="scroll-smooth" data-theme={theme === 'dark' ? undefined : theme}>
+<html lang="en" class="scroll-smooth" data-theme={theme === 'system' ? undefined : theme}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />

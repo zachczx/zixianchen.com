@@ -1,9 +1,13 @@
 ---
+import ThemeToggle from './ThemeToggle.astro';
+
 interface Props {
 	navCurrent: string;
 	pathName?: string;
 	trackSections?: boolean;
 	position?: 'fixed' | 'static';
+	/** Show the light/dark switch. For pages on the reading theme; the homepage has none. */
+	themeToggle?: boolean;
 }
 
 type ActiveRule =
@@ -20,7 +24,7 @@ type Link = {
 	active: ActiveRule;
 };
 
-const { navCurrent, pathName = '/', trackSections = false, position = 'fixed' } = Astro.props;
+const { navCurrent, pathName = '/', trackSections = false, position = 'fixed', themeToggle = false } = Astro.props;
 const links = [
 	{ href: '/#header', mobileHref: '/', label: 'Home', active: { type: 'hash', key: 'header' } },
 	{ href: '/#about', label: 'About', active: { type: 'hash', key: 'about' } },
@@ -104,6 +108,7 @@ const mobileLinks = links.slice(0, 5);
 					);
 				})}
 			</div>
+			{themeToggle && <ThemeToggle class="absolute right-1 sm:right-3 lg:right-5" />}
 		</div>
 	</nav>
 </div>
@@ -133,6 +138,13 @@ const mobileLinks = links.slice(0, 5);
 	};
 	// `finished` rejects when a newer tone change cancels the animation; that is expected.
 	const ignoreCancel = () => undefined;
+	// Night falls while the dusk section (the one between Day and Night) is the only thing on screen. That
+	// section is at least a viewport tall, so once its top is this close to the nav bar, Day has scrolled out
+	// above it and Night has not yet come into view below it: neither half is ever painted in the other's colors.
+	const duskLine = 96;
+	const dusk = document.querySelector<HTMLElement>('[data-home-dusk]');
+	const nightHasBegun = (nightStart: HTMLElement) =>
+		dusk ? dusk.getBoundingClientRect().top <= duskLine : nightStart.getBoundingClientRect().top <= window.innerHeight;
 
 	if (canAnimateTone) {
 		for (const property of [...toneProperties, ...homeToneProperties]) {
@@ -209,8 +221,7 @@ const mobileLinks = links.slice(0, 5);
 			};
 			colorProbe.remove();
 
-			const initialTone: HomeTone =
-				nightStart.getBoundingClientRect().top <= window.innerHeight * 0.45 ? 'night' : 'day';
+			const initialTone: HomeTone = nightHasBegun(nightStart) ? 'night' : 'day';
 			setHomePalette(initialTone === 'night' ? nightPalette : dayPalette);
 			homeRoot.dataset.homeTone = initialTone;
 			homeRoot.dataset.homeColorsReady = 'true';
@@ -317,7 +328,7 @@ const mobileLinks = links.slice(0, 5);
 
 		const syncHomeTone = () => {
 			if (!nightStart || !homeRoot) return;
-			const isNight = nightStart.getBoundingClientRect().top <= window.innerHeight * 0.45;
+			const isNight = nightHasBegun(nightStart);
 			applyHomeTone(isNight ? 'night' : 'day');
 		};
 

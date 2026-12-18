@@ -1,0 +1,23 @@
+---
+// Place as the first child of an element that carries `data-theme`. It sets the reader's light or dark
+// reading theme on that element before first paint: their saved choice, otherwise the system setting.
+// The homepage does not use this; it tells Day and Night through its own scroll palette.
+---
+
+<script is:inline>
+	(() => {
+		const scope = document.currentScript?.parentElement;
+		if (!scope) return;
+		let theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+		try {
+			// The key predates the theme covering projects and contact; keeping it carries saved choices over.
+			const savedTheme = localStorage.getItem('blog-theme');
+			if (savedTheme === 'light' || savedTheme === 'dark') theme = savedTheme;
+		} catch {
+			// Storage can be blocked; the system preference still applies.
+		}
+		scope.dataset.theme = theme;
+		// The page root follows too, so the scrollbar and the overscroll area match the themed surface.
+		document.documentElement.style.colorScheme = theme;
+	})();
+</script>
