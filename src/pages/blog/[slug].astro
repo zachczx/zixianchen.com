@@ -96,7 +96,7 @@ const structuredData = [
 	publishedTime={post.data.date}
 	modifiedTime={post.data.date_updated || post.data.date}
 	{structuredData}
-	theme="dark">
+	theme="system">
 	<meta slot="head" data-pagefind-meta="description[content]" content={post.data.description} />
 	<meta slot="head" data-pagefind-meta="date[content]" content={post.data.date} />
 	<meta slot="head" data-pagefind-meta="category[content]" content={post.data.category ?? ''} />

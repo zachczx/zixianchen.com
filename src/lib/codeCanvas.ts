@@ -62,7 +62,7 @@ export function codeCanvas({ animated, glyphMask }: CodeCanvasOptions): CodeCanv
 			drawingContext.globalCompositeOperation = 'source-over';
 			drawingContext.clearRect(0, 0, renderWidth, renderHeight);
 			if (glyphMask === 'jost-z') {
-				drawingContext.fillStyle = canvasBackground || '#0f172a';
+				drawingContext.fillStyle = canvasBackground || '#0e0e0e';
 				drawingContext.fillRect(0, 0, renderWidth, renderHeight);
 			}
 
@@ -90,7 +90,7 @@ export function codeCanvas({ animated, glyphMask }: CodeCanvasOptions): CodeCanv
 				const visibleCursor = cursorPosition % visibleCharacters;
 				const cursorLine = Math.floor(visibleCursor / charactersPerLine);
 				const cursorColumn = visibleCursor % charactersPerLine;
-				drawingContext.fillStyle = canvasCursor || '#ffff00';
+				drawingContext.fillStyle = canvasCursor || '#d9b47c';
 				drawingContext.fillRect(cursorColumn * characterWidth, cursorLine * lineHeight, 3, lineHeight);
 			}
 

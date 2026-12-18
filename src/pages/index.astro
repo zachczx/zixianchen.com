@@ -57,53 +57,6 @@ const posts = (await getCollection('blog', ({ data }) => data.published && data.
 			</div>
 		</header>
 
-		<section id="about" aria-labelledby="about-heading" class="navItem bg-base-200 w-full py-20 lg:py-32">
-			<div class="home-grid">
-				<div class="grid content-start gap-6">
-					<h2 id="about-heading" class="text-3xl font-bold tracking-tight lg:text-4xl">
-						Interests
-					</h2>
-					<Image
-						src={CrayonPortrait}
-						alt="Crayon portrait of Zixian"
-						width={360}
-						densities={[1, 2]}
-						class="border-base-content/15 h-auto w-40 border sm:w-56 lg:w-full"
-					/>
-				</div>
-				<div>
-					<dl class="border-base-content/15 divide-base-content/10 divide-y border-t lg:mt-2">
-						<div class="grid gap-x-8 gap-y-1.5 py-4">
-							<dt class="text-muted-foreground text-xs tracking-[0.18em] uppercase sm:pt-1">Stack</dt>
-							<dd class="text-base-content/80 text-sm leading-relaxed lg:text-base">
-								Go, TypeScript, and a bit of Zig.
-							</dd>
-						</div>
-						<div class="grid gap-x-8 gap-y-1.5 py-4">
-							<dt class="text-muted-foreground text-xs tracking-[0.18em] uppercase sm:pt-1">Since</dt>
-							<dd class="text-base-content/80 text-sm leading-relaxed lg:text-base">
-								2000 on/off. Back in the Frontpage, XHTML, PHP days.
-							</dd>
-						</div>
-						<div class="grid gap-x-8 gap-y-1.5 py-4">
-							<dt class="text-muted-foreground text-xs tracking-[0.18em] uppercase sm:pt-1">Now</dt>
-							<dd class="text-base-content/80 text-sm leading-relaxed lg:text-base">
-								Building a home admin app. Trying to write organic, free-range code by hand. It's tempting to let Claude
-								Code and OpenCode do it automatically but it doesn't feel the same.
-							</dd>
-						</div>
-						<div class="grid gap-x-8 gap-y-1.5 py-4">
-							<dt class="text-muted-foreground text-xs tracking-[0.18em] uppercase sm:pt-1">Offline</dt>
-							<dd class="text-base-content/80 text-sm leading-relaxed lg:text-base">
-								Building PCs (love bargains, hate cable management). Learning about product design, business, and
-								entrepreneurship.
-							</dd>
-						</div>
-					</dl>
-				</div>
-			</div>
-		</section>
-
 		<section aria-labelledby="jobs" class="navItem bg-base-200 w-full py-20 lg:py-28">
 			<div class="home-grid">
 				<div>
@@ -170,6 +123,57 @@ const posts = (await getCollection('blog', ({ data }) => data.published && data.
 							</div>
 						</div>
 					))}
+				</div>
+			</div>
+		</section>
+
+		<section
+			id="about"
+			aria-labelledby="about-heading"
+			data-home-dusk
+			class="navItem bg-base-200 grid min-h-dvh w-full content-center py-20 lg:py-32">
+			<div class="home-grid">
+				<div class="grid content-start gap-6">
+					<h2 id="about-heading" class="text-3xl font-bold tracking-tight lg:text-4xl">
+						Interests
+					</h2>
+					<Image
+						src={CrayonPortrait}
+						alt="Crayon portrait of Zixian"
+						width={360}
+						densities={[1, 2]}
+						class="border-base-content/15 h-auto w-40 border sm:w-56 lg:w-full"
+					/>
+				</div>
+				<div>
+					<dl class="border-base-content/15 divide-base-content/10 divide-y border-t lg:mt-2">
+						<div class="grid gap-x-8 gap-y-1.5 py-4">
+							<dt class="text-muted-foreground text-xs tracking-[0.18em] uppercase sm:pt-1">Stack</dt>
+							<dd class="text-base-content/80 text-sm leading-relaxed lg:text-base">
+								Go, TypeScript, and a bit of Zig.
+							</dd>
+						</div>
+						<div class="grid gap-x-8 gap-y-1.5 py-4">
+							<dt class="text-muted-foreground text-xs tracking-[0.18em] uppercase sm:pt-1">Since</dt>
+							<dd class="text-base-content/80 text-sm leading-relaxed lg:text-base">
+								2000 on/off. Back in the Frontpage, XHTML, PHP days.
+							</dd>
+						</div>
+						<div class="grid gap-x-8 gap-y-1.5 py-4">
+							<dt class="text-muted-foreground text-xs tracking-[0.18em] uppercase sm:pt-1">Now</dt>
+							<dd class="text-base-content/80 text-sm leading-relaxed lg:text-base">
+								Building a home admin app. Trying to write organic, free-range code by hand. It's tempting to let Claude
+								Code and OpenCode do it automatically but it doesn't feel the same.
+							</dd>
+						</div>
+						<div class="grid gap-x-8 gap-y-1.5 py-4">
+							<dt class="text-muted-foreground text-xs tracking-[0.18em] uppercase sm:pt-1">Offline</dt>
+							<dd class="text-base-content/80 text-sm leading-relaxed lg:text-base">
+								Building PCs (love bargains, hate cable management). Learning about product design, business, and
+								entrepreneurship.
+							</dd>
+						</div>
+					</dl>
 				</div>
 			</div>
 		</section>

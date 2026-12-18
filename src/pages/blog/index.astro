@@ -13,7 +13,7 @@ const posts = (await getCollection('blog', ({ data }) => data.published && data.
 	title="Zixian's Blog"
 	description="Zixian's blog on web dev, javascript, or random stuff."
 	pathname="/blog"
-	theme="dark">
+	theme="system">
 	<BlogShell pathName={Astro.url.pathname}>
 		<BlogIndex {posts} />
 	</BlogShell>

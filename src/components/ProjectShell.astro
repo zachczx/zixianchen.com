@@ -23,7 +23,7 @@ interface Props {
 const {
 	name,
 	slug,
-	accent = 'var(--color-primary)',
+	accent = 'var(--color-accent)',
 	accentInk = accent,
 	heroLayout = 'stacked',
 	eyebrow = '',
@@ -40,7 +40,9 @@ const hasOutro = Astro.slots.has('outro');
 const usesSplitHero = heroLayout === 'split' && hasHero;
 ---
 
-<div class="text-base-content bg-base-200" style={`--accent: ${accent}; --accent-ink: ${accentInk}`}>
+<div
+	class="project-shell text-base-content bg-base-200"
+	style={`--accent-day: ${accent}; --accent-ink-day: ${accentInk}`}>
 	<div class="bg-base-200">
 		<div class:list={['text-base-content/65 mx-auto px-5 text-sm', usesSplitHero ? 'max-w-7xl' : 'max-w-5xl']}>
 			<div class="flex min-h-11 items-center justify-between lg:hidden">
@@ -139,14 +141,14 @@ const usesSplitHero = heroLayout === 'split' && hasHero;
 		<slot />
 	</main>
 
-	<section class="border-neutral/15 bg-base-100 mt-20 border-t">
+	<section class="border-base-content/15 bg-base-100 mt-20 border-t">
 		<div class="mx-auto max-w-5xl px-5 py-12">
 			{stack.length > 0 && (
 				<>
 					<p class="text-base-content/70 text-xs tracking-wide">Built with</p>
 					<dl class="mt-4 max-w-md">
 						{stack.map((row) => (
-							<div class="border-neutral/10 grid grid-cols-[8rem_1fr] gap-4 border-b py-2 last:border-b-0">
+							<div class="border-base-content/10 grid grid-cols-[8rem_1fr] gap-4 border-b py-2 last:border-b-0">
 								<dt class="text-base-content/70 text-xs font-semibold tracking-wider uppercase">{row.role}</dt>
 								<dd class="text-base-content/85 text-sm">{row.tools}</dd>
 							</div>
@@ -159,10 +161,23 @@ const usesSplitHero = heroLayout === 'split' && hasHero;
 	</section>
 
 	{hasOutro && (
-		<section class="border-neutral/15 border-t">
+		<section class="border-base-content/15 border-t">
 			<div class="mx-auto max-w-5xl px-5">
 				<slot name="outro" />
 			</div>
 		</section>
 	)}
 </div>
+
+<style>
+	.project-shell {
+		--accent: var(--accent-day);
+		--accent-ink: var(--accent-ink-day);
+	}
+
+	/* Each project's accent is picked for light surfaces; lift it so it stays readable on the dark one. */
+	:global([data-theme='dark']) .project-shell {
+		--accent: color-mix(in oklab, var(--accent-day) 70%, white);
+		--accent-ink: color-mix(in oklab, var(--accent-ink-day) 55%, white);
+	}
+</style>
