@@ -1,0 +1,36 @@
+---
+// A screenshot in a browser window, the frame the homepage cards use, with an optional caption under it.
+// The address bar is decoration; the image's alt and the caption carry the meaning.
+interface Props {
+	/** What the address bar shows, e.g. `example.com/search`. */
+	address: string;
+	caption?: string;
+	/** Set on the image box so a homepage card's screenshot morphs into it, e.g. `project-hero-lingo`. */
+	transitionName?: string;
+	class?: string;
+}
+
+const { address, caption = '', transitionName, class: className = '' } = Astro.props;
+---
+
+<figure class:list={['window-figure', className]}>
+	<div class="window">
+		<div class="window-bar justify-center" aria-hidden="true">
+			<span class="window-address truncate">{address}</span>
+		</div>
+		<div class="overflow-hidden" style={transitionName ? `view-transition-name: ${transitionName};` : undefined}>
+			<slot />
+		</div>
+	</div>
+	{caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+	figcaption {
+		margin-top: 0.75rem;
+		color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
+		font-family: var(--font-mono), ui-monospace, monospace;
+		font-size: 0.75rem;
+		line-height: 1.6;
+	}
+</style>

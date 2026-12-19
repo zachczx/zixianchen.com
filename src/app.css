@@ -287,6 +287,79 @@
 	}
 }
 
+/* Windows: the terminal and browser frames around the homepage's project cards and a project README's
+ * screenshots. They paint in Night unless an ancestor sets the --window-* properties, which is how the
+ * README follows the reading theme's light and dark.
+ */
+@layer components {
+	.window {
+		min-width: 0;
+		overflow: hidden;
+		border: 1px solid color-mix(in oklab, var(--window-overlay, var(--color-night-overlay)) 18%, transparent);
+		background: var(--window-bg, var(--color-night-background));
+		transition: border-color 200ms;
+	}
+
+	.window-bar {
+		display: flex;
+		align-items: center;
+		height: 2.25rem;
+		padding-inline: 1rem;
+		border-bottom: 1px solid color-mix(in oklab, var(--window-overlay, var(--color-night-overlay)) 12%, transparent);
+		background: color-mix(
+			in oklab,
+			var(--window-overlay, var(--color-night-overlay)) 7%,
+			var(--window-bg, var(--color-night-background))
+		);
+		color: var(--window-muted, var(--color-night-muted-foreground));
+		font-size: 0.75rem;
+	}
+
+	.window-address {
+		width: min(100%, 22rem);
+		padding-block: 0.1875rem;
+		background: var(--window-bg, var(--color-night-background));
+		text-align: center;
+	}
+
+	.phone {
+		min-width: 0;
+		padding: 0.25rem;
+		border: 1px solid color-mix(in oklab, var(--window-overlay, var(--color-night-overlay)) 18%, transparent);
+		background: color-mix(
+			in oklab,
+			var(--window-overlay, var(--color-night-overlay)) 7%,
+			var(--window-bg, var(--color-night-background))
+		);
+	}
+}
+
+/* Project READMEs (ProjectShell's terminal variant, Cubby): the wrapper the terminal bookends (TermPathBar,
+ * TermFacts, TermExit) and window frames read their colours from. They come from the reading theme's base
+ * tokens, so the toggle flips them, and the site's amber stays on the prompt. Unlayered, so the reading
+ * colour wins over TermPrompt's Night utility.
+ */
+.shell-term {
+	--term-muted: color-mix(in oklab, var(--color-base-content) 65%, transparent);
+	--term-rule: color-mix(in oklab, var(--color-base-content) 15%, transparent);
+	--window-bg: var(--color-base-200);
+	--window-overlay: var(--color-base-content);
+	--window-muted: var(--term-muted);
+}
+
+[data-theme='light'] .shell-term {
+	--window-bg: var(--color-base-100);
+}
+
+.shell-term .shell-prompt {
+	color: var(--color-base-content);
+}
+
+.shell-term .shell-prompt,
+.shell-term .window-bar {
+	font-family: var(--font-mono), ui-monospace, monospace;
+}
+
 @media (prefers-reduced-motion: no-preference) {
 	::view-transition-old(root),
 	::view-transition-new(root),

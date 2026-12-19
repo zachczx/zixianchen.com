@@ -1,0 +1,157 @@
+---
+// A project README's facts, set like the output of a command: the live site, a demo if there is one, whether it
+// still runs, and what it is built with. Sits inside a `.shell-term` wrapper (app.css) for its colours, and
+// underlines links in `--accent-ink` when the page sets one.
+import Icon from './Icon.astro';
+
+interface StackRow {
+	role: string;
+	tools: string;
+}
+
+interface Props {
+	url?: string;
+	demo?: string;
+	status: string;
+	/** Roughly when work started, e.g. `Sep 2025`. */
+	since?: string;
+	/** Two rows or fewer read as one line; a longer stack gets a line per role so nothing wraps into a wall. */
+	stack?: StackRow[];
+	class?: string;
+}
+
+const { url = '', demo = '', status, since = '', stack = [], class: className = '' } = Astro.props;
+
+const stackInline = stack.length <= 2;
+const links = [
+	{ label: 'url', href: url },
+	{ label: 'demo', href: demo },
+].filter((link) => link.href);
+---
+
+<dl class:list={['shell-facts', className]}>
+	{links.map((link) => (
+		<div>
+			<dt>{link.label}</dt>
+			<dd>
+				<a href={link.href} target="_blank" rel="noopener">
+					{link.href.replace(/^https?:\/\//, '')}
+					<Icon name="external-link" class="size-[1em]" />
+					<span class="sr-only">(opens in a new tab)</span>
+				</a>
+			</dd>
+		</div>
+	))}
+	<div>
+		<dt>status</dt>
+		<dd>{status}</dd>
+	</div>
+	{since && (
+		<div>
+			<dt>since</dt>
+			<dd>{since}</dd>
+		</div>
+	)}
+	{stack.length > 0 && (
+		<div>
+			<dt>stack</dt>
+			{stackInline ? (
+				<dd>{stack.map((row) => row.tools).join(' · ')}</dd>
+			) : (
+				<dd>
+					<dl class="shell-stack">
+						{stack.map((row) => (
+							<div>
+								<dt>{row.role}</dt>
+								<dd>{row.tools}</dd>
+							</div>
+						))}
+					</dl>
+				</dd>
+			)}
+		</div>
+	)}
+</dl>
+
+<style>
+	.shell-facts {
+		max-width: 36rem;
+		border-top: 1px solid var(--term-rule);
+		font-family: var(--font-mono), ui-monospace, monospace;
+		font-size: 0.8125rem;
+		line-height: 1.6;
+	}
+
+	.shell-facts > div {
+		display: grid;
+		grid-template-columns: 7ch minmax(0, 1fr);
+		gap: 2ch;
+		padding-block: 0.5rem;
+		border-bottom: 1px solid var(--term-rule);
+	}
+
+	.shell-facts dt {
+		color: var(--term-muted);
+	}
+
+	.shell-facts dd {
+		margin: 0;
+		overflow-wrap: anywhere;
+	}
+
+	/* A long stack: a line per role, the role muted like a key. On phones the tools follow the role on the same
+	   line to keep the block short; wider, the roles form one column sized to the longest. */
+	.shell-stack {
+		display: grid;
+		gap: 0.25rem;
+	}
+
+	.shell-stack dt {
+		display: inline;
+		margin-right: 1ch;
+	}
+
+	.shell-stack dd {
+		display: inline;
+	}
+
+	@media (min-width: 40rem) {
+		.shell-facts:has(.shell-stack) {
+			max-width: 44rem;
+		}
+
+		.shell-stack {
+			grid-template-columns: max-content minmax(0, 1fr);
+			column-gap: 2ch;
+		}
+
+		.shell-stack > div {
+			display: contents;
+		}
+
+		.shell-stack dt,
+		.shell-stack dd {
+			display: block;
+			margin: 0;
+		}
+	}
+
+	.shell-facts a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.75ch;
+		text-decoration-line: underline;
+		text-decoration-color: var(--accent-ink, currentColor);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.25em;
+	}
+
+	.shell-facts a:hover {
+		text-decoration-thickness: 2px;
+	}
+
+	.shell-facts a:focus-visible {
+		outline: 2px solid var(--color-focus);
+		outline-offset: 2px;
+	}
+</style>

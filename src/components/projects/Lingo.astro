@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import ProjectShell from '../ProjectShell.astro';
 import ScreenshotGallery from '../ScreenshotGallery.astro';
+import WindowFigure from '../WindowFigure.astro';
 import LingoHome from '$lib/screenshots/lingo/home.webp';
 import LingoTermsDirectoryFull from '$lib/screenshots/lingo/terms-directory.webp';
 import LingoTermsSearch from '$lib/screenshots/lingo/terms-search-dc.webp';
@@ -119,32 +120,31 @@ const confusablesScreenshots = [
 ---
 
 <ProjectShell
+	variant="terminal"
 	name="Lingo"
 	slug="lingo"
 	accent="var(--color-base-content)"
 	accentInk="var(--color-base-content)"
-	heroLayout="split"
 	eyebrow="Language of the Singapore Public Service"
 	headline="The glossary I wish I had when I started work."
 	sub="A searchable glossary, onboarding guide, Confusables reference, and lightweight quiz for people learning the abbreviations, service names, and workplace language of the Singapore Public Service."
 	url="https://lingo.zixian.dev"
+	since="Aug 2024"
 	{stack}>
-	<Fragment slot="wordmark">
-		<p class="text-3xl font-extrabold tracking-tighter lg:text-4xl">Lingo</p>
-	</Fragment>
-
 	<Fragment slot="hero">
-		<figure>
+		{/* The homepage card shows the DC search further down; this page has always opened on Lingo's home. */}
+		<WindowFigure
+			address="lingo.zixian.dev"
+			caption="Search, browse, explore, or start with the newbie guide."
+			transitionName="project-hero-lingo">
 			<Image
 				src={LingoHome}
 				alt="Lingo landing page for searching Singapore public-service terminology"
-				width={1500}
-				class="border-base-content/20 block w-full border shadow-sm"
+				widths={[640, 960, 1500, 1920]}
+				sizes="(min-width: 64rem) 62rem, 100vw"
+				class="block h-auto w-full"
 			/>
-			<figcaption class="text-base-content/70 mt-2 text-xs leading-relaxed">
-				Search, browse, explore, or start with the newbie guide.
-			</figcaption>
-		</figure>
+		</WindowFigure>
 	</Fragment>
 
 	<div class="lingo-showcase">
@@ -365,17 +365,19 @@ const confusablesScreenshots = [
 				</div>
 			</div>
 
-			<figure class="mt-10 min-w-0">
+			<WindowFigure
+				address="lingo.zixian.dev"
+				caption="The guide starts with ten terms, and new officers can then pick the situation they are in."
+				class="mt-10 min-w-0">
 				<Image
 					src={LingoNewbie}
 					alt="Lingo newbie guide introduction with links to ten starter terms, workplace situations and search"
-					width={1500}
-					class="border-base-content/20 block w-full border shadow-sm"
+					widths={[640, 960, 1500, 1920]}
+					sizes="(min-width: 64rem) 62rem, 100vw"
+					loading="lazy"
+					class="block h-auto w-full"
 				/>
-				<figcaption class="artifact-caption">
-					The guide starts with ten terms, and new officers can then pick the situation they are in.
-				</figcaption>
-			</figure>
+			</WindowFigure>
 
 			<div class="border-base-content/15 mt-10 grid gap-8 border-y py-8 lg:grid-cols-3 lg:gap-10">
 				<div>
@@ -477,15 +479,19 @@ const confusablesScreenshots = [
 				</aside>
 			</div>
 
-			<figure class="mt-10 min-w-0">
+			<WindowFigure
+				address="lingo.zixian.dev"
+				caption="The methodology page says what each evidence label means."
+				class="mt-10 min-w-0">
 				<Image
 					src={LingoMethodologyEvidence}
 					alt="Lingo methodology page defining the evidence labels Source checked, Practitioner confirmed, Use may vary, Meaning not confirmed and Not yet reviewed"
-					width={1500}
-					class="border-base-content/20 block w-full border shadow-sm"
+					widths={[640, 960, 1500, 1920]}
+					sizes="(min-width: 64rem) 62rem, 100vw"
+					loading="lazy"
+					class="block h-auto w-full"
 				/>
-				<figcaption class="artifact-caption">The methodology page says what each evidence label means.</figcaption>
-			</figure>
+			</WindowFigure>
 		</section>
 
 		<section id="look" class="border-base-content/15 border-t py-16 lg:py-24">

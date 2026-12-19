@@ -1,6 +1,7 @@
 ---
 // Place as the first child of an element that carries `data-theme`. It sets the reader's light or dark
-// reading theme on that element before first paint: their saved choice, otherwise the system setting.
+// reading theme on that element before first paint: their saved choice, otherwise the element's
+// `data-theme-default` (project pages open dark), otherwise the system setting.
 // The homepage does not use this; it tells Day and Night through its own scroll palette.
 ---
 
@@ -8,7 +9,13 @@
 	(() => {
 		const scope = document.currentScript?.parentElement;
 		if (!scope) return;
-		let theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+		const pageDefault = scope.dataset.themeDefault;
+		let theme =
+			pageDefault === 'light' || pageDefault === 'dark'
+				? pageDefault
+				: matchMedia('(prefers-color-scheme: light)').matches
+					? 'light'
+					: 'dark';
 		try {
 			// The key predates the theme covering projects and contact; keeping it carries saved choices over.
 			const savedTheme = localStorage.getItem('blog-theme');

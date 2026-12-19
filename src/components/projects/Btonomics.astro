@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import ProjectShell from '../ProjectShell.astro';
+import WindowFigure from '../WindowFigure.astro';
 import btonomicsMain from '$lib/screenshots/btonomics/main.webp';
 import btonomicsTopics from '$lib/screenshots/btonomics/topics.webp';
 
@@ -11,6 +12,7 @@ const stack = [
 ---
 
 <ProjectShell
+	variant="terminal"
 	name="BTOnomics"
 	slug="btonomics"
 	accent="#6b7e56"
@@ -19,19 +21,20 @@ const stack = [
 	headline="Six months, forty-seven arguments, one home."
 	sub="A renovation blog about doing up an HDB flat on a budget, the vision against the reality, the defect counts, and the lessons nobody warns you about. Rebuilt from WordPress into a fast static site."
 	url="https://btonomics.com"
+	since="Jan 2018"
 	{stack}>
-	<Fragment slot="wordmark">
-		<h2 class="text-4xl font-bold text-(--accent) lg:text-5xl">BTOnomics</h2>
-	</Fragment>
-
 	<Fragment slot="hero">
-		<Image
-			src={btonomicsMain}
-			alt="BTOnomics landing, the vision against the reality of an HDB renovation"
-			width={1100}
-			quality={90}
-			class="border-base-content/20 block w-full border-2 shadow-sm"
-		/>
+		{/* The homepage card shows this same screenshot, so the card's image morphs into this one. */}
+		<WindowFigure address="btonomics.com" transitionName="project-hero-btonomics">
+			<Image
+				src={btonomicsMain}
+				alt="BTOnomics landing, the vision against the reality of an HDB renovation"
+				widths={[640, 960, 1500, 1920]}
+				sizes="(min-width: 64rem) 62rem, 100vw"
+				quality={90}
+				class="block h-auto w-full"
+			/>
+		</WindowFigure>
 	</Fragment>
 
 	<section class="border-base-content/10 border-t py-12">
@@ -64,12 +67,16 @@ const stack = [
 		<p class="text-xs tracking-wide" style="color: var(--accent-ink)">
 			A look inside
 		</p>
-		<Image
-			src={btonomicsTopics}
-			alt="BTOnomics topics, browse by category"
-			width={1000}
-			quality={90}
-			class="border-base-content/20 mt-5 block w-full border-2 shadow-sm"
-		/>
+		<WindowFigure address="btonomics.com" class="mt-5">
+			<Image
+				src={btonomicsTopics}
+				alt="BTOnomics topics, browse by category"
+				widths={[640, 960, 1500, 1920]}
+				sizes="(min-width: 64rem) 62rem, 100vw"
+				quality={90}
+				loading="lazy"
+				class="block h-auto w-full"
+			/>
+		</WindowFigure>
 	</section>
 </ProjectShell>
