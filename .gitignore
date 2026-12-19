@@ -15,6 +15,6 @@ worker-configuration.d.ts
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 *.old
-.claude
-CLAUDE.md
+.claude/*
+!.claude/settings.json
 PRODUCT.md
