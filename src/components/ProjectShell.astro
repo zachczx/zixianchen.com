@@ -1,5 +1,9 @@
 ---
 import Icon from './Icon.astro';
+import TermExit from './TermExit.astro';
+import TermFacts from './TermFacts.astro';
+import TermPathBar from './TermPathBar.astro';
+import TermPrompt from './TermPrompt.astro';
 
 interface StackRow {
 	role: string;
@@ -18,6 +22,16 @@ interface Props {
 	url?: string;
 	stack?: StackRow[];
 	removed?: string;
+	/** Roughly when work started, e.g. `Sep 2025`; shown in the terminal variant's facts. */
+	since?: string;
+	/**
+	 * `terminal` bookends the case study with the homepage's Night terminal: the path bar and `cat README.md`
+	 * prompt on the way in, a mono facts block for link, status and stack, and `cd` lines on the way out.
+	 * Everything between is set for reading, as in the default shell. The hero always stacks under the
+	 * README header here, as on the homepage card, so `heroLayout` applies to the default shell only. The
+	 * project's name is the heading, set in type, so the `wordmark` slot is also for the default shell only.
+	 */
+	variant?: 'default' | 'terminal';
 }
 
 const {
@@ -32,6 +46,8 @@ const {
 	url = '',
 	stack = [],
 	removed = '',
+	since = '',
+	variant = 'default',
 } = Astro.props;
 
 const hasWordmark = Astro.slots.has('wordmark');
@@ -40,71 +56,93 @@ const hasOutro = Astro.slots.has('outro');
 const usesSplitHero = heroLayout === 'split' && hasHero;
 ---
 
-<div
-	class="project-shell text-base-content bg-base-200"
-	style={`--accent-day: ${accent}; --accent-ink-day: ${accentInk}`}>
-	<div class="bg-base-200">
-		<div class:list={['text-base-content/65 mx-auto px-5 text-sm', usesSplitHero ? 'max-w-7xl' : 'max-w-5xl']}>
-			<div class="flex min-h-11 items-center justify-between lg:hidden">
-				<a
-					href="/#projects"
-					class="hover:text-base-content focus-visible:outline-focus active:text-base-content/80 inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-[-2px]">
-					<Icon name="arrow-left" class="size-[1.2em]" /> Projects
-				</a>
-				<span>{name}</span>
-			</div>
-			<nav aria-label="Breadcrumb" class="hidden min-h-11 items-center lg:flex">
-				<ol class="flex items-center gap-1.5 whitespace-nowrap">
-					<li>
-						<a
-							href="/#projects"
-							class="hover:text-base-content focus-visible:outline-focus active:text-base-content/80 inline-flex min-h-11 items-center whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-[-2px]">
-							Projects
-						</a>
-					</li>
-					<li aria-hidden="true">
-						<Icon name="chevron-right" class="size-[1.1em]" />
-					</li>
-					<li aria-current="page" class="text-base-content/85">
-						{name}
-					</li>
-				</ol>
-			</nav>
-		</div>
-	</div>
+{variant === 'terminal' ? (
+	<div
+		class="project-shell shell-term text-base-content bg-base-200"
+		style={`--accent-day: ${accent}; --accent-ink-day: ${accentInk}`}>
+		<TermPathBar {slug} />
 
-	{usesSplitHero ? (
-		<header class="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:gap-14 lg:py-20">
-			<div class="max-w-3xl">
-				{hasWordmark && <slot name="wordmark" />}
-				{eyebrow && (
-					<p class="mt-8 text-xs tracking-wide" style="color: var(--accent-ink)">
-						{eyebrow}
-					</p>
-				)}
-				<h1 class="mt-4 min-w-0 text-4xl leading-[1.05] font-black tracking-tight text-balance [overflow-wrap:anywhere] sm:text-5xl lg:text-6xl">
-					{headline}
+		<header class="mx-auto max-w-5xl px-5 pt-8 pb-12 lg:pt-10">
+			<TermPrompt command="cat README.md" class="shell-prompt" />
+			<div class="pt-8 lg:pt-10">
+				{/* The name at the homepage's Day and Night heading scale; the headline steps down to support it. */}
+				<h1
+					class="text-5xl leading-[0.95] font-extrabold tracking-tight [overflow-wrap:anywhere] sm:text-6xl lg:text-9xl"
+					style="color: var(--accent)">
+					{name}
 				</h1>
-				{sub && <p class="text-base-content/80 mt-6 text-lg leading-relaxed">{sub}</p>}
-				{url && (
-					<a
-						href={url}
-						target="_blank"
-						rel="noopener"
-						class="hover:bg-base-100 mt-7 inline-flex items-center gap-2 border px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
-						style="color: var(--accent-ink); border-color: color-mix(in srgb, var(--accent-ink) 45%, transparent); outline-color: var(--accent-ink)">
-						Visit site <Icon name="external-link" class="size-[1.1em]" />
-						<span class="sr-only">(opens in a new tab)</span>
-					</a>
-				)}
+				<div class="mt-8 max-w-3xl lg:mt-10">
+					{eyebrow && (
+						<p class="text-xs tracking-wide" style="color: var(--accent-ink)">
+							{eyebrow}
+						</p>
+					)}
+					<p class:list={['text-2xl leading-tight font-bold text-balance sm:text-3xl lg:text-4xl', eyebrow && 'mt-3']}>
+						{headline}
+					</p>
+					{sub && <p class="text-base-content/80 mt-5 text-lg leading-relaxed">{sub}</p>}
+				</div>
 			</div>
-			<div class="min-w-0" style={`view-transition-name: project-hero-${slug};`}>
+			<TermFacts {url} status={removed ? 'retired' : 'live'} {since} {stack} class="mt-10 max-w-2xl" />
+			{removed && <p class="text-base-content/70 mt-4 max-w-md text-sm leading-relaxed">{removed}</p>}
+		</header>
+
+		{hasHero && (
+			<div class="mx-auto max-w-5xl px-5 pb-4">
 				<slot name="hero" />
 			</div>
-		</header>
-	) : (
-		<>
-			<header class="mx-auto max-w-5xl px-5 pt-14 pb-12 lg:pt-20">
+		)}
+
+		<main class="mx-auto max-w-5xl px-5">
+			<slot />
+		</main>
+
+		{hasOutro && (
+			<section class="border-base-content/15 border-t">
+				<div class="mx-auto max-w-5xl px-5">
+					<slot name="outro" />
+				</div>
+			</section>
+		)}
+
+		<TermExit {slug} class="mt-20" />
+	</div>
+) : (
+	<div
+		class="project-shell text-base-content bg-base-200"
+		style={`--accent-day: ${accent}; --accent-ink-day: ${accentInk}`}>
+		<div class="bg-base-200">
+			<div class:list={['text-base-content/65 mx-auto px-5 text-sm', usesSplitHero ? 'max-w-7xl' : 'max-w-5xl']}>
+				<div class="flex min-h-11 items-center justify-between lg:hidden">
+					<a
+						href="/#projects"
+						class="hover:text-base-content focus-visible:outline-focus active:text-base-content/80 inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-[-2px]">
+						<Icon name="arrow-left" class="size-[1.2em]" /> Projects
+					</a>
+					<span>{name}</span>
+				</div>
+				<nav aria-label="Breadcrumb" class="hidden min-h-11 items-center lg:flex">
+					<ol class="flex items-center gap-1.5 whitespace-nowrap">
+						<li>
+							<a
+								href="/#projects"
+								class="hover:text-base-content focus-visible:outline-focus active:text-base-content/80 inline-flex min-h-11 items-center whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-[-2px]">
+								Projects
+							</a>
+						</li>
+						<li aria-hidden="true">
+							<Icon name="chevron-right" class="size-[1.1em]" />
+						</li>
+						<li aria-current="page" class="text-base-content/85">
+							{name}
+						</li>
+					</ol>
+				</nav>
+			</div>
+		</div>
+
+		{usesSplitHero ? (
+			<header class="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:gap-14 lg:py-20">
 				<div class="max-w-3xl">
 					{hasWordmark && <slot name="wordmark" />}
 					{eyebrow && (
@@ -128,46 +166,77 @@ const usesSplitHero = heroLayout === 'split' && hasHero;
 						</a>
 					)}
 				</div>
-			</header>
-			{hasHero && (
-				<div class="mx-auto max-w-5xl px-5 pb-4" style={`view-transition-name: project-hero-${slug};`}>
+				<div class="min-w-0" style={`view-transition-name: project-hero-${slug};`}>
 					<slot name="hero" />
 				</div>
-			)}
-		</>
-	)}
+			</header>
+		) : (
+			<>
+				<header class="mx-auto max-w-5xl px-5 pt-14 pb-12 lg:pt-20">
+					<div class="max-w-3xl">
+						{hasWordmark && <slot name="wordmark" />}
+						{eyebrow && (
+							<p class="mt-8 text-xs tracking-wide" style="color: var(--accent-ink)">
+								{eyebrow}
+							</p>
+						)}
+						<h1 class="mt-4 min-w-0 text-4xl leading-[1.05] font-black tracking-tight text-balance [overflow-wrap:anywhere] sm:text-5xl lg:text-6xl">
+							{headline}
+						</h1>
+						{sub && <p class="text-base-content/80 mt-6 text-lg leading-relaxed">{sub}</p>}
+						{url && (
+							<a
+								href={url}
+								target="_blank"
+								rel="noopener"
+								class="hover:bg-base-100 mt-7 inline-flex items-center gap-2 border px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+								style="color: var(--accent-ink); border-color: color-mix(in srgb, var(--accent-ink) 45%, transparent); outline-color: var(--accent-ink)">
+								Visit site <Icon name="external-link" class="size-[1.1em]" />
+								<span class="sr-only">(opens in a new tab)</span>
+							</a>
+						)}
+					</div>
+				</header>
+				{hasHero && (
+					<div class="mx-auto max-w-5xl px-5 pb-4" style={`view-transition-name: project-hero-${slug};`}>
+						<slot name="hero" />
+					</div>
+				)}
+			</>
+		)}
 
-	<main class="mx-auto max-w-5xl px-5">
-		<slot />
-	</main>
+		<main class="mx-auto max-w-5xl px-5">
+			<slot />
+		</main>
 
-	<section class="border-base-content/15 bg-base-100 mt-20 border-t">
-		<div class="mx-auto max-w-5xl px-5 py-12">
-			{stack.length > 0 && (
-				<>
-					<p class="text-base-content/70 text-xs tracking-wide">Built with</p>
-					<dl class="mt-4 max-w-md">
-						{stack.map((row) => (
-							<div class="border-base-content/10 grid grid-cols-[8rem_1fr] gap-4 border-b py-2 last:border-b-0">
-								<dt class="text-base-content/70 text-xs font-semibold tracking-wider uppercase">{row.role}</dt>
-								<dd class="text-base-content/85 text-sm">{row.tools}</dd>
-							</div>
-						))}
-					</dl>
-				</>
-			)}
-			{removed && <p class="text-base-content/70 mt-4 max-w-md text-sm leading-relaxed">{removed}</p>}
-		</div>
-	</section>
-
-	{hasOutro && (
-		<section class="border-base-content/15 border-t">
-			<div class="mx-auto max-w-5xl px-5">
-				<slot name="outro" />
+		<section class="border-base-content/15 bg-base-100 mt-20 border-t">
+			<div class="mx-auto max-w-5xl px-5 py-12">
+				{stack.length > 0 && (
+					<>
+						<p class="text-base-content/70 text-xs tracking-wide">Built with</p>
+						<dl class="mt-4 max-w-md">
+							{stack.map((row) => (
+								<div class="border-base-content/10 grid grid-cols-[8rem_1fr] gap-4 border-b py-2 last:border-b-0">
+									<dt class="text-base-content/70 text-xs font-semibold tracking-wider uppercase">{row.role}</dt>
+									<dd class="text-base-content/85 text-sm">{row.tools}</dd>
+								</div>
+							))}
+						</dl>
+					</>
+				)}
+				{removed && <p class="text-base-content/70 mt-4 max-w-md text-sm leading-relaxed">{removed}</p>}
 			</div>
 		</section>
-	)}
-</div>
+
+		{hasOutro && (
+			<section class="border-base-content/15 border-t">
+				<div class="mx-auto max-w-5xl px-5">
+					<slot name="outro" />
+				</div>
+			</section>
+		)}
+	</div>
+)}
 
 <style>
 	.project-shell {

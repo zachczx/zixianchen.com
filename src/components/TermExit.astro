@@ -1,0 +1,106 @@
+---
+// The bottom bookend of a project README: back up a directory, or into the other featured projects, then the
+// waiting prompt. Sits inside a `.shell-term` wrapper (app.css) for its colours.
+import TermPrompt from './TermPrompt.astro';
+import { descriptions, featuredSlugs } from '$lib/ProjectDescriptions';
+
+interface Props {
+	slug: string;
+	/** Width class for the inner row, so it lines up with the page's own column. */
+	width?: string;
+	class?: string;
+}
+
+const { slug, width = 'max-w-5xl', class: className = '' } = Astro.props;
+
+const otherFeatured = featuredSlugs
+	.filter((other) => other !== slug)
+	.map((other) => ({ slug: other, ...descriptions[other] }));
+---
+
+<div class:list={['shell-exit-band', className]}>
+	<div class:list={['mx-auto px-5 py-10', width]}>
+		<nav aria-label="More projects" class="shell-exit">
+			<ul>
+				<li>
+					<a href="/#projects">
+						<span class="shell-dollar" aria-hidden="true">
+							$
+						</span>
+						<span>
+							cd ..<span class="sr-only">, back to all projects</span>
+						</span>
+					</a>
+				</li>
+				{otherFeatured.map((other) => (
+					<li>
+						<a href={`/projects/${other.slug}`}>
+							<span class="shell-dollar" aria-hidden="true">
+								$
+							</span>
+							<span>
+								cd ../{other.slug}
+								<span class="sr-only">, the {other.name} case study</span>
+							</span>
+						</a>
+						<span class="shell-comment">{other.subtitle}</span>
+					</li>
+				))}
+			</ul>
+		</nav>
+		<TermPrompt cursor class="shell-prompt mt-3" />
+	</div>
+</div>
+
+<style>
+	.shell-exit-band {
+		border-top: 1px solid var(--term-rule);
+	}
+
+	.shell-exit {
+		font-family: var(--font-mono), ui-monospace, monospace;
+		font-size: 0.875rem;
+	}
+
+	.shell-exit li {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: 2ch;
+	}
+
+	.shell-exit a {
+		display: inline-flex;
+		gap: 1ch;
+		min-height: 2rem;
+		align-items: baseline;
+		padding-block: 0.25rem;
+	}
+
+	.shell-exit a:hover > span:last-child,
+	.shell-exit a:focus-visible > span:last-child {
+		text-decoration-line: underline;
+		text-decoration-color: var(--color-accent);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.25em;
+	}
+
+	.shell-exit a:focus-visible {
+		outline: 2px solid var(--color-focus);
+		outline-offset: 2px;
+	}
+
+	.shell-dollar {
+		color: var(--color-accent);
+		font-weight: 700;
+	}
+
+	.shell-comment {
+		color: var(--term-muted);
+	}
+
+	.shell-comment::before {
+		content: '# ';
+		content: '# ' / '';
+	}
+</style>

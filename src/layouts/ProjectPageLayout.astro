@@ -18,7 +18,8 @@ const { name, slug, description } = Astro.props;
 	{description}
 	pathname={`/projects/${slug}`}
 	theme="system">
-	<div data-theme="light" class="bg-base-200 text-base-content">
+	{/* Case studies open in dark, the Night the homepage cards hand off from; a saved toggle choice still wins. */}
+	<div data-theme="dark" data-theme-default="dark" class="bg-base-200 text-base-content">
 		<ThemeInit />
 		<Nav navCurrent="projects" pathName={Astro.url.pathname} position="static" themeToggle />
 		<div class="bg-base-200 grid min-h-dvh content-start">

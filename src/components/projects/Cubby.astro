@@ -5,6 +5,11 @@ import CubbyHomeEvolution from './CubbyHomeEvolution.astro';
 import CubbyDecisions from './CubbyDecisions.astro';
 import CubbyIndex, { type IndexItem } from './CubbyIndex.astro';
 import ScreenshotDialog from '../ScreenshotDialog.astro';
+import TermExit from '../TermExit.astro';
+import TermFacts from '../TermFacts.astro';
+import TermPathBar from '../TermPathBar.astro';
+import TermPrompt from '../TermPrompt.astro';
+import WindowFigure from '../WindowFigure.astro';
 import dashboard from '$lib/screenshots/cubby/dashboard.webp';
 import dashboardRecent from '$lib/screenshots/cubby/dashboard-recent.webp';
 import tasks from '$lib/screenshots/cubby/tasks.webp';
@@ -279,10 +284,8 @@ const featureId = (alt: string) =>
 		.replace(/\s+/g, '-')}`;
 const groupId = (label: string) => (label === 'Household' ? 'home' : label.toLowerCase());
 
-const heroStack = stack
-	.filter((row) => ['Runtime', 'Frontend', 'Data', 'Distribution'].includes(row.role))
-	.map((row) => row.tools)
-	.join(' · ');
+// The README facts carry the core of the stack; the full list and its history stay in Built with.
+const heroStack = stack.filter((row) => ['Runtime', 'Frontend', 'Data', 'Distribution'].includes(row.role));
 
 const index: IndexItem[] = [
 	{ id: 'overview', number: '01', label: 'Overview' },
@@ -313,34 +316,8 @@ const index: IndexItem[] = [
 ];
 ---
 
-<div class="cubby-case-study text-base-content bg-base-200">
-	<div class="bg-base-200">
-		<div class="text-base-content/65 mx-auto max-w-6xl px-5 text-sm">
-			<div class="flex min-h-11 items-center justify-between lg:hidden">
-				<a
-					href="/#projects"
-					class="hover:text-base-content inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap">
-					<Icon name="arrow-left" class="size-[1.2em]" /> Projects
-				</a>
-				<span>Cubby</span>
-			</div>
-			<nav aria-label="Breadcrumb" class="hidden min-h-11 items-center lg:flex">
-				<ol class="flex items-center gap-1.5 whitespace-nowrap">
-					<li>
-						<a href="/#projects" class="hover:text-base-content inline-flex min-h-11 items-center whitespace-nowrap">
-							Projects
-						</a>
-					</li>
-					<li aria-hidden="true">
-						<Icon name="chevron-right" class="size-[1.1em]" />
-					</li>
-					<li aria-current="page" class="text-base-content/85">
-						Cubby
-					</li>
-				</ol>
-			</nav>
-		</div>
-	</div>
+<div class="cubby-case-study shell-term text-base-content bg-base-200">
+	<TermPathBar slug="cubby" width="max-w-6xl" />
 
 	<div class="mx-auto max-w-6xl px-5 lg:grid lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-14">
 		<aside class="hidden lg:block lg:pt-16">
@@ -348,65 +325,63 @@ const index: IndexItem[] = [
 				data-case-study-section-nav
 				aria-label="Sections"
 				class="sticky top-8 max-h-[calc(100dvh-4rem)] overflow-y-auto pb-8">
-				<p class="text-base-content/50 mb-4 text-xs tracking-wide">Contents</p>
+				<p class="text-base-content/70 mb-4 text-xs tracking-wide">Contents</p>
 				<CubbyIndex items={index} />
 			</nav>
 		</aside>
 
 		<div class="min-w-0">
-			<header class="pt-12 pb-14 lg:pt-16">
-				<div>
-					<div class="max-w-3xl">
-						<img src={CubbyLogo.src} alt="Cubby" class="h-12" />
-						<h1 class="mt-6 max-w-4xl text-4xl leading-[1.05] font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+			<header class="pt-8 pb-14 lg:pt-16">
+				<TermPrompt command="cat README.md" class="shell-prompt" />
+				<div class="pt-8 lg:pt-10">
+					{/* The name at the homepage's Day and Night heading scale, in type: the logo's own lettering is too small to
+					carry it, so the corgi stays as a mark beside the name. The headline steps down to support it. */}
+					<h1 class="cubby-accent flex items-center gap-[0.18em] text-5xl leading-[0.95] font-extrabold tracking-tight sm:text-6xl lg:text-9xl">
+						<img src={CubbyLogo.src} alt="" class="size-[0.85em] shrink-0" />
+						<span class="min-w-0 [overflow-wrap:anywhere]">Cubby</span>
+					</h1>
+					<div class="mt-8 max-w-3xl lg:mt-10">
+						<p class="text-2xl leading-tight font-bold text-balance sm:text-3xl lg:text-4xl">
 							It started with my towels and ended up managing our home.
-						</h1>
-						<p class="text-base-content/80 mt-6 max-w-2xl text-lg leading-relaxed">
+						</p>
+						<p class="text-base-content/80 mt-5 max-w-2xl text-lg leading-relaxed">
 							We kept medicine timings and class schedules in Telegram, and washing routines mostly in our heads. I
 							started with a towel reminder and kept adding things we needed. Now my wife, our kid and I use Cubby, and
 							the dog has records in it too.
 						</p>
-						<div class="mt-7 flex flex-wrap gap-3">
-							<a
-								href="https://cubby.day"
-								target="_blank"
-								rel="noopener"
-								class="cubby-visit hover:bg-base-100 inline-flex items-center gap-2 border px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2">
-								Visit site <Icon name="external-link" class="size-[1.1em]" />
-							</a>
-							<a
-								href="https://cubby.day/demo"
-								target="_blank"
-								rel="noopener"
-								class="cubby-visit hover:bg-base-100 inline-flex items-center gap-2 border px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2">
-								Try the demo <Icon name="external-link" class="size-[1.1em]" />
-							</a>
-						</div>
-						<p class="text-base-content/55 mt-5 text-sm">
-							<span class="sr-only">Built with </span>
-							{heroStack}
-						</p>
 					</div>
+				</div>
+				<TermFacts
+					url="https://cubby.day"
+					demo="https://cubby.day/demo"
+					status="live"
+					since="Jun 2025"
+					stack={heroStack}
+					class="mt-10 max-w-2xl"
+				/>
+				{/* The homepage card shows these two phones in the same window, so the card's screenshots morph into these. */}
+				<WindowFigure address="cubby.day" transitionName="project-hero-cubby" class="mt-12">
 					<div
-						style="view-transition-name: project-hero-cubby;"
 						data-screenshot-gallery
 						data-gallery-dialog-id="cubby-hero-dialog"
-						class="mt-10 grid grid-cols-2 items-start gap-3 sm:mt-12 sm:gap-5">
+						class="grid grid-cols-2 items-start gap-2 p-2 sm:gap-4 sm:p-4">
 						{heroScreenshots.map((shot, index) => (
 							<button
 								type="button"
 								data-gallery-open={index}
 								data-gallery-caption={shot.caption}
-								class="group border-base-content/20 hover:border-base-content/45 bg-base-100 relative block w-full cursor-pointer overflow-hidden border transition-colors"
+								class="phone group hover:border-base-content/45 relative block w-full cursor-pointer transition-colors"
 								aria-label={`Open full-size screenshot: ${shot.caption}`}>
-								<Image
-									src={shot.full}
-									alt={shot.alt}
-									width={645}
-									densities={[1, 2]}
-									loading="eager"
-									class="block h-auto w-full"
-								/>
+								<span class="block overflow-hidden">
+									<Image
+										src={shot.full}
+										alt={shot.alt}
+										width={645}
+										densities={[1, 2]}
+										loading="eager"
+										class="block h-auto w-full"
+									/>
+								</span>
 								<span
 									class="absolute right-2 bottom-2 grid size-9 place-items-center bg-neutral-950/85 text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
 									aria-hidden="true">
@@ -416,7 +391,7 @@ const index: IndexItem[] = [
 						))}
 						<ScreenshotDialog id="cubby-hero" images={heroScreenshots} />
 					</div>
-				</div>
+				</WindowFigure>
 			</header>
 
 			<details data-case-study-section-nav class="case-study-contents group lg:hidden">
@@ -500,7 +475,7 @@ const index: IndexItem[] = [
 					<section id={groupId(group.label)} class="scroll-mt-20 pt-14">
 						<div class="border-base-content/20 flex flex-wrap items-baseline gap-3 border-b pb-3">
 							<h3 class="text-base-content/85 text-sm font-semibold tracking-[0.18em] uppercase">{group.label}</h3>
-							<span class="text-base-content/50 text-xs">{group.note}</span>
+							<span class="text-base-content/70 text-xs">{group.note}</span>
 						</div>
 						<p class="text-base-content/80 mt-5 max-w-2xl leading-relaxed">{group.intro}</p>
 						<div data-screenshot-gallery data-gallery-dialog-id={`cubby-${groupId(group.label)}-dialog`}>
@@ -544,7 +519,7 @@ const index: IndexItem[] = [
 										id={featureId(item.alt)}
 										class="cubby-feature group border-base-content/15 scroll-mt-20 border-b">
 										<summary class="grid min-h-11 cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-4 sm:grid-cols-[8rem_minmax(0,1fr)_auto]">
-											<span class="text-base-content/50 col-span-2 text-xs font-semibold tracking-wider uppercase sm:col-span-1">
+											<span class="text-base-content/70 col-span-2 text-xs font-semibold tracking-wider uppercase sm:col-span-1">
 												{featureName(item.alt)}
 											</span>
 											<h4 class="text-lg leading-snug font-bold sm:text-xl">{item.headline}</h4>
@@ -725,6 +700,8 @@ const index: IndexItem[] = [
 			</section>
 		</div>
 	</div>
+
+	<TermExit slug="cubby" width="max-w-6xl" />
 </div>
 
 <script>
@@ -755,6 +732,12 @@ const index: IndexItem[] = [
 		--cubby-accent: #365c43;
 	}
 
+	/* Cubby's cream is lighter than the site's light surface, so the README's mono keys need a darker muted tone
+	   to stay at 4.5:1. */
+	:global([data-theme='light']) .cubby-case-study {
+		--term-muted: color-mix(in oklab, var(--color-base-content) 74%, transparent);
+	}
+
 	/* Dark reading theme: Cubby's greens carried over to a dark surface in place of its cream. */
 	:global([data-theme='dark']) .cubby-case-study {
 		--color-base-100: #171d19;
@@ -763,14 +746,17 @@ const index: IndexItem[] = [
 		--cubby-accent: #93c4a1;
 	}
 
+	/* The README facts underline their links in the page accent. */
+	.cubby-case-study {
+		--accent-ink: var(--cubby-accent);
+	}
+
 	.cubby-accent,
-	.cubby-action,
-	.cubby-visit {
+	.cubby-action {
 		color: var(--cubby-accent);
 	}
 
-	.cubby-action,
-	.cubby-visit {
+	.cubby-action {
 		border-color: color-mix(in srgb, var(--cubby-accent) 45%, transparent);
 		outline-color: var(--cubby-accent);
 	}

@@ -42,8 +42,9 @@ const { items } = Astro.props;
 		transition: color var(--motion-duration-short) var(--motion-ease-out);
 	}
 
+	/* Quieter than the labels, but kept at 4.5:1 or better on Cubby's dark surface. */
 	.cubby-index-number {
-		color: color-mix(in srgb, var(--color-base-content) 40%, transparent);
+		color: color-mix(in srgb, var(--color-base-content) 56%, transparent);
 	}
 
 	.cubby-index-link:hover,
