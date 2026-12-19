@@ -19,6 +19,7 @@ import LingoConfusablesUsageAndGrammar from '$lib/screenshots/lingo/confusables-
 import LingoConfusablesWordForms from '$lib/screenshots/lingo/confusables-word-forms.webp';
 import LingoTermPage from '$lib/screenshots/lingo/term-mom.webp';
 import LingoAgencyPage from '$lib/screenshots/lingo/agency-govtech.webp';
+import LingoAgencies from '$lib/screenshots/lingo/agencies.webp';
 import LingoMethodologyEvidence from '$lib/screenshots/lingo/methodology-evidence.webp';
 
 const stack = [
@@ -70,6 +71,12 @@ const newbieScreenshots = [
 		alt: 'Lingo agency page listing the terms recorded for the Government Technology Agency',
 		caption: 'An agency page lists the terms Lingo records for one agency.',
 	},
+	{
+		thumbnail: LingoAgencies,
+		full: LingoAgencies,
+		alt: 'Lingo directory of Singapore public agencies with the number of entries recorded for each',
+		caption: 'The agency directory shows how many entries name each agency.',
+	},
 ];
 
 const quizScreenshots = [
@@ -78,12 +85,6 @@ const quizScreenshots = [
 		full: LingoQuizRound,
 		alt: 'A Lingo starter quiz showing a correct answer for the workplace term Working-level',
 		caption: 'A ten-question Starter practice round.',
-	},
-	{
-		thumbnail: LingoQuizOverview,
-		full: LingoQuizOverview,
-		alt: 'Lingo quiz screen offering Newbie practice and a full glossary challenge',
-		caption: 'Choose between Newbie practice and the full glossary.',
 	},
 ];
 
@@ -174,8 +175,8 @@ const confusablesScreenshots = [
 					</a>
 				</li>
 				<li>
-					<a class="chapter-link" href="#labs">
-						Trying changes
+					<a class="chapter-link" href="#look">
+						Giving it a look
 					</a>
 				</li>
 				<li>
@@ -367,12 +368,12 @@ const confusablesScreenshots = [
 			<figure class="mt-10 min-w-0">
 				<Image
 					src={LingoNewbie}
-					alt="Lingo newbie guide organised around eight common Public Service workplace situations"
+					alt="Lingo newbie guide introduction with links to ten starter terms, workplace situations and search"
 					width={1500}
 					class="border-base-content/20 block w-full border shadow-sm"
 				/>
 				<figcaption class="artifact-caption">
-					The guide follows situations a new officer can recognise before they know what to search for.
+					The guide starts with ten terms, and new officers can then pick the situation they are in.
 				</figcaption>
 			</figure>
 
@@ -487,59 +488,49 @@ const confusablesScreenshots = [
 			</figure>
 		</section>
 
-		<section id="labs" class="border-base-content/15 border-t py-16 lg:py-24">
+		<section id="look" class="border-base-content/15 border-t py-16 lg:py-24">
 			<div class="grid items-start gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
 				<div>
-					<p class="chapter-kicker">Trying changes</p>
-					<h2 class="chapter-title">A new design is tried beside the page it would replace.</h2>
+					<p class="chapter-kicker">Giving it a look</p>
+					<h2 class="chapter-title">The letters show where an abbreviation comes from.</h2>
 					<div class="body-copy">
 						<p>
-							Design changes used to be judged from branch previews or by replacing the live page. Labs now publish a
-							prototype on the live site, with the real glossary, so it can be compared with the page it would replace
-							before anything changes.
+							Most of Lingo is abbreviations, so a term page now sets the full name in large type and picks out the
+							letters that make up the short form. On the MOM page, you can see where each letter comes from before you
+							get to the description.
 						</p>
 						<p>
-							Labs are never indexed or linked from the site, and each one ends by being promoted into the real page or
-							deleted.
+							Lingo used to be grey, which gave it little identity of its own, so I changed it to moss green. It also
+							follows the system's dark setting, with a switch in the header for anyone who wants the other one.
 						</p>
 						<p>
-							Two changes came before Labs. The grey palette gave Lingo little identity of its own, so it became moss
-							green. Lingo also started following the system's dark setting, with a switch in the header for anyone who
-							wants the other one.
+							The same colour tiles and badges now run through the homepage, newbie guide, Confusables and quiz, so they
+							look like they belong to the same site as the term pages.
 						</p>
 					</div>
 				</div>
 
-				<div class="min-w-0">
+				<div class="grid min-w-0 gap-8">
 					<figure>
 						<Image
 							src={LingoTermPage}
-							alt="Lingo term page for MOM with Ministry of Manpower set large and the letters M, o and M lit up"
+							alt="Lingo term page for MOM with Ministry of Manpower set large and the letters M, o and M picked out"
 							width={1500}
 							class="border-base-content/20 block w-full border shadow-sm"
 						/>
-						<figcaption class="artifact-caption">A term page after the lit letters lab was promoted.</figcaption>
+						<figcaption class="artifact-caption">The term page for MOM, with its three letters picked out.</figcaption>
 					</figure>
-					<dl class="technical-ledger mt-8">
-						<div>
-							<dt>One search box</dt>
-							<dd>
-								The lab showed that the gain was the search box and not the layout, so only the box was promoted to the
-								homepage.
-							</dd>
-						</div>
-						<div>
-							<dt>Lit letters</dt>
-							<dd>
-								Promoted on 18 December, so a full name is now set large with the letters of its short form lit up, and
-								each fact about an entry sits on its own colour tile.
-							</dd>
-						</div>
-						<div>
-							<dt>Still open</dt>
-							<dd>A homepage that says what Lingo is, and suggestions that mark the words someone typed.</dd>
-						</div>
-					</dl>
+					<figure>
+						<Image
+							src={LingoQuizOverview}
+							alt="Lingo quiz page with Starter practice, Newbie practice and Glossary challenge on coloured tiles"
+							width={1500}
+							class="border-base-content/20 block w-full border shadow-sm"
+						/>
+						<figcaption class="artifact-caption">
+							The quiz uses the same tiles and badges for its three rounds.
+						</figcaption>
+					</figure>
 				</div>
 			</div>
 		</section>
