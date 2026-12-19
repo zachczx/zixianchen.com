@@ -56,7 +56,7 @@ Use `feat:` when adding or publishing a blog post, including drafts. Reserve `do
 
 Pull request titles follow the same unscoped Conventional Commit format and are enforced by CI. Do not use parenthesized scopes in pull request titles.
 
-Do not add Claude Code session links, `Claude-Session:` trailers, or "Generated with Claude Code" lines to commit messages or pull request descriptions.
+Do not add agent attribution to commit messages or pull request descriptions: no Claude Code session links, `Claude-Session:` trailers, `Co-Authored-By:` agent trailers, or "Generated with Claude Code" lines. The checked-in `.claude/settings.json` turns off Claude Code's own attribution.
 
 Do not push commits or branches unless the user explicitly asks for a push. A request to commit does not imply permission to push.
 
