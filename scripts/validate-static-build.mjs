@@ -23,6 +23,7 @@ const canonicalRoutes = [
 	'/projects/btonomics',
 	'/projects/cubby',
 	'/projects/lingo',
+	'/projects/small-app-scraper',
 ];
 
 for (const route of canonicalRoutes) requireFile(generatedHtmlForRoute(route));

@@ -8,14 +8,17 @@ interface Props {
 	name: string;
 	slug: string;
 	description: string;
+	/** For a draft case study that is built but kept out of search. */
+	noindex?: boolean;
 }
 
-const { name, slug, description } = Astro.props;
+const { name, slug, description, noindex = false } = Astro.props;
 ---
 
 <BaseLayout
 	title={`${name} | Project Case Study | Zixian Chen`}
 	{description}
+	{noindex}
 	pathname={`/projects/${slug}`}
 	theme="system">
 	{/* Case studies open in dark, the Night the homepage cards hand off from; a saved toggle choice still wins. */}
