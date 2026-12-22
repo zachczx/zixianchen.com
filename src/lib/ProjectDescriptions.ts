@@ -36,12 +36,11 @@ export const descriptions: ProjectDescriptions = {
 		stack: 'SvelteKit, Postgres, Meilisearch, Axiom',
 		caseStudy: true,
 	},
-	'small-app-scraper': {
-		name: 'Small Wonder Scraper',
+	'little-taps': {
+		name: 'Little Taps',
 		subtitle: 'Saves preschool photos from the Small Wonder app',
-		url: 'https://github.com/zachczx/small-app-scraper',
+		url: 'https://github.com/zachczx/little-taps',
 		stack: 'Go, Wails, Svelte, ADB',
-		caseStudy: true,
 	},
 	btonomics: {
 		name: 'BTOnomics',

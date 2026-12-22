@@ -1,0 +1,606 @@
+---
+/*
+ * DRAFT. Every heading and paragraph on this page is a slot for Zixian to write (see voice.md). The fact notes in
+ * each slot come from A:\little-taps (README.md, DESIGN.md, issues, and pull requests through #69 on 22 Dec 2026)
+ * and are there to write from, then delete. The Material 3 restyle landed in #57 to #61, so screenshots can
+ * be taken from the current app and dropped into the slots below (with WindowFigure on the hero and ScreenshotDialog
+ * for the dense desktop views).
+ *
+ * Facts at a glance
+ * - Repo: github.com/zachczx/little-taps (public, renamed from small-app-scraper on 22 Dec 2026). The app and
+ *   executables were renamed with it in #51: little-taps.exe and little-taps-cli.exe.
+ * - Python version: first commit 5 Jan 2026, written with AI help while Zixian tweaked the code. Archived on the
+ *   legacy-python-v1 branch.
+ * - Go rewrite: first commit 24 Sep 2026, Wails desktop app added 25 Sep. Built fully agentically from specs, tests and live runs.
+ * - Stack: Go 1.26, Wails v2.17.4, plain Svelte and JavaScript, ADB. Optional: jpegtran, ExifTool.
+ * - Confirm `since`: the first commit is 5 Jan 2026, but the mitmproxy attempt with a chatbot was "last year".
+ */
+import ProjectShell from '../ProjectShell.astro';
+
+const stack = [
+	{ role: 'Runner', tools: 'Go' },
+	{ role: 'Desktop app', tools: 'Wails, Svelte' },
+	{ role: 'Device', tools: 'ADB, Android emulator' },
+	{ role: 'Photos', tools: 'jpegtran, ExifTool (optional)' },
+];
+
+const chapters = [
+	{ id: 'why', label: 'Why it exists' },
+	{ id: 'buttons', label: 'Why it presses buttons' },
+	{ id: 'ask', label: 'When it asks me' },
+	{ id: 'certainty', label: 'Speed or certainty' },
+	{ id: 'stocktake', label: 'Stocktake' },
+	{ id: 'app', label: 'Why an app' },
+];
+
+const doctorOutput = [
+	{ status: 'OK', text: 'ADB: C:\\Android\\Sdk\\platform-tools\\adb.exe' },
+	{ status: 'OK', text: 'ExifTool: not found; optional, needed only for PNG and GIF photos' },
+	{
+		status: 'OK',
+		text: 'jpegtran: C:\\libjpeg-turbo64\\bin\\jpegtran.exe (optional, rotates sideways photos losslessly)',
+	},
+	{ status: 'OK', text: 'Device: emulator-5554 ready' },
+	{ status: 'OK', text: 'Screen size: 1344x2992 matches emulator' },
+	{ status: 'OK', text: 'Foreground app: com.taidii.diibear.busybees' },
+	{ status: 'OK', text: 'Attendance grid: visible (date="2026-01-05", sign-in="08:30", sign-out="17:30")' },
+];
+---
+
+<ProjectShell
+	variant="terminal"
+	name="Little Taps"
+	slug="little-taps"
+	accent="#1d5c49"
+	accentInk="#1d5c49"
+	eyebrow="Windows desktop app & CLI"
+	headline="[Headline: one line on what it does or why it exists]"
+	sub="[Sub: a sentence or two. Facts: a Windows desktop app and Go CLI that saves attendance and activity photos from the Small Wonder Android app by operating it in an emulator over ADB.]"
+	repo="https://github.com/zachczx/little-taps"
+	status="in use"
+	since="Jan 2026"
+	{stack}>
+	<Fragment slot="hero">
+		{/* Replace with WindowFigure (transitionName="project-hero-little-taps") once screenshots are ready. */}
+		<div class="shot-slot aspect-[16/10]">
+			<p>
+				Screenshot to come: the restyled desktop window (#57 to #61), idle, with setup, the Check screen preflight card,
+				the Run monitor, and interactive Stocktake.
+			</p>
+		</div>
+	</Fragment>
+
+	<div class="sws-showcase">
+		<nav
+			data-case-study-section-nav
+			class="border-base-content/15 grid border-y py-5 lg:grid-cols-[12rem_1fr] lg:gap-8"
+			aria-label="Inside Little Taps">
+			<p class="text-base-content/70 font-mono text-xs tracking-wide uppercase">Inside Little Taps</p>
+			<ol class="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:mt-0 lg:grid-cols-3">
+				{chapters.map((chapter) => (
+					<li>
+						<a class="chapter-link" href={`#${chapter.id}`}>
+							{chapter.label}
+						</a>
+					</li>
+				))}
+			</ol>
+		</nav>
+
+		<section id="why" class="py-16 lg:py-24">
+			<div class="max-w-3xl">
+				<p class="chapter-kicker">Why it exists</p>
+				<h2 class="chapter-title">[Chapter title]</h2>
+				<div class="draft-slot">
+					<p class="draft-label">Write here</p>
+					<ul>
+						<li>
+							The Just Kids app came first, and it was the worst. You would spend two weeks saving photos, sorting them,
+							fixing the metadata so they ran in order, then double checking.
+						</li>
+						<li>
+							It took three tools after the saving: digiKam for the metadata, an EXIF date changer for the capture
+							dates, and a bulk renamer for the created and modified times on the files.
+						</li>
+						<li>
+							LittleLives fixed the saving: bulk downloads from a browser, sorted into a zip file. You still fixed the
+							metadata by hand.
+						</li>
+						<li>
+							After Small Wonder was acquired, it moved to the Busy Bees Asia app, which is phone only. Now the saving
+							was one photo at a time again, on top of the metadata work.
+						</li>
+						<li>
+							The Python script last year is what ended the manual work, because it wrote the dates as it saved each
+							photo. The Go version and desktop app came later.
+						</li>
+						<li>[When did the switch to Busy Bees Asia happen?]</li>
+						<li>
+							Other parents hit the same thing. The app was rated 1.9 on Google Play when you checked in Dec 2026. One
+							review from Dec 2024 describes three hours of saving photos by hand, and two reviews prefer LittleLives.
+						</li>
+						<li>
+							Check before claiming there is no bulk download: a Jan 2026 review says batch download exists, but means
+							picking photos day by day, and failed three times on 700 photos.
+						</li>
+						<li>
+							[Was it two weeks for each batch, or for a whole year? Roughly how many photos? Why does keeping them in
+							order matter to you?]
+						</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section id="buttons" class="border-base-content/15 border-t py-16 lg:py-24">
+			<div class="max-w-3xl">
+				<p class="chapter-kicker">Why it presses buttons</p>
+				<h2 class="chapter-title">[Chapter title]</h2>
+				<div class="draft-slot">
+					<p class="draft-label">Write here</p>
+					<ul>
+						<li>
+							Last year you tried mitmproxy with a chatbot, to get the full-sized images. The app blocked it and you got
+							nothing.
+						</li>
+						<li>
+							So the app does the downloading, and Little Taps presses its buttons: taps and swipes over ADB to a
+							signed-in Android emulator.
+						</li>
+						<li>
+							The later twist: the app keeps the file the server sent in its own folder, and ADB can read it. The ones
+							checked were 640×480 or 1280×720, so the original was small anyway. Whether the server holds anything
+							larger is unknown.
+						</li>
+					</ul>
+				</div>
+			</div>
+			<dl class="decision-ledger mt-10 max-w-3xl">
+				<div>
+					<dt>First attempt</dt>
+					<dd>Read the app's traffic with mitmproxy and fetch the images directly. It did not work.</dd>
+				</div>
+				<div>
+					<dt>Current approach</dt>
+					<dd>Operate the app the way a person would, reading the screen to work out where it is.</dd>
+				</div>
+				<div>
+					<dt>What it costs</dt>
+					<dd>
+						It is slow and tied to one emulator screen size (1344x2992), apart from an attendance profile for a physical
+						Pixel 8 Pro. An app update could break it.
+					</dd>
+				</div>
+				<div>
+					<dt>Reading the dates</dt>
+					<dd>
+						The Activities feed draws each date as part of the picture, so the screen data ADB returns does not include
+						it. Little Taps cuts the date out of a screenshot and matches each digit against templates taken from the
+						app. If a digit matches nothing the run stops, because a wrong guess would file photos under the wrong day.
+					</dd>
+				</div>
+				<div>
+					<dt>Original or re-encoded copy</dt>
+					<dd>
+						Little Taps saves the server's file by default. Across five pairs there was no visible difference from the
+						copy the app re-encodes, so it became a setting.
+					</dd>
+				</div>
+			</dl>
+			<p class="draft-note">Fact notes. Rewrite in your words, or trim.</p>
+		</section>
+
+		<section id="ask" class="border-base-content/15 border-t py-16 lg:py-24">
+			<div class="max-w-3xl">
+				<p class="chapter-kicker">When it asks me</p>
+				<h2 class="chapter-title">[Chapter title]</h2>
+				<div class="draft-slot">
+					<p class="draft-label">Write here</p>
+					<ul>
+						<li>Some days show a sign-in or sign-out time with no photo behind it.</li>
+						<li>
+							A failed download looks the same as a photo that was never uploaded, so an automatic note could write off
+							a real photo.
+						</li>
+						<li>[Did you ask for the prompt, or did the agent suggest it?]</li>
+					</ul>
+				</div>
+			</div>
+			<dl class="decision-ledger mt-10 max-w-3xl">
+				<div>
+					<dt>First version</dt>
+					<dd>The run stopped with an error.</dd>
+				</div>
+				<div>
+					<dt>Second version</dt>
+					<dd>It wrote a no-photo note by itself and carried on. Later runs skipped that photo.</dd>
+				</div>
+				<div>
+					<dt>Current approach</dt>
+					<dd>It alerts you and asks: Photo is missing, Try again, or Stop run.</dd>
+				</div>
+				<div>
+					<dt>What it costs</dt>
+					<dd>
+						A run can sit waiting for you, so it cannot always be left alone. A scripted CLI run has nobody to ask, so
+						it still writes the note by itself after the retries.
+					</dd>
+				</div>
+			</dl>
+			<p class="draft-note">Fact notes. Rewrite in your words, or trim.</p>
+			<div class="shot-slot mt-10 aspect-[16/10]">
+				<p>Screenshot to come: the missing-photo prompt, with no child visible in the emulator view.</p>
+			</div>
+		</section>
+
+		<section id="certainty" class="border-base-content/15 border-t py-16 lg:py-24">
+			<div class="max-w-3xl">
+				<p class="chapter-kicker">Speed or certainty</p>
+				<h2 class="chapter-title">[Chapter title]</h2>
+				<div class="draft-slot">
+					<p class="draft-label">Write here</p>
+					<ul>
+						<li>The common thread: a slow run is annoying, but a skipped photo or a wrong date can go unnoticed.</li>
+						<li>[Is that how you think about it? This reading comes from the commits, not from you.]</li>
+					</ul>
+				</div>
+			</div>
+			<dl class="decision-ledger mt-10 max-w-3xl">
+				<div>
+					<dt>Swipes the app ignored</dt>
+					<dd>
+						The first fix made the swipe faster, 150 ms instead of 400 ms, and it turned the page 20 of 20 times. With
+						the emulator busy, that same swipe worked only 5 of 10 times. The current swipe is slower but longer, 300 ms
+						across 82% of the screen, and it worked 16 of 16 times idle and 10 of 10 busy.
+					</dd>
+				</div>
+				<div>
+					<dt>Checking every swipe</dt>
+					<dd>
+						The beta feed mode compares screenshots before and after each swipe. That takes about 10 to 12 seconds a
+						photo.
+					</dd>
+				</div>
+				<div>
+					<dt>Skipping weekends and holidays</dt>
+					<dd>
+						It taps past them without reading each day, then processes whatever date it lands on, so a missed tap loses
+						no day. The cost is a holiday list kept by hand, which covers 2025 to 2027 and needs a new year added each
+						time the Ministry of Manpower publishes one.
+					</dd>
+				</div>
+				<div>
+					<dt>Continuing a backlog</dt>
+					<dd>
+						A run used to read every date from today back to the last one saved, at about two seconds or more each.
+						Continue taps back 15 dates at a time and reads the screen after each batch, so a missed tap costs one more
+						batch. The cost is that it passes over gaps between saved dates.
+					</dd>
+				</div>
+				<div>
+					<dt>One pace setting</dt>
+					<dd>
+						The waits after taps and swipes are fixed, and they take most of a run. One multiplier from 0.5 to 3 scales
+						them together, which is simpler than a setting for each wait but cannot tune one on its own. The swipe
+						itself keeps its length.
+					</dd>
+				</div>
+				<div>
+					<dt>Photo times</dt>
+					<dd>
+						What you needed was photos that sort in order. The older activity mode starts at 11:00:00 and adds a second
+						per photo, so the order is right but the times are made up. Feed mode starts from the time on the post. Both
+						write the capture date and the file times as each photo is saved, which replaces the three-tool cleanup.
+					</dd>
+				</div>
+				<div>
+					<dt>Photos posted in the evening</dt>
+					<dd>
+						Teachers often post after school, and in one folder 47 of 106 feed photos came from two posts at 18:05.
+						Photos posted after 17:00 are now dated from 17:00:00 on, so they sit closer to the school day in Google
+						Photos. That time is made up too, so the filename keeps the real time of the post. A photo posted on a later
+						day still gets the day of the post.
+					</dd>
+				</div>
+			</dl>
+			<p class="draft-note">Fact notes. Rewrite in your words, or trim.</p>
+		</section>
+
+		<section id="stocktake" class="border-base-content/15 border-t py-16 lg:py-24">
+			<div class="max-w-3xl">
+				<p class="chapter-kicker">Stocktake</p>
+				<h2 class="chapter-title">[Chapter title]</h2>
+				<div class="draft-slot">
+					<p class="draft-label">Write here</p>
+					<ul>
+						<li>
+							Stocktake reads the filenames in the save folder and shows which dates you have, which have no photo, and
+							where the gaps are.
+						</li>
+						<li>
+							Continue picks up from the earliest saved date. It does not fill gaps between saved dates, so Stocktake
+							has to show them.
+						</li>
+						<li>
+							[Have you run the feed check on a real month yet? It was merged on 22 Dec 2026, tested only on a mocked
+							feed.]
+						</li>
+						<li>Month folders are the nearest thing to the sorted zip file. [How close does this get you to that?]</li>
+					</ul>
+				</div>
+			</div>
+			<dl class="decision-ledger mt-10 max-w-3xl">
+				<div>
+					<dt>Filenames as the record</dt>
+					<dd>
+						Stocktake works from the filenames Little Taps writes, so there is no second record that can disagree with
+						the folder. The cost is that a photo renamed by hand is only counted as another file.
+					</dd>
+				</div>
+				<div>
+					<dt>Checking against the app</dt>
+					<dd>
+						The folder can only show what was saved. A separate check walks a month of the feed without opening the
+						posts, and compares the number of photos the app shows for each day with the number in the folder.
+					</dd>
+				</div>
+				<div>
+					<dt>What the check misses</dt>
+					<dd>
+						It compares counts, so a photo saved twice can hide one that is missing. It reports the days that are short
+						and leaves saving them to another run.
+					</dd>
+				</div>
+			</dl>
+			<p class="draft-note">Fact notes. Rewrite in your words, or trim.</p>
+			<div class="shot-slot mt-10 aspect-[16/10]">
+				<p>Screenshot to come: the attendance calendar in Stocktake, with photo previews hidden or blurred.</p>
+			</div>
+		</section>
+
+		<section id="app" class="border-base-content/15 border-t py-16 lg:py-24">
+			<div class="max-w-3xl">
+				<p class="chapter-kicker">Why an app</p>
+				<h2 class="chapter-title">[Chapter title]</h2>
+				<div class="draft-slot">
+					<p class="draft-label">Write here</p>
+					<ul>
+						<li>You use this in bursts, and a year later you had forgotten how to use the CLI.</li>
+						<li>You also had to keep typing dates, flags and values to save photos day by day.</li>
+						<li>The desktop app remembers the settings, and feed mode takes a month instead of a single date.</li>
+						<li>
+							What it costs: two interfaces to maintain for one user. The CLI stays for scripting and troubleshooting.
+						</li>
+						<li>
+							The Python version came first, written with AI while you tweaked it. The Go rewrite and desktop app were
+							built agentically from September 2026.
+						</li>
+						<li>[Why Go for the rewrite? The repo does not record a reason.]</li>
+						<li>[Which parts were for need, and which for fun? It now has themes and a command palette.]</li>
+					</ul>
+				</div>
+			</div>
+			<dl class="decision-ledger mt-10 max-w-3xl">
+				<div>
+					<dt>One engine, two interfaces</dt>
+					<dd>
+						The CLI and the desktop app run the same Go code for checks, downloads, retries and dates, so a fix reaches
+						both. The CLI builds with Go alone, while the app also needs Node.js, pnpm and Wails. Some advanced options
+						stay out of the app to keep the normal screen simple.
+					</dd>
+				</div>
+				<div>
+					<dt>Writing dates without ExifTool</dt>
+					<dd>
+						Every run needed ExifTool, a 34 MB bundle, to write two dates. Go code now writes them into each JPEG as it
+						is saved. The cost is maintaining that code, and PNG or GIF photos still need ExifTool for their capture
+						dates.
+					</dd>
+				</div>
+				<div>
+					<dt>Restyling the window</dt>
+					<dd>
+						A review on 21 Dec 2026 decided to keep the look and fix the layout and progress bar. The next day that was
+						reversed for Material 3, because finished days were as loud as the ones that needed attention.
+					</dd>
+				</div>
+			</dl>
+			<p class="draft-note">Fact notes. Rewrite in your words, or trim.</p>
+			<div class="shot-slot mt-10 aspect-[16/10]">
+				<p>Screenshot to come: a run in progress in the desktop app.</p>
+			</div>
+
+			<figure class="mt-10 min-w-0">
+				<div class="window">
+					<div class="window-bar" aria-hidden="true">
+						little-taps-cli doctor
+					</div>
+					<div class="cli-output">
+						<p class="cli-prompt">$ little-taps-cli doctor --serial emulator-5554</p>
+						{doctorOutput.map((line) => (
+							<p class="cli-line">
+								<span class="cli-ok">{line.status}</span>
+								{'   '}
+								{line.text}
+							</p>
+						))}
+					</div>
+				</div>
+				<figcaption class="artifact-caption">
+					The CLI builds with Go alone and runs the same preflight checks behind the desktop app's Check screen button.
+				</figcaption>
+			</figure>
+		</section>
+
+		<section class="border-base-content/20 bg-base-100 mt-2 border-y px-6 py-14 sm:px-10 sm:py-16 lg:py-20">
+			<h2 class="max-w-3xl min-w-0 text-3xl leading-tight font-bold tracking-tight [overflow-wrap:anywhere] lg:text-4xl">
+				[Closing heading]
+			</h2>
+			<div class="draft-slot max-w-3xl">
+				<p class="draft-label">Write here</p>
+				<p>
+					[Where the backlog stands, and the limits: one user, one main emulator, and an app that can change at any
+					time.]
+				</p>
+			</div>
+		</section>
+	</div>
+</ProjectShell>
+
+<style>
+	.sws-showcase {
+		--sws-rule: color-mix(in oklab, var(--color-base-content) 15%, transparent);
+		--sws-muted: color-mix(in oklab, var(--color-base-content) 72%, transparent);
+		min-width: 0;
+	}
+
+	.sws-showcase :global(section[id]) {
+		scroll-margin-top: 4rem;
+	}
+
+	.chapter-link {
+		color: var(--sws-muted);
+		font-size: 0.875rem;
+		line-height: 1.2;
+		text-decoration-color: transparent;
+		text-underline-offset: 0.25rem;
+		transition:
+			color 160ms ease,
+			text-decoration-color 160ms ease;
+	}
+
+	.chapter-link:hover,
+	.chapter-link:focus-visible,
+	.chapter-link[aria-current='location'] {
+		color: var(--color-base-content);
+		text-decoration-color: currentColor;
+	}
+
+	.chapter-link[aria-current='location'] {
+		font-weight: 650;
+		text-decoration-color: var(--accent-ink);
+	}
+
+	.chapter-link:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 0.25rem;
+	}
+
+	.chapter-kicker {
+		color: var(--sws-muted);
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 650;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.chapter-title {
+		margin-top: 0.75rem;
+		min-width: 0;
+		font-size: clamp(2rem, 4vw, 3rem);
+		font-weight: 750;
+		letter-spacing: -0.035em;
+		line-height: 1.05;
+		overflow-wrap: anywhere;
+	}
+
+	.artifact-caption {
+		color: var(--sws-muted);
+		margin-top: 0.625rem;
+		font-size: 0.75rem;
+		line-height: 1.5;
+	}
+
+	.decision-ledger {
+		border-top: 1px solid var(--sws-rule);
+	}
+
+	.decision-ledger > div {
+		border-bottom: 1px solid var(--sws-rule);
+		padding-block: 1rem;
+	}
+
+	.decision-ledger dt {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	.decision-ledger dd {
+		color: var(--sws-muted);
+		margin-top: 0.4rem;
+		font-size: 0.875rem;
+		line-height: 1.55;
+	}
+
+	.cli-output {
+		overflow-x: auto;
+		padding: 1rem 1.25rem;
+		font-family: var(--font-mono), ui-monospace, monospace;
+		font-size: 0.8125rem;
+		line-height: 1.65;
+		color: var(--color-base-content);
+	}
+
+	.cli-prompt {
+		margin-bottom: 0.5rem;
+		white-space: pre;
+		color: var(--sws-muted);
+	}
+
+	.cli-line {
+		white-space: pre;
+	}
+
+	.cli-ok {
+		color: var(--accent-ink);
+		font-weight: 700;
+	}
+
+	/* Draft scaffolding: everything below goes once the copy and screenshots are in. */
+	.draft-slot {
+		border: 1px dashed color-mix(in oklab, var(--color-warning) 70%, transparent);
+		color: var(--sws-muted);
+		display: grid;
+		gap: 0.75rem;
+		margin-top: 1.5rem;
+		padding: 1rem 1.25rem;
+		font-size: 0.9375rem;
+		line-height: 1.6;
+	}
+
+	.draft-slot ul {
+		display: grid;
+		gap: 0.5rem;
+		list-style: disc;
+		padding-left: 1.25rem;
+	}
+
+	.draft-label,
+	.draft-note {
+		color: var(--color-warning);
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	.draft-note {
+		margin-top: 1rem;
+	}
+
+	.shot-slot {
+		border: 1px dashed var(--sws-rule);
+		color: var(--sws-muted);
+		display: grid;
+		place-items: center;
+		padding: 1.5rem;
+		font-family: var(--font-mono);
+		font-size: 0.8125rem;
+		line-height: 1.5;
+		text-align: center;
+	}
+</style>

@@ -26,7 +26,7 @@ for (const route of [
 	'/projects/btonomics',
 	'/projects/cubby',
 	'/projects/lingo',
-	'/projects/small-app-scraper',
+	'/projects/little-taps',
 ]) {
 	requireIslandCount(route, 0);
 }

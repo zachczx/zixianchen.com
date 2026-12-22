@@ -65,7 +65,7 @@ export default defineConfig({
 			filter(page) {
 				const pathname = new URL(page).pathname;
 				// Draft case studies are built but marked noindex, so they stay out of the sitemap too.
-				if (pathname.replace(/\/$/, '') === '/projects/small-app-scraper') return false;
+				if (pathname.replace(/\/$/, '') === '/projects/little-taps') return false;
 				return !pathname.startsWith('/blog/') || blogLastModified.has(page);
 			},
 			serialize(item) {

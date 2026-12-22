@@ -11,6 +11,7 @@ interface StackRow {
 
 interface Props {
 	url?: string;
+	repo?: string;
 	demo?: string;
 	status: string;
 	/** Roughly when work started, e.g. `Sep 2025`. */
@@ -20,11 +21,12 @@ interface Props {
 	class?: string;
 }
 
-const { url = '', demo = '', status, since = '', stack = [], class: className = '' } = Astro.props;
+const { url = '', repo = '', demo = '', status, since = '', stack = [], class: className = '' } = Astro.props;
 
 const stackInline = stack.length <= 2;
 const links = [
 	{ label: 'url', href: url },
+	{ label: 'repo', href: repo },
 	{ label: 'demo', href: demo },
 ].filter((link) => link.href);
 ---

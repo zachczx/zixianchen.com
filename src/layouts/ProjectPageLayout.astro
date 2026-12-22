@@ -26,7 +26,7 @@ const { name, slug, description, noindex = false } = Astro.props;
 		<ThemeInit />
 		<Nav navCurrent="projects" pathName={Astro.url.pathname} position="static" themeToggle />
 		<div class="bg-base-200 grid min-h-dvh content-start">
-			<section id="projects">
+			<section id="projects" class="min-w-0">
 				<slot />
 			</section>
 			<WebsiteFooter />
