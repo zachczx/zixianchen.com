@@ -1,7 +1,8 @@
 ---
 /*
- * DRAFT. Every heading and paragraph on this page is a slot for Zixian to write (see voice.md). The fact notes in
- * each slot come from A:\little-taps (README.md, DESIGN.md, issues, and pull requests through #69 on 22 Dec 2026)
+ * DRAFT. Every heading and paragraph on this page is a slot for Zixian to write (see voice.md), apart from the
+ * "Dependent on AI" chapter, which an agent drafted from his own points for him to edit. The fact notes in
+ * each slot come from A:\little-taps (README.md, DESIGN.md, issues, and pull requests through #100 on 23 Dec 2026)
  * and are there to write from, then delete. The Material 3 restyle landed in #57 to #61, so screenshots can
  * be taken from the current app and dropped into the slots below (with WindowFigure on the hero and ScreenshotDialog
  * for the dense desktop views).
@@ -31,6 +32,7 @@ const chapters = [
 	{ id: 'certainty', label: 'Speed or certainty' },
 	{ id: 'stocktake', label: 'Stocktake' },
 	{ id: 'app', label: 'Why an app' },
+	{ id: 'ai', label: 'Dependent on AI' },
 ];
 
 const doctorOutput = [
@@ -221,13 +223,13 @@ const doctorOutput = [
 				</div>
 				<div>
 					<dt>Current approach</dt>
-					<dd>It alerts you and asks: Photo is missing, Try again, or Stop run.</dd>
+					<dd>It alerts me and asks: Photo is missing, Try again, or Stop run.</dd>
 				</div>
 				<div>
 					<dt>What it costs</dt>
 					<dd>
-						A run can sit waiting for you, so it cannot always be left alone. A scripted CLI run has nobody to ask, so
-						it still writes the note by itself after the retries.
+						A run can sit there waiting for me, so I can't always leave it alone. A scripted CLI run has nobody to ask,
+						so it still writes the note by itself after the retries.
 					</dd>
 				</div>
 			</dl>
@@ -437,6 +439,121 @@ const doctorOutput = [
 					The CLI builds with Go alone and runs the same preflight checks behind the desktop app's Check screen button.
 				</figcaption>
 			</figure>
+		</section>
+
+		<section id="ai" class="border-base-content/15 border-t py-16 lg:py-24">
+			<div class="max-w-3xl">
+				<p class="chapter-kicker">Dependent on AI</p>
+				<h2 class="chapter-title">It will always need an agent</h2>
+				<div class="text-base-content/75 mt-6 grid gap-5 leading-relaxed">
+					<p>
+						Little Taps will be dependent on AI forever, and I'm ok with that. It works by pressing buttons in someone
+						else's app, so any update to that app can break it, and when that happens I'll be asking an agent to fix it.
+					</p>
+					<p>
+						I'm not interested in spending hundreds of hours learning ADB integration, getting taps and swipes to
+						register, and troubleshooting edge cases. It only runs for maybe hundreds of hours a year and I'm the only
+						user, so it's a perfect use case for agentic coding. The agent can just get it right by trying over and over
+						again. A failed run leaves behind a log, a screenshot and a dump of what was on screen, and the agent works
+						out what went wrong from those.
+					</p>
+					<p>
+						The risk I'm accepting is that I rely on code I couldn't easily fix myself, and that a skipped photo or a
+						wrong date could slip past me. Usually the worst case is just another run, because the photos are still in
+						the Small Wonder app and whatever I've already saved gets skipped. That only holds while we still have the
+						app though, and LittleLives stopped quite suddenly.
+					</p>
+					<p>These are the bugs and edge cases we've run into so far.</p>
+				</div>
+			</div>
+			<dl class="decision-ledger mt-10 max-w-3xl">
+				<div>
+					<dt>App freezes and crashes</dt>
+					<dd>
+						Sometimes Android said the app wasn't responding, so the run now taps Wait and carries on. Crashes took
+						longer to figure out, because all the run could see was a date that wouldn't change.
+					</dd>
+				</div>
+				<div>
+					<dt>Close button</dt>
+					<dd>
+						The recorded position for closing a photo stopped working, probably because the app's layout had moved.
+						Every photo wasted about 17 seconds until the run gave up and pressed Android's Back button, so now it just
+						presses Back.
+					</dd>
+				</div>
+				<div>
+					<dt>Swipes</dt>
+					<dd>
+						The app ignored some swipes, and its "saved to phone" message blocked others. When the emulator was busy, a
+						swipe could also go through a few seconds late, so swiping again too early would skip a photo.
+					</dd>
+				</div>
+				<div>
+					<dt>Photo left open</dt>
+					<dd>
+						One run gave up with a photo still open. The next run started from there and failed straight away, because
+						it was looking for the feed.
+					</dd>
+				</div>
+				<div>
+					<dt>Half a post</dt>
+					<dd>
+						A post was right at the bottom of the screen with only its header showing. After scrolling, its title
+						appeared too, so the run thought it was a different post and went looking for one that was on screen the
+						whole time.
+					</dd>
+				</div>
+				<div>
+					<dt>Repeated posts</dt>
+					<dd>
+						The app loads some posts twice and lists others out of order. October runs kept ending at 19 October, and
+						one post from 27 October was sitting below the ones from 29 September.
+					</dd>
+				</div>
+				<div>
+					<dt>Identical photos</dt>
+					<dd>
+						Someone posted the same photo twice in a row, so the run thought its swipe had failed and swiped again. That
+						post had 94 photos and I got 93, with every photo after the skipped one numbered wrongly.
+					</dd>
+				</div>
+				<div>
+					<dt>Videos</dt>
+					<dd>
+						Videos open in a different player and save to a different folder, so the run stopped at the first post that
+						had one.
+					</dd>
+				</div>
+				<div>
+					<dt>Unfinished downloads</dt>
+					<dd>
+						A photo can show up on the emulator before it's fully written. The run waits for the file size to stop
+						changing, then checks it again before deleting the emulator's copy.
+					</dd>
+				</div>
+				<div>
+					<dt>Sideways photos</dt>
+					<dd>
+						The server's photos are stored sideways with a tag that says which way is up, and some apps ignore that tag.
+						With jpegtran installed, they get turned upright without losing quality.
+					</dd>
+				</div>
+				<div>
+					<dt>Time zones</dt>
+					<dd>
+						The stop date was in UTC while the app's dates were in Singapore time, so a run would end one day early
+						without any error. An agent found this one while reading through the code.
+					</dd>
+				</div>
+				<div>
+					<dt>Console windows</dt>
+					<dd>
+						On Windows, the desktop app popped up a console window every time it called ADB, which was many times per
+						photo, and each one stole focus from whatever I was doing.
+					</dd>
+				</div>
+			</dl>
 		</section>
 
 		<section class="border-base-content/20 bg-base-100 mt-2 border-y px-6 py-14 sm:px-10 sm:py-16 lg:py-20">
