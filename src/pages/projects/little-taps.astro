@@ -1,0 +1,11 @@
+---
+import ProjectPageLayout from '../../layouts/ProjectPageLayout.astro';
+import ProjectPage from '../../components/projects/LittleTaps.astro';
+import { descriptions } from '$lib/ProjectDescriptions';
+const project = descriptions['little-taps'];
+---
+
+{/* Draft: kept out of search until the copy and screenshots are in. Drop noindex when it goes live. */}
+<ProjectPageLayout name={project.name} slug="little-taps" description={project.tldr ?? project.subtitle} noindex>
+	<ProjectPage />
+</ProjectPageLayout>

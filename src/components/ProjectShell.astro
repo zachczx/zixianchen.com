@@ -20,8 +20,11 @@ interface Props {
 	headline: string;
 	sub?: string;
 	url?: string;
+	repo?: string;
 	stack?: StackRow[];
 	removed?: string;
+	/** Override the terminal facts status label (defaults to `live`, or `retired` when `removed` is set). */
+	status?: string;
 	/** Roughly when work started, e.g. `Sep 2025`; shown in the terminal variant's facts. */
 	since?: string;
 	/**
@@ -44,8 +47,10 @@ const {
 	headline,
 	sub = '',
 	url = '',
+	repo = '',
 	stack = [],
 	removed = '',
+	status = '',
 	since = '',
 	variant = 'default',
 } = Astro.props;
@@ -54,6 +59,8 @@ const hasWordmark = Astro.slots.has('wordmark');
 const hasHero = Astro.slots.has('hero');
 const hasOutro = Astro.slots.has('outro');
 const usesSplitHero = heroLayout === 'split' && hasHero;
+const longName = name.length > 12;
+const resolvedStatus = status || (removed ? 'retired' : 'live');
 ---
 
 {variant === 'terminal' ? (
@@ -65,9 +72,14 @@ const usesSplitHero = heroLayout === 'split' && hasHero;
 		<header class="mx-auto max-w-5xl px-5 pt-8 pb-12 lg:pt-10">
 			<TermPrompt command="cat README.md" class="shell-prompt" />
 			<div class="pt-8 lg:pt-10">
-				{/* The name at the homepage's Day and Night heading scale; the headline steps down to support it. */}
+				{/* Short names sit at the landing's display scale; longer multi-word titles step down so they don't wrap into a wall. */}
 				<h1
-					class="text-5xl leading-[0.95] font-extrabold tracking-tight [overflow-wrap:anywhere] sm:text-6xl lg:text-9xl"
+					class:list={[
+						'font-extrabold tracking-tight [overflow-wrap:anywhere]',
+						longName
+							? 'text-4xl leading-[0.98] sm:text-6xl lg:text-7xl'
+							: 'text-5xl leading-[0.95] sm:text-6xl lg:text-9xl',
+					]}
 					style="color: var(--accent)">
 					{name}
 				</h1>
@@ -83,7 +95,7 @@ const usesSplitHero = heroLayout === 'split' && hasHero;
 					{sub && <p class="text-base-content/80 mt-5 text-lg leading-relaxed">{sub}</p>}
 				</div>
 			</div>
-			<TermFacts {url} status={removed ? 'retired' : 'live'} {since} {stack} class="mt-10 max-w-2xl" />
+			<TermFacts {url} {repo} status={resolvedStatus} {since} {stack} class="mt-10 max-w-2xl" />
 			{removed && <p class="text-base-content/70 mt-4 max-w-md text-sm leading-relaxed">{removed}</p>}
 		</header>
 
