@@ -3,9 +3,8 @@
  * DRAFT. Every heading and paragraph on this page is a slot for Zixian to write (see voice.md), apart from the
  * "Dependent on AI" chapter, which an agent drafted from his own points for him to edit. The fact notes in
  * each slot come from A:\little-taps (README.md, DESIGN.md, issues, and pull requests through #118 on 24 Dec 2026)
- * and are there to write from, then delete. The photo strip in activity-summary.webp is blurred in the file itself,
- * because it showed children. The other screenshots are the real window running on made-up data, from the mock in
- * A:\little-taps\.tmp\council\kit. Its Messages state was added in a throwaway copy.
+ * and are there to write from, then delete. Every screenshot is the real window running on made-up data, from the mock in
+ * A:\little-taps\.tmp\council\kit. Its Messages and finished feed run states were added in a throwaway copy.
  *
  * Facts at a glance
  * - Repo: github.com/zachczx/little-taps (public, renamed from small-app-scraper on 22 Dec 2026). The app and
@@ -16,21 +15,39 @@
  * - Stack: Go 1.26, Wails v2.17.4, plain Svelte and JavaScript, ADB. Optional: jpegtran, ExifTool.
  * - Confirm `since`: the first commit is 5 Jan 2026, but the mitmproxy attempt with a chatbot was "last year".
  */
-import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
 import ProjectShell from '../ProjectShell.astro';
-import ScreenshotDialog, { type ScreenshotDialogImage } from '../ScreenshotDialog.astro';
-import WindowFigure from '../WindowFigure.astro';
+import type { ScreenshotDialogImage } from '../ScreenshotDialog.astro';
+import ZoomableScreenshot from '../ZoomableScreenshot.astro';
 import attendance from '$lib/screenshots/little-taps/attendance.webp';
 import activitySummary from '$lib/screenshots/little-taps/activity-summary.webp';
 import messages from '$lib/screenshots/little-taps/messages.webp';
 import missingPhoto from '$lib/screenshots/little-taps/missing-photo.webp';
 
-const activityShot: ScreenshotDialogImage = {
-	full: activitySummary,
-	alt: 'Little Taps on the Activity tab after a run, listing 227 new photos, 2 new videos and 115 new posts above a list of saved days with a photo count for each',
-	caption: 'What a run added, above the days already saved. The photos are blurred here.',
-};
+const shots = {
+	attendance: {
+		full: attendance,
+		alt: 'Little Taps on the Attendance tab, showing 5 days to save above a December 2026 calendar, with the log of the last run on the right',
+		caption:
+			'The Attendance tab with demo data. Green is saved, orange is still to save, and striped is noted as having no photo.',
+	},
+	messages: {
+		full: messages,
+		alt: 'Little Taps on the Messages tab, with a calendar of saved files for December 2026 and one day open beside it, showing its photos, a PDF, pictures of the chat and the text',
+		caption: 'A day of the chat in Messages, shown with demo data.',
+	},
+	missingPhoto: {
+		full: missingPhoto,
+		alt: "Little Taps asking whether the sign-out photo for Tuesday 15 December is missing, beside a drawn copy of the app's screen, with the choices Photo is missing, Try again, and Photo is there, stop and report",
+		caption: 'The missing-photo prompt, shown with demo data.',
+	},
+	activity: {
+		full: activitySummary,
+		alt: 'Little Taps on the Activity tab after a run, with Run options on the left, 22 new photos above a calendar with a photo count for each day, and the log of the finished run on the right',
+		caption:
+			'What a run added, above the days already saved, shown with demo data. Blue dots mark photos not opened yet.',
+	},
+} satisfies Record<string, ScreenshotDialogImage>;
 
 const stack = [
 	{ role: 'Runner', tools: 'Go' },
@@ -42,6 +59,7 @@ const stack = [
 const chapters = [
 	{ id: 'why', label: 'Why it exists' },
 	{ id: 'buttons', label: 'Why it presses buttons' },
+	{ id: 'saves', label: 'What it saves' },
 	{ id: 'ask', label: 'When it asks me' },
 	{ id: 'certainty', label: 'Speed or certainty' },
 	{ id: 'stocktake', label: 'Stocktake' },
@@ -80,28 +98,22 @@ const doctorOutput = [
 	since="Jan 2026"
 	{stack}>
 	<Fragment slot="hero">
-		<WindowFigure
+		<ZoomableScreenshot
+			id="little-taps-hero"
 			address="Little Taps"
-			caption="The Attendance tab with demo data. Green is saved, orange is still to save, and striped is noted as having no photo."
-			transitionName="project-hero-little-taps">
-			<Image
-				src={attendance}
-				alt="Little Taps on the Attendance tab, showing 5 days to save above a December 2026 calendar, with the log of the last run on the right"
-				widths={[640, 960, 1500, 1920]}
-				sizes="(min-width: 64rem) 62rem, 100vw"
-				loading="eager"
-				class="block h-auto w-full"
-			/>
-		</WindowFigure>
+			image={shots.attendance}
+			eager
+			transitionName="project-hero-little-taps"
+		/>
 	</Fragment>
 
-	<div class="sws-showcase">
+	<div class="taps-showcase">
 		<nav
 			data-case-study-section-nav
 			class="border-base-content/15 grid border-y py-5 lg:grid-cols-[12rem_1fr] lg:gap-8"
 			aria-label="Inside Little Taps">
 			<p class="text-base-content/70 font-mono text-xs tracking-wide uppercase">Inside Little Taps</p>
-			<ol class="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:mt-0 lg:grid-cols-3">
+			<ol class="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:mt-0 lg:grid-cols-4">
 				{chapters.map((chapter) => (
 					<li>
 						<a class="chapter-link" href={`#${chapter.id}`}>
@@ -136,8 +148,8 @@ const doctorOutput = [
 							was one photo at a time again, on top of the metadata work.
 						</li>
 						<li>
-							The Python script last year is what ended the manual work, because it wrote the dates as it saved each
-							photo. The Go version and desktop app came later.
+							The Python script (first commit 5 Jan 2026) is what ended the manual work, because it wrote the dates as
+							it saved each photo. The Go version and desktop app came later.
 						</li>
 						<li>The switch was about two years ago, you think. LittleLives suddenly stopped.</li>
 						<li>
@@ -152,7 +164,14 @@ const doctorOutput = [
 							Why order matters: you upload the photos to Google Photos. A huge bunch of unclassified and unsorted
 							photos is just awful, and it is not proper archival.
 						</li>
-						<li>[Was it two weeks for each batch, or for a whole year? Roughly how many photos?]</li>
+						<li>
+							By hand it took you 3 weeks to tap, download, prepare, adjust metadata, file and verify. Little Taps takes
+							about 3 hours for a year: 1,301 activity photos for 2026, at about 9 seconds each.
+						</li>
+						<li>
+							[Is 3 weeks the Small Wonder app and 2 weeks Just Kids? For a whole year? Roughly how many hours a day,
+							and how many photos?]
+						</li>
 					</ul>
 				</div>
 			</div>
@@ -166,19 +185,13 @@ const doctorOutput = [
 					<p class="draft-label">Write here</p>
 					<ul>
 						<li>
-							Last year you tried mitmproxy with a chatbot, to get the full-sized images. The app blocked it and you got
-							nothing.
+							Before the Python script, [late 2025?] you tried mitmproxy with a chatbot, to get the full-sized images.
+							The app blocked it and you got nothing.
 						</li>
 						<li>
 							So the app does the downloading, and Little Taps presses its buttons: taps and swipes over ADB to a
 							signed-in Android emulator.
 						</li>
-						<li>
-							The later twist: the app keeps the file the server sent in its own folder, and ADB can read it. The ones
-							checked were 640×480 or 1280×720, so the original was small anyway. Whether the server holds anything
-							larger is unknown.
-						</li>
-						<li>Saving the posts is useful to you, because "the screenshotting would be so tedious" by hand.</li>
 					</ul>
 				</div>
 			</div>
@@ -206,11 +219,33 @@ const doctorOutput = [
 						app. If a digit matches nothing the run stops, because a wrong guess would file photos under the wrong day.
 					</dd>
 				</div>
+			</dl>
+			<p class="draft-note">Fact notes. Rewrite in your words, or trim.</p>
+		</section>
+
+		<section id="saves" class="border-base-content/15 border-t py-16 lg:py-24">
+			<div class="max-w-3xl">
+				<p class="chapter-kicker">What it saves</p>
+				<h2 class="chapter-title">[Chapter title]</h2>
+				<div class="draft-slot">
+					<p class="draft-label">Write here</p>
+					<ul>
+						<li>
+							The later twist: the app keeps the file the server sent in its own folder, and ADB can read it. The ones
+							checked were 640×480 or 1280×720, so the original was small anyway. Whether the server holds anything
+							larger is unknown.
+						</li>
+						<li>Saving the posts is useful to you, because "the screenshotting would be so tedious" by hand.</li>
+					</ul>
+				</div>
+			</div>
+			<dl class="decision-ledger decision-ledger-wide mt-10">
 				<div>
 					<dt>Original or re-encoded copy</dt>
 					<dd>
 						Little Taps saves the server's file by default. Across five pairs there was no visible difference from the
-						copy the app re-encodes, so it became a setting.
+						copy the app re-encodes, so it became a setting. The server stores photos sideways with a tag that says
+						which way is up, so jpegtran, if installed, turns them upright without losing quality.
 					</dd>
 				</div>
 				<div>
@@ -225,16 +260,16 @@ const doctorOutput = [
 					<dt>Months already saved</dt>
 					<dd>
 						A run can save the posts alone, so older months get their text without opening a post or changing the
-						photos. The first real run saved all of December's posts, then stopped in November at a post the app lists
-						twice. Runs now pass over the second copy.
+						photos.
 					</dd>
 				</div>
 				<div>
 					<dt>Videos</dt>
 					<dd>
-						A feed run saves videos as well. When one cannot be saved, the run leaves a note in the folder and carries
-						on, and a later run tries it again. If a post starts with a video, the app opens only that first item, so
-						anything after it is noted as not saved.
+						Videos open in a different player and save to a different folder, so runs used to stop at the first one. Now
+						a feed run saves them too. When one cannot be saved, the run leaves a note in the folder and carries on, and
+						a later run tries it again. If a post starts with a video, the app opens only that first item, so anything
+						after it is noted as not saved.
 					</dd>
 				</div>
 				<div>
@@ -255,19 +290,12 @@ const doctorOutput = [
 				</div>
 			</dl>
 			<p class="draft-note">Fact notes. Rewrite in your words, or trim.</p>
-			<WindowFigure
+			<ZoomableScreenshot
+				id="little-taps-messages"
 				address="Little Taps"
-				caption="A day of the chat in Messages, shown with demo data."
-				class="mt-10 min-w-0">
-				<Image
-					src={messages}
-					alt="Little Taps on the Messages tab, with a calendar of saved files for December 2026 and one day open beside it, showing its photos, a PDF, pictures of the chat and the text"
-					widths={[640, 960, 1500, 1920]}
-					sizes="(min-width: 64rem) 62rem, 100vw"
-					loading="lazy"
-					class="block h-auto w-full"
-				/>
-			</WindowFigure>
+				image={shots.messages}
+				class="mt-10 min-w-0"
+			/>
 		</section>
 
 		<section id="ask" class="border-base-content/15 border-t py-16 lg:py-24">
@@ -311,19 +339,12 @@ const doctorOutput = [
 				</div>
 			</dl>
 			<p class="draft-note">Fact notes. Rewrite in your words, or trim.</p>
-			<WindowFigure
+			<ZoomableScreenshot
+				id="little-taps-missing-photo"
 				address="Little Taps"
-				caption="The missing-photo prompt, shown with demo data."
-				class="mt-10 min-w-0">
-				<Image
-					src={missingPhoto}
-					alt="Little Taps asking whether the sign-out photo for Tuesday 15 December is missing, beside a drawn copy of the app's screen, with the choices Photo is missing, Try again, and Photo is there, stop and report"
-					widths={[640, 960, 1500, 1920]}
-					sizes="(min-width: 64rem) 62rem, 100vw"
-					loading="lazy"
-					class="block h-auto w-full"
-				/>
-			</WindowFigure>
+				image={shots.missingPhoto}
+				class="mt-10 min-w-0"
+			/>
 		</section>
 
 		<section id="certainty" class="border-base-content/15 border-t py-16 lg:py-24">
@@ -338,22 +359,22 @@ const doctorOutput = [
 					</ul>
 				</div>
 			</div>
-			<dl class="decision-ledger mt-10 max-w-3xl">
+			<dl class="decision-ledger decision-ledger-wide mt-10">
 				<div>
 					<dt>Swipes the app ignored</dt>
 					<dd>
 						The first fix made the swipe faster, 150 ms instead of 400 ms, and it turned the page 20 of 20 times. With
 						the emulator busy, that same swipe worked only 5 of 10 times. The current swipe is slower but longer, 300 ms
-						across 82% of the screen, and it worked 16 of 16 times idle and 10 of 10 busy.
+						across 82% of the screen, and it worked 16 of 16 times idle and 10 of 10 busy. A swipe can also go through a
+						few seconds late, so swiping again too early would skip a photo.
 					</dd>
 				</div>
 				<div>
 					<dt>Checking every swipe</dt>
 					<dd>
-						The beta feed mode used to compare screenshots before and after each swipe, which took about 10 to 12
-						seconds a photo. Two identical photos in a row fooled it, so it now asks Android which photo is on show and
-						compares screenshots only when it cannot read that. [Time it again: the 10 to 12 seconds is from before the
-						change.]
+						The beta feed mode used to compare screenshots before and after each swipe, until two identical photos in a
+						row fooled it. It now asks Android which photo is on show and compares screenshots only when it cannot read
+						that. Being sure is still slow, at about 9 seconds a photo.
 					</dd>
 				</div>
 				<div>
@@ -467,7 +488,10 @@ const doctorOutput = [
 				<div class="draft-slot">
 					<p class="draft-label">Write here</p>
 					<ul>
-						<li>You use this in bursts, and a year later you had forgotten how to use the CLI.</li>
+						<li>
+							You use this in bursts, and months later you had forgotten how to use the CLI. [You said a year, but the
+							Python version is from Jan 2026.]
+						</li>
 						<li>You also had to keep typing dates, flags and values to save photos day by day.</li>
 						<li>The desktop app remembers the settings, and feed mode takes a month instead of a single date.</li>
 						<li>
@@ -519,31 +543,12 @@ const doctorOutput = [
 				</div>
 			</dl>
 			<p class="draft-note">Fact notes. Rewrite in your words, or trim.</p>
-			<WindowFigure address="Little Taps" caption={activityShot.caption} class="mt-10 min-w-0">
-				<div data-screenshot-gallery data-gallery-dialog-id="little-taps-activity-dialog">
-					<button
-						type="button"
-						data-gallery-open="0"
-						data-gallery-caption={activityShot.caption}
-						class="group focus-visible:outline-base-content/70 relative block w-full cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2"
-						aria-label={`Open full-size screenshot: ${activityShot.caption}`}>
-						<Image
-							src={activityShot.full}
-							alt={activityShot.alt}
-							widths={[640, 960, 1500, 1920]}
-							sizes="(min-width: 64rem) 62rem, 100vw"
-							loading="lazy"
-							class="block h-auto w-full"
-						/>
-						<span
-							class="absolute right-2 bottom-2 grid size-9 place-items-center bg-neutral-950/85 text-white opacity-85 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
-							aria-hidden="true">
-							<Icon name="expand" class="size-4" />
-						</span>
-					</button>
-					<ScreenshotDialog id="little-taps-activity" images={[activityShot]} />
-				</div>
-			</WindowFigure>
+			<ZoomableScreenshot
+				id="little-taps-activity"
+				address="Little Taps"
+				image={shots.activity}
+				class="mt-10 min-w-0"
+			/>
 
 			<figure class="mt-10 min-w-0">
 				<div class="window">
@@ -578,10 +583,10 @@ const doctorOutput = [
 					</p>
 					<p>
 						I'm not interested in spending hundreds of hours learning ADB integration, getting taps and swipes to
-						register, and troubleshooting edge cases. It only runs for maybe hundreds of hours a year and I'm the only
-						user, so it's a perfect use case for agentic coding. The agent can just get it right by trying over and over
-						again. A failed run leaves behind a log, a screenshot and a dump of what was on screen, and the agent works
-						out what went wrong from those.
+						register, and troubleshooting edge cases. It only runs for maybe 3 hours a year and I'm the only user, so
+						it's a perfect use case for agentic coding. The agent can just get it right by trying over and over again. A
+						failed run leaves behind a log, a screenshot and a dump of what was on screen, and the agent works out what
+						went wrong from those.
 					</p>
 					<p>
 						The risk I'm accepting is that I rely on code I couldn't easily fix myself, and that a skipped photo or a
@@ -592,7 +597,7 @@ const doctorOutput = [
 					<p>These are the bugs and edge cases we've run into so far.</p>
 				</div>
 			</div>
-			<dl class="decision-ledger mt-10 max-w-3xl">
+			<dl class="decision-ledger decision-ledger-wide mt-10">
 				<div>
 					<dt>App freezes and crashes</dt>
 					<dd>
@@ -606,13 +611,6 @@ const doctorOutput = [
 						The recorded position for closing a photo stopped working, probably because the app's layout had moved.
 						Every photo wasted about 17 seconds until the run gave up and pressed Android's Back button, so now it just
 						presses Back.
-					</dd>
-				</div>
-				<div>
-					<dt>Swipes</dt>
-					<dd>
-						The app ignored some swipes, and its "saved to phone" message blocked others. When the emulator was busy, a
-						swipe could also go through a few seconds late, so swiping again too early would skip a photo.
 					</dd>
 				</div>
 				<div>
@@ -653,55 +651,52 @@ const doctorOutput = [
 					</dd>
 				</div>
 				<div>
-					<dt>Videos</dt>
-					<dd>
-						Videos open in a different player and save to a different folder, so the run stopped at the first post that
-						had one.
-					</dd>
-				</div>
-				<div>
-					<dt>Unfinished downloads</dt>
-					<dd>
-						A photo can show up on the emulator before it's fully written. The run waits for the file size to stop
-						changing, then checks it again before deleting the emulator's copy.
-					</dd>
-				</div>
-				<div>
-					<dt>Photos in use</dt>
-					<dd>
-						Windows won't replace a file that something else has open, and the desktop app's own preview was probably
-						holding a photo just as the run tried to change its date. It now keeps trying for about a second.
-					</dd>
-				</div>
-				<div>
-					<dt>Notifications</dt>
-					<dd>
-						The app sometimes closes by itself when a notification comes in while the chat is open. The run stops and
-						says so, and I start it again.
-					</dd>
-				</div>
-				<div>
-					<dt>Sideways photos</dt>
-					<dd>
-						The server's photos are stored sideways with a tag that says which way is up, and some apps ignore that tag.
-						With jpegtran installed, they get turned upright without losing quality.
-					</dd>
-				</div>
-				<div>
 					<dt>Time zones</dt>
 					<dd>
 						The stop date was in UTC while the app's dates were in Singapore time, so a run would end one day early
 						without any error. An agent found this one while reading through the code.
 					</dd>
 				</div>
-				<div>
-					<dt>Console windows</dt>
-					<dd>
-						On Windows, the desktop app popped up a console window every time it called ADB, which was many times per
-						photo, and each one stole focus from whatever I was doing.
-					</dd>
-				</div>
 			</dl>
+			<details class="more-bugs group border-base-content/15 border-b">
+				<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5 font-bold">
+					Four smaller ones
+					<Icon
+						name="chevron-right"
+						class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+					/>
+				</summary>
+				<dl class="decision-ledger decision-ledger-wide mb-8">
+					<div>
+						<dt>Unfinished downloads</dt>
+						<dd>
+							A photo can show up on the emulator before it's fully written. The run waits for the file size to stop
+							changing, then checks it again before deleting the emulator's copy.
+						</dd>
+					</div>
+					<div>
+						<dt>Photos in use</dt>
+						<dd>
+							Windows won't replace a file that something else has open, and the desktop app's own preview was probably
+							holding a photo just as the run tried to change its date. It now keeps trying for about a second.
+						</dd>
+					</div>
+					<div>
+						<dt>Notifications</dt>
+						<dd>
+							The app sometimes closes by itself when a notification comes in while the chat is open. The run stops and
+							says so, and I start it again.
+						</dd>
+					</div>
+					<div>
+						<dt>Console windows</dt>
+						<dd>
+							On Windows, the desktop app popped up a console window every time it called ADB, which was many times per
+							photo, and each one stole focus from whatever I was doing.
+						</dd>
+					</div>
+				</dl>
+			</details>
 		</section>
 
 		<section class="border-base-content/20 bg-base-100 mt-2 border-y px-6 py-14 sm:px-10 sm:py-16 lg:py-20">
@@ -725,18 +720,18 @@ const doctorOutput = [
 </ProjectShell>
 
 <style>
-	.sws-showcase {
-		--sws-rule: color-mix(in oklab, var(--color-base-content) 15%, transparent);
-		--sws-muted: color-mix(in oklab, var(--color-base-content) 72%, transparent);
+	.taps-showcase {
+		--taps-rule: color-mix(in oklab, var(--color-base-content) 15%, transparent);
+		--taps-muted: color-mix(in oklab, var(--color-base-content) 72%, transparent);
 		min-width: 0;
 	}
 
-	.sws-showcase :global(section[id]) {
+	.taps-showcase :global(section[id]) {
 		scroll-margin-top: 4rem;
 	}
 
 	.chapter-link {
-		color: var(--sws-muted);
+		color: var(--taps-muted);
 		font-size: 0.875rem;
 		line-height: 1.2;
 		text-decoration-color: transparent;
@@ -764,7 +759,7 @@ const doctorOutput = [
 	}
 
 	.chapter-kicker {
-		color: var(--sws-muted);
+		color: var(--taps-muted);
 		font-family: var(--font-mono);
 		font-size: 0.75rem;
 		font-weight: 650;
@@ -783,19 +778,36 @@ const doctorOutput = [
 	}
 
 	.artifact-caption {
-		color: var(--sws-muted);
+		color: var(--taps-muted);
 		margin-top: 0.625rem;
 		font-size: 0.75rem;
 		line-height: 1.5;
 	}
 
 	.decision-ledger {
-		border-top: 1px solid var(--sws-rule);
+		border-top: 1px solid var(--taps-rule);
 	}
 
 	.decision-ledger > div {
-		border-bottom: 1px solid var(--sws-rule);
+		border-bottom: 1px solid var(--taps-rule);
 		padding-block: 1rem;
+	}
+
+	@media (min-width: 64rem) {
+		.decision-ledger-wide {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: 3rem;
+		}
+	}
+
+	.more-bugs summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.more-bugs summary:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 0.25rem;
 	}
 
 	.decision-ledger dt {
@@ -807,7 +819,7 @@ const doctorOutput = [
 	}
 
 	.decision-ledger dd {
-		color: var(--sws-muted);
+		color: var(--taps-muted);
 		margin-top: 0.4rem;
 		font-size: 0.875rem;
 		line-height: 1.55;
@@ -825,7 +837,7 @@ const doctorOutput = [
 	.cli-prompt {
 		margin-bottom: 0.5rem;
 		white-space: pre;
-		color: var(--sws-muted);
+		color: var(--taps-muted);
 	}
 
 	.cli-line {
@@ -840,7 +852,7 @@ const doctorOutput = [
 	/* Draft scaffolding: everything below goes once the copy is in. */
 	.draft-slot {
 		border: 1px dashed color-mix(in oklab, var(--color-warning) 70%, transparent);
-		color: var(--sws-muted);
+		color: var(--taps-muted);
 		display: grid;
 		gap: 0.75rem;
 		margin-top: 1.5rem;
