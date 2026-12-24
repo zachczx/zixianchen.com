@@ -2,10 +2,10 @@
 /*
  * DRAFT. Every heading and paragraph on this page is a slot for Zixian to write (see voice.md), apart from the
  * "Dependent on AI" chapter, which an agent drafted from his own points for him to edit. The fact notes in
- * each slot come from A:\little-taps (README.md, DESIGN.md, issues, and pull requests through #100 on 23 Dec 2026)
- * and are there to write from, then delete. The Material 3 restyle landed in #57 to #61, so screenshots can
- * be taken from the current app and dropped into the slots below (with WindowFigure on the hero and ScreenshotDialog
- * for the dense desktop views).
+ * each slot come from A:\little-taps (README.md, DESIGN.md, issues, and pull requests through #118 on 24 Dec 2026)
+ * and are there to write from, then delete. The photo strip in activity-summary.webp is blurred in the file itself,
+ * because it showed children. The other screenshots are the real window running on made-up data, from the mock in
+ * A:\little-taps\.tmp\council\kit. Its Messages state was added in a throwaway copy.
  *
  * Facts at a glance
  * - Repo: github.com/zachczx/little-taps (public, renamed from small-app-scraper on 22 Dec 2026). The app and
@@ -16,7 +16,21 @@
  * - Stack: Go 1.26, Wails v2.17.4, plain Svelte and JavaScript, ADB. Optional: jpegtran, ExifTool.
  * - Confirm `since`: the first commit is 5 Jan 2026, but the mitmproxy attempt with a chatbot was "last year".
  */
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
 import ProjectShell from '../ProjectShell.astro';
+import ScreenshotDialog, { type ScreenshotDialogImage } from '../ScreenshotDialog.astro';
+import WindowFigure from '../WindowFigure.astro';
+import attendance from '$lib/screenshots/little-taps/attendance.webp';
+import activitySummary from '$lib/screenshots/little-taps/activity-summary.webp';
+import messages from '$lib/screenshots/little-taps/messages.webp';
+import missingPhoto from '$lib/screenshots/little-taps/missing-photo.webp';
+
+const activityShot: ScreenshotDialogImage = {
+	full: activitySummary,
+	alt: 'Little Taps on the Activity tab after a run, listing 227 new photos, 2 new videos and 115 new posts above a list of saved days with a photo count for each',
+	caption: 'What a run added, above the days already saved. The photos are blurred here.',
+};
 
 const stack = [
 	{ role: 'Runner', tools: 'Go' },
@@ -37,7 +51,10 @@ const chapters = [
 
 const doctorOutput = [
 	{ status: 'OK', text: 'ADB: C:\\Android\\Sdk\\platform-tools\\adb.exe' },
-	{ status: 'OK', text: 'ExifTool: not found; optional, needed only for PNG and GIF photos' },
+	{
+		status: 'OK',
+		text: 'ExifTool: not found; optional, needed only for GIFs and other photos that are not JPEG or PNG',
+	},
 	{
 		status: 'OK',
 		text: 'jpegtran: C:\\libjpeg-turbo64\\bin\\jpegtran.exe (optional, rotates sideways photos losslessly)',
@@ -57,19 +74,25 @@ const doctorOutput = [
 	accentInk="#1d5c49"
 	eyebrow="Windows desktop app & CLI"
 	headline="[Headline: one line on what it does or why it exists]"
-	sub="[Sub: a sentence or two. Facts: a Windows desktop app and Go CLI that saves attendance and activity photos from the Small Wonder Android app by operating it in an emulator over ADB.]"
+	sub="[Sub: a sentence or two. Facts: a Windows desktop app and Go CLI that saves attendance photos, activity photos and videos, a picture of each post with its text, and the chat with the school from the Small Wonder Android app by operating it in an emulator over ADB.]"
 	repo="https://github.com/zachczx/little-taps"
 	status="in use"
 	since="Jan 2026"
 	{stack}>
 	<Fragment slot="hero">
-		{/* Replace with WindowFigure (transitionName="project-hero-little-taps") once screenshots are ready. */}
-		<div class="shot-slot aspect-[16/10]">
-			<p>
-				Screenshot to come: the restyled desktop window (#57 to #61), idle, with setup, the Check screen preflight card,
-				the Run monitor, and interactive Stocktake.
-			</p>
-		</div>
+		<WindowFigure
+			address="Little Taps"
+			caption="The Attendance tab with demo data. Green is saved, orange is still to save, and striped is noted as having no photo."
+			transitionName="project-hero-little-taps">
+			<Image
+				src={attendance}
+				alt="Little Taps on the Attendance tab, showing 5 days to save above a December 2026 calendar, with the log of the last run on the right"
+				widths={[640, 960, 1500, 1920]}
+				sizes="(min-width: 64rem) 62rem, 100vw"
+				loading="eager"
+				class="block h-auto w-full"
+			/>
+		</WindowFigure>
 	</Fragment>
 
 	<div class="sws-showcase">
@@ -155,6 +178,7 @@ const doctorOutput = [
 							checked were 640×480 or 1280×720, so the original was small anyway. Whether the server holds anything
 							larger is unknown.
 						</li>
+						<li>Saving the posts is useful to you, because "the screenshotting would be so tedious" by hand.</li>
 					</ul>
 				</div>
 			</div>
@@ -189,8 +213,61 @@ const doctorOutput = [
 						copy the app re-encodes, so it became a setting.
 					</dd>
 				</div>
+				<div>
+					<dt>Saving the posts too</dt>
+					<dd>
+						The teacher's text is not in the photos, and a post with only text used to leave nothing behind. A feed run
+						now cuts each post out of a screenshot and saves it beside that day's photos. A post taller than the screen
+						is saved from its top, as far as fits.
+					</dd>
+				</div>
+				<div>
+					<dt>Months already saved</dt>
+					<dd>
+						A run can save the posts alone, so older months get their text without opening a post or changing the
+						photos. The first real run saved all of December's posts, then stopped in November at a post the app lists
+						twice. Runs now pass over the second copy.
+					</dd>
+				</div>
+				<div>
+					<dt>Videos</dt>
+					<dd>
+						A feed run saves videos as well. When one cannot be saved, the run leaves a note in the folder and carries
+						on, and a later run tries it again. If a post starts with a video, the app opens only that first item, so
+						anything after it is noted as not saved.
+					</dd>
+				</div>
+				<div>
+					<dt>Saving the chat</dt>
+					<dd>
+						A third mode, Messages, saves the chat with the school: photos, videos, documents and announcements from the
+						staff, and what everyone wrote in one text file a day. It never presses an announcement's Read button or
+						touches the message box.
+					</dd>
+				</div>
+				<div>
+					<dt>The chat as pictures</dt>
+					<dd>
+						Google Photos does not take text files, so each day of the chat is also saved as pictures about a phone
+						screen long, dated from the first message on each. If messages are added to a day that was uploaded already,
+						its last picture changes and Google Photos keeps the old one too.
+					</dd>
+				</div>
 			</dl>
 			<p class="draft-note">Fact notes. Rewrite in your words, or trim.</p>
+			<WindowFigure
+				address="Little Taps"
+				caption="A day of the chat in Messages, shown with demo data."
+				class="mt-10 min-w-0">
+				<Image
+					src={messages}
+					alt="Little Taps on the Messages tab, with a calendar of saved files for December 2026 and one day open beside it, showing its photos, a PDF, pictures of the chat and the text"
+					widths={[640, 960, 1500, 1920]}
+					sizes="(min-width: 64rem) 62rem, 100vw"
+					loading="lazy"
+					class="block h-auto w-full"
+				/>
+			</WindowFigure>
 		</section>
 
 		<section id="ask" class="border-base-content/15 border-t py-16 lg:py-24">
@@ -223,7 +300,7 @@ const doctorOutput = [
 				</div>
 				<div>
 					<dt>Current approach</dt>
-					<dd>It alerts me and asks: Photo is missing, Try again, or Stop run.</dd>
+					<dd>It alerts me and asks: Photo is missing, Try again, or Photo is there, stop and report.</dd>
 				</div>
 				<div>
 					<dt>What it costs</dt>
@@ -234,9 +311,19 @@ const doctorOutput = [
 				</div>
 			</dl>
 			<p class="draft-note">Fact notes. Rewrite in your words, or trim.</p>
-			<div class="shot-slot mt-10 aspect-[16/10]">
-				<p>Screenshot to come: the missing-photo prompt, with no child visible in the emulator view.</p>
-			</div>
+			<WindowFigure
+				address="Little Taps"
+				caption="The missing-photo prompt, shown with demo data."
+				class="mt-10 min-w-0">
+				<Image
+					src={missingPhoto}
+					alt="Little Taps asking whether the sign-out photo for Tuesday 15 December is missing, beside a drawn copy of the app's screen, with the choices Photo is missing, Try again, and Photo is there, stop and report"
+					widths={[640, 960, 1500, 1920]}
+					sizes="(min-width: 64rem) 62rem, 100vw"
+					loading="lazy"
+					class="block h-auto w-full"
+				/>
+			</WindowFigure>
 		</section>
 
 		<section id="certainty" class="border-base-content/15 border-t py-16 lg:py-24">
@@ -263,8 +350,19 @@ const doctorOutput = [
 				<div>
 					<dt>Checking every swipe</dt>
 					<dd>
-						The beta feed mode compares screenshots before and after each swipe. That takes about 10 to 12 seconds a
-						photo.
+						The beta feed mode used to compare screenshots before and after each swipe, which took about 10 to 12
+						seconds a photo. Two identical photos in a row fooled it, so it now asks Android which photo is on show and
+						compares screenshots only when it cannot read that. [Time it again: the 10 to 12 seconds is from before the
+						change.]
+					</dd>
+				</div>
+				<div>
+					<dt>Keeping its place in the chat</dt>
+					<dd>
+						The chat has no positions to read, so each scroll is worked out by comparing the messages on screen before
+						and after it. If a scroll seems to have gone too far, the run goes back in steps until it can tell where it
+						is, and stops with an error if it cannot. The cost is an occasional stopped run, which carries on when
+						started again.
 					</dd>
 				</div>
 				<div>
@@ -279,8 +377,9 @@ const doctorOutput = [
 					<dt>Continuing a backlog</dt>
 					<dd>
 						A run used to read every date from today back to the last one saved, at about two seconds or more each.
-						Continue taps back 15 dates at a time and reads the screen after each batch, so a missed tap costs one more
-						batch. The cost is that it passes over gaps between saved dates.
+						Starting from the oldest saved day taps back 15 dates at a time and reads the screen after each batch, so a
+						missed tap costs one more batch. The cost is that it passes over gaps between saved dates, which Save
+						missing days goes back for.
 					</dd>
 				</div>
 				<div>
@@ -324,8 +423,8 @@ const doctorOutput = [
 							where the gaps are.
 						</li>
 						<li>
-							Continue picks up from the earliest saved date. It does not fill gaps between saved dates, so Stocktake
-							has to show them.
+							Start from the oldest saved day carries on a backlog and passes over gaps between saved dates. The
+							calendar shows those gaps, and Save missing days runs back to the earliest one to fill them.
 						</li>
 						<li>You have run the feed check for real. The entire app works so well that you are amazed and in awe.</li>
 						<li>
@@ -359,9 +458,6 @@ const doctorOutput = [
 				</div>
 			</dl>
 			<p class="draft-note">Fact notes. Rewrite in your words, or trim.</p>
-			<div class="shot-slot mt-10 aspect-[16/10]">
-				<p>Screenshot to come: the attendance calendar in Stocktake, with photo previews hidden or blurred.</p>
-			</div>
 		</section>
 
 		<section id="app" class="border-base-content/15 border-t py-16 lg:py-24">
@@ -401,23 +497,53 @@ const doctorOutput = [
 				<div>
 					<dt>Writing dates without ExifTool</dt>
 					<dd>
-						Every run needed ExifTool, a 34 MB bundle, to write two dates. Go code now writes them into each JPEG as it
-						is saved. The cost is maintaining that code, and PNG or GIF photos still need ExifTool for their capture
-						dates.
+						Every run needed ExifTool, a 34 MB bundle, to write two dates. Go code now writes them into each JPEG and
+						PNG as it is saved. The cost is maintaining that code, and GIFs still need ExifTool for their capture dates.
 					</dd>
 				</div>
 				<div>
 					<dt>Restyling the window</dt>
 					<dd>
 						A review on 21 Dec 2026 decided to keep the look and fix the layout and progress bar. The next day that was
-						reversed for Material 3, because finished days were as loud as the ones that needed attention.
+						reversed for Material 3, because finished days were as loud as the ones that needed attention. A day later
+						it changed again to open on the number of days left, with one button that saves them.
+					</dd>
+				</div>
+				<div>
+					<dt>Seeing what a run added</dt>
+					<dd>
+						A finished run used to change little in the window, so it was hard to tell what was new. It now opens a
+						summary of what was saved and what needs a look, and days with new photos keep a blue dot until I open them.
+						Photos saved with the CLI are not marked.
 					</dd>
 				</div>
 			</dl>
 			<p class="draft-note">Fact notes. Rewrite in your words, or trim.</p>
-			<div class="shot-slot mt-10 aspect-[16/10]">
-				<p>Screenshot to come: a run in progress in the desktop app.</p>
-			</div>
+			<WindowFigure address="Little Taps" caption={activityShot.caption} class="mt-10 min-w-0">
+				<div data-screenshot-gallery data-gallery-dialog-id="little-taps-activity-dialog">
+					<button
+						type="button"
+						data-gallery-open="0"
+						data-gallery-caption={activityShot.caption}
+						class="group focus-visible:outline-base-content/70 relative block w-full cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2"
+						aria-label={`Open full-size screenshot: ${activityShot.caption}`}>
+						<Image
+							src={activityShot.full}
+							alt={activityShot.alt}
+							widths={[640, 960, 1500, 1920]}
+							sizes="(min-width: 64rem) 62rem, 100vw"
+							loading="lazy"
+							class="block h-auto w-full"
+						/>
+						<span
+							class="absolute right-2 bottom-2 grid size-9 place-items-center bg-neutral-950/85 text-white opacity-85 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+							aria-hidden="true">
+							<Icon name="expand" class="size-4" />
+						</span>
+					</button>
+					<ScreenshotDialog id="little-taps-activity" images={[activityShot]} />
+				</div>
+			</WindowFigure>
 
 			<figure class="mt-10 min-w-0">
 				<div class="window">
@@ -512,6 +638,14 @@ const doctorOutput = [
 					</dd>
 				</div>
 				<div>
+					<dt>Same-minute posts</dt>
+					<dd>
+						When a teacher posted at the same minute on two neighbouring days, the run could mistake one post for the
+						other and skip the second one, photos and all, while still reporting success. An agent found this one in a
+						review, so the run now checks the date of each post too.
+					</dd>
+				</div>
+				<div>
 					<dt>Identical photos</dt>
 					<dd>
 						Someone posted the same photo twice in a row, so the run thought its swipe had failed and swiped again. That
@@ -530,6 +664,20 @@ const doctorOutput = [
 					<dd>
 						A photo can show up on the emulator before it's fully written. The run waits for the file size to stop
 						changing, then checks it again before deleting the emulator's copy.
+					</dd>
+				</div>
+				<div>
+					<dt>Photos in use</dt>
+					<dd>
+						Windows won't replace a file that something else has open, and the desktop app's own preview was probably
+						holding a photo just as the run tried to change its date. It now keeps trying for about a second.
+					</dd>
+				</div>
+				<div>
+					<dt>Notifications</dt>
+					<dd>
+						The app sometimes closes by itself when a notification comes in while the chat is open. The run stops and
+						says so, and I start it again.
 					</dd>
 				</div>
 				<div>
@@ -689,7 +837,7 @@ const doctorOutput = [
 		font-weight: 700;
 	}
 
-	/* Draft scaffolding: everything below goes once the copy and screenshots are in. */
+	/* Draft scaffolding: everything below goes once the copy is in. */
 	.draft-slot {
 		border: 1px dashed color-mix(in oklab, var(--color-warning) 70%, transparent);
 		color: var(--sws-muted);
@@ -719,17 +867,5 @@ const doctorOutput = [
 
 	.draft-note {
 		margin-top: 1rem;
-	}
-
-	.shot-slot {
-		border: 1px dashed var(--sws-rule);
-		color: var(--sws-muted);
-		display: grid;
-		place-items: center;
-		padding: 1.5rem;
-		font-family: var(--font-mono);
-		font-size: 0.8125rem;
-		line-height: 1.5;
-		text-align: center;
 	}
 </style>
