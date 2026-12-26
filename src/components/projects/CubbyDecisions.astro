@@ -8,9 +8,12 @@ import sleep from '$lib/screenshots/cubby/sleep.webp';
 import tasks from '$lib/screenshots/cubby/tasks.webp';
 import limits from '$lib/screenshots/cubby/limits.webp';
 import timeline from '$lib/screenshots/cubby/timeline.webp';
-import beep from '$lib/screenshots/cubby/beep.webp';
-import beepDriverTrip from '$lib/screenshots/cubby/beep-driver-trip.webp';
-import busDriverCab from '$lib/screenshots/cubby/bus-driver-cab.webp';
+import carRequest from '$lib/screenshots/cubby/car-driver-request.webp';
+import carTrip from '$lib/screenshots/cubby/car-driver-trip.webp';
+import busToyWheel from '$lib/screenshots/cubby/bus-toy-wheel.webp';
+import busRoad2d from '$lib/screenshots/cubby/bus-2d-road.webp';
+import busCity3d from '$lib/screenshots/cubby/bus-3d-city.webp';
+import exerciseCheck from '$lib/screenshots/cubby/exercise-check.webp';
 
 // The buttons in the entries below open these by position.
 const decisionShots = [
@@ -25,22 +28,39 @@ const decisionShots = [
 		caption: 'Timeline',
 	},
 	{
-		full: busDriverCab,
-		alt: 'Bus Driver with bus 7 leaving Orchard on a 3D street map, its next stops listed above',
-		caption: 'Bus Driver: bus 7 from Orchard',
+		full: carRequest,
+		alt: 'Car Driver with a new ride request from Teddy Bear, $16.70 from Siloso Beach to Gardens by the Bay, and a big Accept button',
+		caption: 'Car Driver: a ride request from Teddy Bear',
 	},
 	{
-		full: beepDriverTrip,
-		alt: 'Beep Driver on Holland Road beside the Botanic Gardens, with the next turn and the passenger to pick up',
-		caption: 'Beep Driver: on the way to a pickup',
+		full: carTrip,
+		alt: 'Car Driver on a map of Sentosa, with the next turn at the top and Teddy Bear to pick up at Siloso Beach',
+		caption: 'Car Driver: on the way to a pickup',
 	},
 	{
-		full: beep,
-		alt: 'Beep with a pretend ride from Changi Airport to Singapore Zoo drawn across the island, and three cars to choose from',
-		caption: 'Beep: booking a pretend ride',
+		full: busToyWheel,
+		alt: "A child's hands on a toy steering wheel with a phone on top showing Brake, Horn and Go, a tablet behind it as the bus dashboard, and another phone showing the 3D city",
+		caption: 'Driving the 3D city with a toy wheel',
+	},
+	{
+		full: busRoad2d,
+		alt: 'Bus 61 on the 2D road in the rain, with the wipers going, arrows painted on the lanes, trees and flats beside the road, and Lights and Wipers switched on',
+		caption: 'Bus Driver: the 2D road in the rain',
+	},
+	{
+		full: busCity3d,
+		alt: "Bus 61 in the 3D city from the driver's seat, with two mirrors, a corgi on the dashboard, people on the pavement and Bukit Batok's flats ahead",
+		caption: 'Bus Driver: the 3D city',
+	},
+	{
+		full: exerciseCheck,
+		alt: 'Exercise check watching a man do a barbell squat, with lines drawn over his joints. It says Deep enough, 3 squats.',
+		caption: 'Exercise check: a squat',
 	},
 ];
-const firstPlayShot = 6;
+const playShots = [6, 7];
+const busShots = [8, 9, 10];
+const exerciseShot = 11;
 ---
 
 <div class="py-16 sm:py-24" data-screenshot-gallery data-gallery-dialog-id="cubby-decisions-dialog">
@@ -637,7 +657,7 @@ const firstPlayShot = 6;
 							</p>
 							<p>
 								The dock is floating again though. I brought it back in November, but this time it's a solid cream bar
-								with a label under every icon, for five places plus Apps.
+								with a label under every icon, for four places plus Apps.
 							</p>
 						</div>
 						<a class="mt-5 inline-block py-2 text-sm font-semibold underline underline-offset-4" href="#home-design">
@@ -893,7 +913,7 @@ const firstPlayShot = 6;
 					<div class="pb-8">
 						<div class="grid gap-4 leading-relaxed">
 							<p>
-								Our son loves buses and driving a taxi, so we built him Play. Beep is a pretend Grab where he can be the
+								Our son loves buses and driving a taxi, so we built him Play. Car is a pretend Grab where he can be the
 								driver or the passenger, and Bus Driver lets him drive a bus from stop to stop, with the doors and the
 								bell.
 							</p>
@@ -903,38 +923,200 @@ const firstPlayShot = 6;
 								sounds, and he can drive on real streets or in a pretend town called Toy Town.
 							</p>
 						</div>
-						<div class="mt-6 grid grid-cols-3 items-start gap-3 sm:gap-4">
-							{decisionShots.slice(firstPlayShot).map((shot, index) => (
-								<button
-									type="button"
-									data-gallery-open={firstPlayShot + index}
-									data-gallery-caption={shot.caption}
-									class="group/shot border-base-content/20 hover:border-base-content/45 relative block w-full cursor-pointer overflow-hidden border transition-colors"
-									aria-label={`Open full-size screenshot: ${shot.caption}`}>
-									<Image
-										src={shot.full}
-										alt={shot.alt}
-										width={230}
-										densities={[1, 2, 3]}
-										loading="lazy"
-										decoding="async"
-										class="block h-auto w-full"
-									/>
-									<span
-										class="absolute right-1.5 bottom-1.5 grid size-8 place-items-center bg-neutral-950/85 text-white opacity-0 transition-opacity group-hover/shot:opacity-100 group-focus-visible/shot:opacity-100"
-										aria-hidden="true">
-										<Icon name="expand" class="size-4" />
-									</span>
-								</button>
-							))}
+						<div class="mt-6 grid max-w-md grid-cols-2 items-start gap-3 sm:gap-4">
+							{playShots
+								.map((position) => ({ position, shot: decisionShots[position] }))
+								.map(({ position, shot }) => (
+									<button
+										type="button"
+										data-gallery-open={position}
+										data-gallery-caption={shot.caption}
+										class="group/shot border-base-content/20 hover:border-base-content/45 relative block w-full cursor-pointer overflow-hidden border transition-colors"
+										aria-label={`Open full-size screenshot: ${shot.caption}`}>
+										<Image
+											src={shot.full}
+											alt={shot.alt}
+											width={230}
+											densities={[1, 2, 3]}
+											loading="lazy"
+											decoding="async"
+											class="block h-auto w-full"
+										/>
+										<span
+											class="absolute right-1.5 bottom-1.5 grid size-8 place-items-center bg-neutral-950/85 text-white opacity-0 transition-opacity group-hover/shot:opacity-100 group-focus-visible/shot:opacity-100"
+											aria-hidden="true">
+											<Icon name="expand" class="size-4" />
+										</span>
+									</button>
+								))}
 						</div>
 						<a
 							class="mt-5 inline-block py-2 text-sm font-semibold underline underline-offset-4"
-							href="https://cubby.day/demo"
+							href="https://cubby.day/demo#demo-play"
 							target="_blank"
 							rel="noopener">
-							Try Beep in the demo
+							Try Car Driver in the demo
 						</a>
+					</div>
+				</details>
+				<details
+					id="play-growing"
+					class="cubby-feature group border-base-content/15 scroll-mt-28 border-b last:border-b-0">
+					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
+						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">
+							He loved it, but his expectations kept going up
+						</h4>
+						<Icon
+							name="chevron-right"
+							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+						/>
+					</summary>
+					<div class="pb-8">
+						<div class="grid gap-4 leading-relaxed">
+							<p>
+								He loved it, but tbh his expectations kept increasing. He started with the pretend Grab, where he took
+								ride requests and drove people around. Then I added a bus mode so he could be the bus driver, and after
+								that the bus had to have door sounds.
+							</p>
+							<p>
+								He was already driving with a toy steering wheel, so I put a phone on top of it and used the gyroscope
+								to read how far he turned it. Then came a 3D city, a bit like driving around in the old GTA games, and
+								after that he got realistic roads.
+							</p>
+							<p>
+								By now it's a whole setup. The phone on the wheel has the horn, signals and brake, a tablet behind it is
+								the dashboard, and another phone at the side can work the doors, lights and wipers. He can make it rain
+								too, so the wipers have something to do.
+							</p>
+							<p>
+								There are two modes, 2D for bus routes and 3D for driving around the city. When I first tried the bus
+								routes in 3D, it felt like a cheap Roblox, while the 2D road was plausible because it followed a real
+								route. That's where I kept adding things from the actual road, like its bends, the block numbers beside
+								it, and the bus lanes and traffic lights where LTA has them.
+							</p>
+							<p>
+								The next level was realistic roads and shadows, and that's more or less done. The trees, the flats and
+								the bus itself throw shadows in the sun, and the road looks worn, with tyre tracks, patches and cracks.
+								It was useful that Anthropic's 2x usage limits came in during the holiday season.
+							</p>
+						</div>
+						{/* The photo is 3:4 and the screenshots about 6:13, so these columns give all three the same height. */}
+						<div class="mt-6 grid grid-cols-2 items-start gap-3 sm:grid-cols-[1.62fr_1fr_1fr] sm:gap-4">
+							{busShots
+								.map((position) => ({ position, shot: decisionShots[position] }))
+								.map(({ position, shot }) => (
+									<button
+										type="button"
+										data-gallery-open={position}
+										data-gallery-caption={shot.caption}
+										class:list={[
+											'group/shot border-base-content/20 hover:border-base-content/45 relative block w-full cursor-pointer overflow-hidden border transition-colors',
+											shot.full === busToyWheel && 'col-span-2 sm:col-span-1',
+										]}
+										aria-label={`Open full-size screenshot: ${shot.caption}`}>
+										<Image
+											src={shot.full}
+											alt={shot.alt}
+											width={420}
+											densities={[1, 2]}
+											loading="lazy"
+											decoding="async"
+											class="block h-auto w-full"
+										/>
+										<span
+											class="absolute right-1.5 bottom-1.5 grid size-8 place-items-center bg-neutral-950/85 text-white opacity-0 transition-opacity group-hover/shot:opacity-100 group-focus-visible/shot:opacity-100"
+											aria-hidden="true">
+											<Icon name="expand" class="size-4" />
+										</span>
+									</button>
+								))}
+						</div>
+						<a
+							class="mt-5 inline-block py-2 text-sm font-semibold underline underline-offset-4"
+							href="https://cubby.day/demo#demo-bus"
+							target="_blank"
+							rel="noopener">
+							Drive bus 61 in the demo
+						</a>
+					</div>
+				</details>
+				<details
+					id="exercise-check"
+					class="cubby-feature group border-base-content/15 scroll-mt-28 border-b last:border-b-0">
+					<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5">
+						<h4 class="text-xl leading-snug font-bold text-balance sm:text-2xl">My sister wanted her form corrected</h4>
+						<Icon
+							name="chevron-right"
+							class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+						/>
+					</summary>
+					<div class="grid items-start gap-x-8 gap-y-6 pb-8 sm:grid-cols-[minmax(0,1fr)_10rem]">
+						<div>
+							<div class="grid gap-4 leading-relaxed">
+								<p>
+									My sister gyms too, and she asked for something that could check her exercises. So now the phone's
+									camera watches a set, counts the reps and says "Go lower" when a squat stops too high. The video stays
+									on the phone.
+								</p>
+								<p>
+									The first version mostly counted. When I tried it, it didn't tell me anything if the squat was fine,
+									so now a good one gets a "Deep enough".
+								</p>
+								<p>
+									Corrections were harder to get right. The ones for dumbbell curls worked on the 16 clips I'd set them
+									with, but on another set of videos they corrected 50 out of 74 good curls. Getting told to fix
+									something you're already doing right is worse than hearing nothing, so I took them out and dumbbell
+									curls only get counted.
+								</p>
+								<p>
+									Now a new correction starts from a published standard, like arms level with the shoulders for a
+									lateral raise, and allows for how far off the camera usually is. It still misses some mistakes, so the
+									page says what it didn't check.
+								</p>
+							</div>
+							<a
+								class="mt-5 inline-block py-2 text-sm font-semibold underline underline-offset-4"
+								href="https://cubby.day/demo#demo-formcheck"
+								target="_blank"
+								rel="noopener">
+								Watch it check a squat in the demo
+							</a>
+						</div>
+						<figure class="w-40">
+							<button
+								type="button"
+								data-gallery-open={exerciseShot}
+								data-gallery-caption={decisionShots[exerciseShot].caption}
+								class="group/shot border-base-content/20 hover:border-base-content/45 relative block w-full cursor-pointer overflow-hidden border transition-colors"
+								aria-label={`Open full-size screenshot: ${decisionShots[exerciseShot].caption}`}>
+								<Image
+									src={decisionShots[exerciseShot].full}
+									alt={decisionShots[exerciseShot].alt}
+									width={230}
+									densities={[1, 2, 3]}
+									loading="lazy"
+									decoding="async"
+									class="block h-auto w-full"
+								/>
+								<span
+									class="absolute right-1.5 bottom-1.5 grid size-8 place-items-center bg-neutral-950/85 text-white opacity-0 transition-opacity group-hover/shot:opacity-100 group-focus-visible/shot:opacity-100"
+									aria-hidden="true">
+									<Icon name="expand" class="size-4" />
+								</span>
+							</button>
+							<figcaption class="text-base-content/70 mt-2 text-xs leading-relaxed">
+								Exercise check on{' '}
+								<a
+									class="underline underline-offset-4"
+									href="https://commons.wikimedia.org/wiki/File:Barbell_back_squat_exercise_demonstration.webm">
+									a video by Your Move
+								</a>
+								,{' '}
+								<a class="underline underline-offset-4" href="https://creativecommons.org/licenses/by-sa/4.0/">
+									CC BY-SA 4.0
+								</a>
+							</figcaption>
+						</figure>
 					</div>
 				</details>
 			</section>
