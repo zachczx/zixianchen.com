@@ -114,7 +114,7 @@ const doctorOutput = [
 		<section id="why" class="py-16 lg:py-24">
 			<div class="max-w-3xl">
 				<p class="chapter-kicker">Why it exists</p>
-				<h2 class="chapter-title">3 weeks, every year</h2>
+				<h2 class="chapter-title">Three preschool apps, and still doing it by hand</h2>
 				<div class="mt-6 grid gap-4 leading-relaxed">
 					<p>
 						Every year I save my son's photos from his preschool's app and upload them to Google Photos. Just Kids came
@@ -127,11 +127,11 @@ const doctorOutput = [
 						phone, so I was back to saving one photo at a time.
 					</p>
 					<p>
-						That took me about 3 weeks every year, and Just Kids took a bit more. It was usually longer if I'd already
-						done some in the middle of the year, because then I had to restart, work out what I already had, and clear
-						the duplicates.
+						By hand, a year of Small Wonder took me about 3 weeks, and Just Kids took even longer. Doing a batch
+						mid-year usually made it worse, because I'd have to restart, work out what I already had, and clear out the
+						duplicates.
 					</p>
-					<p>Little Taps takes about 3 hours for a year, which was 1,301 activity photos in 2026.</p>
+					<p>In 2026, Little Taps saved all 1,301 activity photos in about 3 hours.</p>
 				</div>
 			</div>
 		</section>
@@ -139,32 +139,32 @@ const doctorOutput = [
 		<section id="buttons" class="border-base-content/15 border-t py-16 lg:py-24">
 			<div class="max-w-3xl">
 				<p class="chapter-kicker">Why it presses buttons</p>
-				<h2 class="chapter-title">It presses the buttons for me</h2>
+				<h2 class="chapter-title">Going through the screen instead</h2>
 				<div class="mt-6 grid gap-4 leading-relaxed">
 					<p>
-						In mid 2025 I started using chatbots to automate it. I tried to read the app's traffic with mitmproxy so I
-						could get the full-sized images directly, but the app blocked it and I got nothing.
+						In mid 2025 I started trying to automate it with chatbots. First I tried reading the app's traffic with
+						mitmproxy so I could grab the full-sized images directly, but the app blocked it and I got nothing.
 					</p>
 					<p>
-						So I left the downloading to the app and had a Python script press its buttons, and I used that at the end
-						of 2025. Little Taps still works that way, with taps and swipes sent to an Android emulator.
+						So I left the downloading to the app and got a Python script to press its buttons, which got me through the
+						end of 2025. Little Taps still works the same way, sending taps and swipes to an Android emulator over ADB.
 					</p>
 				</div>
 			</div>
 			<dl class="decision-ledger mt-10 max-w-3xl">
 				<div>
-					<dt>What it costs</dt>
+					<dt>Tied to the screen</dt>
 					<dd>
-						It is slow and tied to one emulator screen size (1344x2992), apart from an attendance profile for a physical
-						Pixel 8 Pro. An app update could break it.
+						It's slow and tied to one emulator screen size (1344x2992), plus a separate attendance profile for a
+						physical Pixel 8 Pro. Any layout change in the app can break it.
 					</dd>
 				</div>
 				<div>
 					<dt>Reading the dates</dt>
 					<dd>
-						The Activities feed draws each date as part of the picture, so the screen data ADB returns does not include
-						it. Little Taps cuts the date out of a screenshot and matches each digit against templates taken from the
-						app. If a digit matches nothing the run stops, because a wrong guess would file photos under the wrong day.
+						The Activities feed draws each date straight onto the screen as an image, so ADB's view dump doesn't include
+						it. Little Taps crops the date out of a screenshot and matches each digit against templates from the app. If
+						a digit doesn't match anything, the run stops rather than filing photos under the wrong day.
 					</dd>
 				</div>
 			</dl>
@@ -173,12 +173,12 @@ const doctorOutput = [
 		<section id="saves" class="border-base-content/15 border-t py-16 lg:py-24">
 			<div class="max-w-3xl">
 				<p class="chapter-kicker">What it saves</p>
-				<h2 class="chapter-title">The activity shots are precious</h2>
+				<h2 class="chapter-title">The photos come first</h2>
 				<div class="mt-6 grid gap-4 leading-relaxed">
 					<p>
-						The activity shots matter the most, of course. They're precious! It also saves the attendance photos, the
-						videos, the teachers' posts and our chat with the school, because screenshotting all of that by hand would
-						be so tedious.
+						The activity shots matter the most, of course. They're precious! While the app is open, it also grabs the
+						attendance photos, videos, teachers' posts and our chat with the school, because screenshotting all of that
+						by hand would be so tedious.
 					</p>
 				</div>
 			</div>
@@ -186,25 +186,26 @@ const doctorOutput = [
 				<div>
 					<dt>Original or re-encoded copy</dt>
 					<dd>
-						Little Taps saves the server's file by default. Across five pairs there was no visible difference from the
-						copy the app re-encodes, so it became a setting. The server stores photos sideways with a tag that says
-						which way is up, so jpegtran, if installed, turns them upright without losing quality.
+						By default Little Taps grabs the file the server sent rather than the copy the app re-encodes. Across five
+						pairs there was no visible difference between them, so it's just a setting. The server stores some photos
+						sideways with an orientation tag, and jpegtran turns them upright without losing quality when it's
+						installed.
 					</dd>
 				</div>
 				<div>
 					<dt>Saving the posts too</dt>
 					<dd>
-						The teacher's text is not in the photos, and a post with only text used to leave nothing behind. A feed run
-						now cuts each post out of a screenshot and saves it beside that day's photos. A post taller than the screen
-						is saved from its top, as far as fits.
+						The teacher's write-up isn't in the photo files, and text-only posts used to leave nothing behind. Now a
+						feed run crops each post out of a screenshot and saves it alongside that day's photos, capturing as much
+						from the top as fits on screen when a post is taller than one view.
 					</dd>
 				</div>
 				<div>
 					<dt>The chat as pictures</dt>
 					<dd>
-						Google Photos does not take text files, so each day of the chat is also saved as pictures about a phone
-						screen long, dated from the first message on each. If messages are added to a day that was uploaded already,
-						its last picture changes and Google Photos keeps the old one too.
+						Google Photos doesn't take text files, so each day of the chat also gets rendered into phone-screen-sized
+						images dated from the first message of that day. If new messages arrive on a day I've already uploaded, the
+						last image changes and Google Photos keeps both copies.
 					</dd>
 				</div>
 			</dl>
@@ -242,10 +243,10 @@ const doctorOutput = [
 					<dd>It wrote a no-photo note by itself and carried on. Later runs skipped that photo.</dd>
 				</div>
 				<div>
-					<dt>What it costs</dt>
+					<dt>Waiting on me</dt>
 					<dd>
-						A run can sit there waiting for me, so I can't always leave it alone. A scripted CLI run has nobody to ask,
-						so it still writes the note by itself after the retries.
+						A run can sit there waiting for an answer, so I can't always leave it unattended. The CLI has nobody to ask,
+						which means scripted runs still write the no-photo note automatically after the retries.
 					</dd>
 				</div>
 			</dl>
@@ -263,9 +264,9 @@ const doctorOutput = [
 				<h2 class="chapter-title">I'd rather it was slow</h2>
 				<div class="mt-6 grid gap-4 leading-relaxed">
 					<p>
-						It takes about 9 seconds a photo, and I'm ok with that. A slow run is annoying, but a skipped photo or a
-						wrong date can go unnoticed. It doesn't skip photos now, and quite a few of the fixes went into making sure
-						of that.
+						Nine seconds a photo feels slow, and I can live with that. A slow run is just annoying, whereas a skipped
+						photo or a wrong date can slip past unnoticed. Quite a few of the fixes went into making sure it doesn't
+						drop anything.
 					</p>
 				</div>
 			</div>
@@ -273,33 +274,35 @@ const doctorOutput = [
 				<div>
 					<dt>Swipes the app ignored</dt>
 					<dd>
-						The first fix made the swipe faster, 150 ms instead of 400 ms, and it turned the page 20 of 20 times. With
-						the emulator busy, that same swipe worked only 5 of 10 times. The current swipe is slower but longer, 300 ms
-						across 82% of the screen, and it worked 16 of 16 times idle and 10 of 10 busy. A swipe can also go through a
-						few seconds late, so swiping again too early would skip a photo.
+						The first fix sped the swipe up from 400 ms to 150 ms, which turned the page 20 out of 20 times on an idle
+						emulator, then failed half the time (5 out of 10) once the emulator was busy. The current swipe is slower
+						and longer, 300 ms across 82% of the screen, and passed 16 of 16 idle and 10 of 10 busy. Swipes can also
+						land a few seconds late, so firing the next one too early risks skipping a photo.
 					</dd>
 				</div>
 				<div>
 					<dt>Checking every swipe</dt>
 					<dd>
 						The beta feed mode used to compare screenshots before and after each swipe, until two identical photos in a
-						row fooled it. It now asks Android which photo is on show and compares screenshots only when it cannot read
-						that. Being sure is still slow, at about 9 seconds a photo.
+						row fooled it. Now it asks Android which photo is on screen and only falls back to comparing screenshots
+						when it can't read that. Double-checking every move is why a run takes as long as it does.
 					</dd>
 				</div>
 				<div>
 					<dt>Checking against the app</dt>
 					<dd>
-						The folder can only show what was saved. A separate check walks a month of the feed without opening the
-						posts, and compares the number of photos the app shows for each day with the number in the folder.
+						Looking at the save folder only tells me what made it through. A separate check walks a month of the feed
+						without opening every post and compares the photo count the app shows for each day against what's actually
+						on disk.
 					</dd>
 				</div>
 				<div>
 					<dt>Photo times</dt>
 					<dd>
-						What I needed was photos that sort in order. The older activity mode starts at 11:00:00 and adds a second
-						per photo, so the order is right but the times are made up. Feed mode starts from the time on the post. Both
-						write the capture date and the file times as each photo is saved, which replaces the three-tool cleanup.
+						All I really needed was for the photos to sort in order. The older activity mode starts at 11:00:00 and adds
+						a second per photo, so the order holds even though the timestamps are made up, while feed mode starts from
+						the time on the post. Both write the EXIF capture date and file timestamps as each photo lands, replacing my
+						old three-tool cleanup.
 					</dd>
 				</div>
 			</dl>
@@ -308,16 +311,16 @@ const doctorOutput = [
 		<section id="app" class="border-base-content/15 border-t py-16 lg:py-24">
 			<div class="max-w-3xl">
 				<p class="chapter-kicker">Why an app</p>
-				<h2 class="chapter-title">I only use it once a year</h2>
+				<h2 class="chapter-title">A CLI I kept having to relearn</h2>
 				<div class="mt-6 grid gap-4 leading-relaxed">
 					<p>
 						The command line version took time to relearn whenever I came back to it, and I don't like Python much
-						either. It was also very manual. For each activity I had to set the date myself and run it, and then do the
-						same for the next one.
+						either. It was also still pretty manual: for each activity I had to type in the date, run it, and then do
+						the same for the next one.
 					</p>
 					<p>
-						So in September 2026 I got agents to rewrite it in Go, which I already know, with a desktop app on top. Now
-						I just open the app and give it a month. The UI is a life saver, especially for something I only do once a
+						In September 2026 I got agents to rewrite it in Go, which I already know, with a desktop app on top. Now I
+						just open the window and give it a month. The UI is a life saver, especially for something I only do once a
 						year.
 					</p>
 				</div>
@@ -326,24 +329,25 @@ const doctorOutput = [
 				<div>
 					<dt>One engine, two interfaces</dt>
 					<dd>
-						The CLI and the desktop app run the same Go code for checks, downloads, retries and dates, so a fix reaches
-						both. The CLI builds with Go alone, while the app also needs Node.js, pnpm and Wails. Some advanced options
-						stay out of the app to keep the normal screen simple.
+						The CLI and the desktop app share the same Go code for checks, downloads, retries and dates, so a fix
+						reaches both. The CLI builds with Go alone, while the desktop app adds Node.js, pnpm and Wails, and keeps a
+						few advanced flags out of the main screen.
 					</dd>
 				</div>
 				<div>
 					<dt>Writing dates without ExifTool</dt>
 					<dd>
-						Every run needed ExifTool, a 34 MB bundle, to write two dates. Go code now writes them into each JPEG and
-						PNG as it is saved. The cost is maintaining that code, and GIFs still need ExifTool for their capture dates.
+						Every run used to need ExifTool, a 34 MB bundle, just to write two dates. Now Go writes them straight into
+						each JPEG and PNG as it's saved. I have to maintain that bit of code myself, and GIFs still fall back to
+						ExifTool.
 					</dd>
 				</div>
 				<div>
 					<dt>Seeing what a run added</dt>
 					<dd>
-						A finished run used to change little in the window, so it was hard to tell what was new. It now opens a
-						summary of what was saved and what needs a look, and days with new photos keep a blue dot until I open them.
-						Photos saved with the CLI are not marked.
+						A finished run used to barely change the window, which made it hard to tell what was new. Now it pops up a
+						summary of what was saved and what needs attention, and days with new photos keep a blue dot until I open
+						them. Photos saved through the CLI aren't marked.
 					</dd>
 				</div>
 			</dl>
@@ -380,7 +384,7 @@ const doctorOutput = [
 			<div class="max-w-3xl">
 				<p class="chapter-kicker">Dependent on AI</p>
 				<h2 class="chapter-title">It will always need an agent</h2>
-				<div class="text-base-content/75 mt-6 grid gap-5 leading-relaxed">
+				<div class="mt-6 grid gap-4 leading-relaxed">
 					<p>
 						Little Taps will be dependent on AI forever, and I'm ok with that. It works by pressing buttons in someone
 						else's app, so any update to that app can break it, and when that happens I'll be asking an agent to fix it.
@@ -509,8 +513,8 @@ const doctorOutput = [
 			</h2>
 			<div class="mt-6 grid max-w-3xl gap-4 leading-relaxed">
 				<p>
-					All of 2026 is saved now, and the Just Kids and LittleLives years are archived well too. The dates written
-					into each photo are what let Google Photos bring them up on the right day.
+					The whole year is backed up now, alongside the older Just Kids and LittleLives archives. Writing the dates
+					straight into each photo is what lets Google Photos bring them up on the right day.
 				</p>
 				<p>
 					I'm really happy I spent the time to sort and save them, because I love seeing those memories pop up on Google
