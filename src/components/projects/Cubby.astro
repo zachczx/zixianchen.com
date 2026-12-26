@@ -101,6 +101,7 @@ const groups = [
 				paragraphs: [
 					'At the gym I mostly went by whatever I remembered from the last session. On cable machines, that meant agar agar the position of the pin. I started logging weights, reps, rest times, and notes on failure or dropsets so I could check the previous set before the next one.',
 					"There's also a lock screen for sweaty hands around buttons mid-workout. A new personal record posts to the Feed, so it shows up alongside the other things we've been doing.",
+					"For some exercises, the phone's camera can watch the set and count the reps for me, and Add set fills them in so I only have to check them. That one started with my sister, who wanted her form corrected.",
 				],
 			},
 			{
@@ -262,15 +263,17 @@ const stack = [
 	{ role: 'Data', tools: 'PostgreSQL' },
 	{ role: 'Auth', tools: 'Stytch' },
 	{ role: 'Receipt OCR', tools: 'PaddleOCR models, Rust, ONNX Runtime' },
+	{ role: 'Exercise check', tools: 'MediaPipe pose tracking, on the phone' },
+	{ role: 'Play', tools: 'MapLibre, Three.js' },
 	{ role: 'Observability', tools: 'Grafana Cloud, PostHog, Uptime Kuma' },
 ];
 
-// Counted on 18 Dec 2026: first commit 12 Sep 2025, 4,778 commits, and the 28 apps in Cubby's nav map.
+// Counted on 27 Dec 2026: first commit 12 Sep 2025, 5,339 commits, and the 28 apps in Cubby's nav map.
 const facts = [
 	{ label: 'Started', value: 'September 2025' },
 	{ label: 'Household', value: '3 people and a dog' },
 	{ label: 'Apps inside', value: '28' },
-	{ label: 'Commits', value: 'About 4,800' },
+	{ label: 'Commits', value: 'About 5,300' },
 ];
 
 const featureName = (alt: string) => {
