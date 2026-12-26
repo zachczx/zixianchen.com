@@ -1,19 +1,7 @@
 ---
 /*
- * DRAFT. Every heading and paragraph on this page is a slot for Zixian to write (see voice.md), apart from the
- * "Dependent on AI" chapter, which an agent drafted from his own points for him to edit. The fact notes in
- * each slot come from A:\little-taps (README.md, DESIGN.md, issues, and pull requests through #118 on 24 Dec 2026)
- * and are there to write from, then delete. Every screenshot is the real window running on made-up data, from the mock in
- * A:\little-taps\.tmp\council\kit. Its Messages and finished feed run states were added in a throwaway copy.
- *
- * Facts at a glance
- * - Repo: github.com/zachczx/little-taps (public, renamed from small-app-scraper on 22 Dec 2026). The app and
- *   executables were renamed with it in #51: little-taps.exe and little-taps-cli.exe.
- * - Python version: first commit 5 Jan 2026, written with AI help while Zixian tweaked the code. Archived on the
- *   legacy-python-v1 branch.
- * - Go rewrite: first commit 24 Sep 2026, Wails desktop app added 25 Sep. Built fully agentically from specs, tests and live runs.
- * - Stack: Go 1.26, Wails v2.17.4, plain Svelte and JavaScript, ADB. Optional: jpegtran, ExifTool.
- * - Confirm `since`: the first commit is 5 Jan 2026, but the mitmproxy attempt with a chatbot was "last year".
+ * Written from Zixian's own notes and answers (27 Dec 2026). The technical notes come from A:\little-taps, through #118.
+ * Every screenshot is the real window running on made-up data.
  */
 import Icon from '../Icon.astro';
 import ProjectShell from '../ProjectShell.astro';
@@ -62,7 +50,6 @@ const chapters = [
 	{ id: 'saves', label: 'What it saves' },
 	{ id: 'ask', label: 'When it asks me' },
 	{ id: 'certainty', label: 'Speed or certainty' },
-	{ id: 'stocktake', label: 'Stocktake' },
 	{ id: 'app', label: 'Why an app' },
 	{ id: 'ai', label: 'Dependent on AI' },
 ];
@@ -91,11 +78,11 @@ const doctorOutput = [
 	accent="#1d5c49"
 	accentInk="#1d5c49"
 	eyebrow="Windows desktop app & CLI"
-	headline="[Headline: one line on what it does or why it exists]"
-	sub="[Sub: a sentence or two. Facts: a Windows desktop app and Go CLI that saves attendance photos, activity photos and videos, a picture of each post with its text, and the chat with the school from the Small Wonder Android app by operating it in an emulator over ADB.]"
+	headline="It used to take me 3 weeks a year to save my son's preschool photos."
+	sub="Little Taps does a year of them in about 3 hours. It's a Windows app that presses the buttons in the Small Wonder app for me, saves the photos with the right dates, and keeps the teachers' posts and our chat with the school too."
 	repo="https://github.com/zachczx/little-taps"
 	status="in use"
-	since="Jan 2026"
+	since="Mid 2025"
 	{stack}>
 	<Fragment slot="hero">
 		<ZoomableScreenshot
@@ -127,52 +114,24 @@ const doctorOutput = [
 		<section id="why" class="py-16 lg:py-24">
 			<div class="max-w-3xl">
 				<p class="chapter-kicker">Why it exists</p>
-				<h2 class="chapter-title">[Chapter title]</h2>
-				<div class="draft-slot">
-					<p class="draft-label">Write here</p>
-					<ul>
-						<li>
-							The Just Kids app came first, and it was the worst. You would spend two weeks saving photos, sorting them,
-							fixing the metadata so they ran in order, then double checking.
-						</li>
-						<li>
-							It took three tools after the saving: digiKam for the metadata, an EXIF date changer for the capture
-							dates, and a bulk renamer for the created and modified times on the files.
-						</li>
-						<li>
-							LittleLives fixed the saving: bulk downloads from a browser, in a zip file that was slightly sorted. The
-							photos never had proper EXIF or date taken metadata, so you still fixed that by hand.
-						</li>
-						<li>
-							After Small Wonder was acquired, it moved to the Busy Bees Asia app, which is phone only. Now the saving
-							was one photo at a time again, on top of the metadata work.
-						</li>
-						<li>
-							The Python script (first commit 5 Jan 2026) is what ended the manual work, because it wrote the dates as
-							it saved each photo. The Go version and desktop app came later.
-						</li>
-						<li>The switch was about two years ago, you think. LittleLives suddenly stopped.</li>
-						<li>
-							Other parents hit the same thing. The app was rated 1.9 on Google Play when you checked in Dec 2026. One
-							review from Dec 2024 describes three hours of saving photos by hand, and two reviews prefer LittleLives.
-						</li>
-						<li>
-							Check before claiming there is no bulk download: a Jan 2026 review says batch download exists, but means
-							picking photos day by day, and failed three times on 700 photos.
-						</li>
-						<li>
-							Why order matters: you upload the photos to Google Photos. A huge bunch of unclassified and unsorted
-							photos is just awful, and it is not proper archival.
-						</li>
-						<li>
-							By hand it took you 3 weeks to tap, download, prepare, adjust metadata, file and verify. Little Taps takes
-							about 3 hours for a year: 1,301 activity photos for 2026, at about 9 seconds each.
-						</li>
-						<li>
-							[Is 3 weeks the Small Wonder app and 2 weeks Just Kids? For a whole year? Roughly how many hours a day,
-							and how many photos?]
-						</li>
-					</ul>
+				<h2 class="chapter-title">3 weeks, every year</h2>
+				<div class="mt-6 grid gap-4 leading-relaxed">
+					<p>
+						Every year I save my son's photos from his preschool's app and upload them to Google Photos. Just Kids came
+						first and it was the worst. I had to save the photos, sort them, and fix the metadata so they ran in order,
+						which took digiKam, an EXIF date changer and a bulk renamer.
+					</p>
+					<p>
+						LittleLives made the saving easier because I could download in bulk from a browser, although I still had to
+						fix the dates by hand. Then it suddenly stopped and we moved to the Small Wonder app, which is only on the
+						phone, so I was back to saving one photo at a time.
+					</p>
+					<p>
+						That took me about 3 weeks every year, and Just Kids took a bit more. It was usually longer if I'd already
+						done some in the middle of the year, because then I had to restart, work out what I already had, and clear
+						the duplicates.
+					</p>
+					<p>Little Taps takes about 3 hours for a year, which was 1,301 activity photos in 2026.</p>
 				</div>
 			</div>
 		</section>
@@ -180,30 +139,19 @@ const doctorOutput = [
 		<section id="buttons" class="border-base-content/15 border-t py-16 lg:py-24">
 			<div class="max-w-3xl">
 				<p class="chapter-kicker">Why it presses buttons</p>
-				<h2 class="chapter-title">[Chapter title]</h2>
-				<div class="draft-slot">
-					<p class="draft-label">Write here</p>
-					<ul>
-						<li>
-							Before the Python script, [late 2025?] you tried mitmproxy with a chatbot, to get the full-sized images.
-							The app blocked it and you got nothing.
-						</li>
-						<li>
-							So the app does the downloading, and Little Taps presses its buttons: taps and swipes over ADB to a
-							signed-in Android emulator.
-						</li>
-					</ul>
+				<h2 class="chapter-title">It presses the buttons for me</h2>
+				<div class="mt-6 grid gap-4 leading-relaxed">
+					<p>
+						In mid 2025 I started using chatbots to automate it. I tried to read the app's traffic with mitmproxy so I
+						could get the full-sized images directly, but the app blocked it and I got nothing.
+					</p>
+					<p>
+						So I left the downloading to the app and had a Python script press its buttons, and I used that at the end
+						of 2025. Little Taps still works that way, with taps and swipes sent to an Android emulator.
+					</p>
 				</div>
 			</div>
 			<dl class="decision-ledger mt-10 max-w-3xl">
-				<div>
-					<dt>First attempt</dt>
-					<dd>Read the app's traffic with mitmproxy and fetch the images directly. It did not work.</dd>
-				</div>
-				<div>
-					<dt>Current approach</dt>
-					<dd>Operate the app the way a person would, reading the screen to work out where it is.</dd>
-				</div>
 				<div>
 					<dt>What it costs</dt>
 					<dd>
@@ -220,26 +168,21 @@ const doctorOutput = [
 					</dd>
 				</div>
 			</dl>
-			<p class="draft-note">Fact notes. Rewrite in your words, or trim.</p>
 		</section>
 
 		<section id="saves" class="border-base-content/15 border-t py-16 lg:py-24">
 			<div class="max-w-3xl">
 				<p class="chapter-kicker">What it saves</p>
-				<h2 class="chapter-title">[Chapter title]</h2>
-				<div class="draft-slot">
-					<p class="draft-label">Write here</p>
-					<ul>
-						<li>
-							The later twist: the app keeps the file the server sent in its own folder, and ADB can read it. The ones
-							checked were 640×480 or 1280×720, so the original was small anyway. Whether the server holds anything
-							larger is unknown.
-						</li>
-						<li>Saving the posts is useful to you, because "the screenshotting would be so tedious" by hand.</li>
-					</ul>
+				<h2 class="chapter-title">The activity shots are precious</h2>
+				<div class="mt-6 grid gap-4 leading-relaxed">
+					<p>
+						The activity shots matter the most, of course. They're precious! It also saves the attendance photos, the
+						videos, the teachers' posts and our chat with the school, because screenshotting all of that by hand would
+						be so tedious.
+					</p>
 				</div>
 			</div>
-			<dl class="decision-ledger decision-ledger-wide mt-10">
+			<dl class="decision-ledger mt-10 max-w-3xl">
 				<div>
 					<dt>Original or re-encoded copy</dt>
 					<dd>
@@ -257,30 +200,6 @@ const doctorOutput = [
 					</dd>
 				</div>
 				<div>
-					<dt>Months already saved</dt>
-					<dd>
-						A run can save the posts alone, so older months get their text without opening a post or changing the
-						photos.
-					</dd>
-				</div>
-				<div>
-					<dt>Videos</dt>
-					<dd>
-						Videos open in a different player and save to a different folder, so runs used to stop at the first one. Now
-						a feed run saves them too. When one cannot be saved, the run leaves a note in the folder and carries on, and
-						a later run tries it again. If a post starts with a video, the app opens only that first item, so anything
-						after it is noted as not saved.
-					</dd>
-				</div>
-				<div>
-					<dt>Saving the chat</dt>
-					<dd>
-						A third mode, Messages, saves the chat with the school: photos, videos, documents and announcements from the
-						staff, and what everyone wrote in one text file a day. It never presses an announcement's Read button or
-						touches the message box.
-					</dd>
-				</div>
-				<div>
 					<dt>The chat as pictures</dt>
 					<dd>
 						Google Photos does not take text files, so each day of the chat is also saved as pictures about a phone
@@ -289,7 +208,6 @@ const doctorOutput = [
 					</dd>
 				</div>
 			</dl>
-			<p class="draft-note">Fact notes. Rewrite in your words, or trim.</p>
 			<ZoomableScreenshot
 				id="little-taps-messages"
 				address="Little Taps"
@@ -301,20 +219,17 @@ const doctorOutput = [
 		<section id="ask" class="border-base-content/15 border-t py-16 lg:py-24">
 			<div class="max-w-3xl">
 				<p class="chapter-kicker">When it asks me</p>
-				<h2 class="chapter-title">[Chapter title]</h2>
-				<div class="draft-slot">
-					<p class="draft-label">Write here</p>
-					<ul>
-						<li>Some days show a sign-in or sign-out time with no photo behind it.</li>
-						<li>
-							A failed download looks the same as a photo that was never uploaded, so an automatic note could write off
-							a real photo.
-						</li>
-						<li>
-							The prompt was your idea. You used to check by hand: scroll through the app, then slowly eyeball the files
-							in File Explorer on your computer.
-						</li>
-					</ul>
+				<h2 class="chapter-title">When a photo isn't there</h2>
+				<div class="mt-6 grid gap-4 leading-relaxed">
+					<p>
+						Some days show a sign-in or sign-out time with no photo behind it. A failed download looks the same, so if
+						Little Taps decided by itself, it could write off a real photo.
+					</p>
+					<p>
+						I used to check these by hand, scrolling through the app and then slowly eyeballing the files in File
+						Explorer. Now the run stops and asks me, and I can tell it the photo is missing, get it to try again, or
+						stop because the photo is there.
+					</p>
 				</div>
 			</div>
 			<dl class="decision-ledger mt-10 max-w-3xl">
@@ -327,10 +242,6 @@ const doctorOutput = [
 					<dd>It wrote a no-photo note by itself and carried on. Later runs skipped that photo.</dd>
 				</div>
 				<div>
-					<dt>Current approach</dt>
-					<dd>It alerts me and asks: Photo is missing, Try again, or Photo is there, stop and report.</dd>
-				</div>
-				<div>
 					<dt>What it costs</dt>
 					<dd>
 						A run can sit there waiting for me, so I can't always leave it alone. A scripted CLI run has nobody to ask,
@@ -338,7 +249,6 @@ const doctorOutput = [
 					</dd>
 				</div>
 			</dl>
-			<p class="draft-note">Fact notes. Rewrite in your words, or trim.</p>
 			<ZoomableScreenshot
 				id="little-taps-missing-photo"
 				address="Little Taps"
@@ -350,13 +260,13 @@ const doctorOutput = [
 		<section id="certainty" class="border-base-content/15 border-t py-16 lg:py-24">
 			<div class="max-w-3xl">
 				<p class="chapter-kicker">Speed or certainty</p>
-				<h2 class="chapter-title">[Chapter title]</h2>
-				<div class="draft-slot">
-					<p class="draft-label">Write here</p>
-					<ul>
-						<li>The common thread: a slow run is annoying, but a skipped photo or a wrong date can go unnoticed.</li>
-						<li>You confirmed that this is how you think about it.</li>
-					</ul>
+				<h2 class="chapter-title">I'd rather it was slow</h2>
+				<div class="mt-6 grid gap-4 leading-relaxed">
+					<p>
+						It takes about 9 seconds a photo, and I'm ok with that. A slow run is annoying, but a skipped photo or a
+						wrong date can go unnoticed. It doesn't skip photos now, and quite a few of the fixes went into making sure
+						of that.
+					</p>
 				</div>
 			</div>
 			<dl class="decision-ledger decision-ledger-wide mt-10">
@@ -378,92 +288,6 @@ const doctorOutput = [
 					</dd>
 				</div>
 				<div>
-					<dt>Keeping its place in the chat</dt>
-					<dd>
-						The chat has no positions to read, so each scroll is worked out by comparing the messages on screen before
-						and after it. If a scroll seems to have gone too far, the run goes back in steps until it can tell where it
-						is, and stops with an error if it cannot. The cost is an occasional stopped run, which carries on when
-						started again.
-					</dd>
-				</div>
-				<div>
-					<dt>Skipping weekends and holidays</dt>
-					<dd>
-						It taps past them without reading each day, then processes whatever date it lands on, so a missed tap loses
-						no day. The cost is a holiday list kept by hand, which covers 2025 to 2027 and needs a new year added each
-						time the Ministry of Manpower publishes one.
-					</dd>
-				</div>
-				<div>
-					<dt>Continuing a backlog</dt>
-					<dd>
-						A run used to read every date from today back to the last one saved, at about two seconds or more each.
-						Starting from the oldest saved day taps back 15 dates at a time and reads the screen after each batch, so a
-						missed tap costs one more batch. The cost is that it passes over gaps between saved dates, which Save
-						missing days goes back for.
-					</dd>
-				</div>
-				<div>
-					<dt>One pace setting</dt>
-					<dd>
-						The waits after taps and swipes are fixed, and they take most of a run. One multiplier from 0.5 to 3 scales
-						them together, which is simpler than a setting for each wait but cannot tune one on its own. The swipe
-						itself keeps its length.
-					</dd>
-				</div>
-				<div>
-					<dt>Photo times</dt>
-					<dd>
-						What you needed was photos that sort in order. The older activity mode starts at 11:00:00 and adds a second
-						per photo, so the order is right but the times are made up. Feed mode starts from the time on the post. Both
-						write the capture date and the file times as each photo is saved, which replaces the three-tool cleanup.
-					</dd>
-				</div>
-				<div>
-					<dt>Photos posted in the evening</dt>
-					<dd>
-						Teachers often post after school, and in one folder 47 of 106 feed photos came from two posts at 18:05.
-						Photos posted after 17:00 are now dated from 17:00:00 on, so they sit closer to the school day in Google
-						Photos. That time is made up too, so the filename keeps the real time of the post. A photo posted on a later
-						day still gets the day of the post.
-					</dd>
-				</div>
-			</dl>
-			<p class="draft-note">Fact notes. Rewrite in your words, or trim.</p>
-		</section>
-
-		<section id="stocktake" class="border-base-content/15 border-t py-16 lg:py-24">
-			<div class="max-w-3xl">
-				<p class="chapter-kicker">Stocktake</p>
-				<h2 class="chapter-title">[Chapter title]</h2>
-				<div class="draft-slot">
-					<p class="draft-label">Write here</p>
-					<ul>
-						<li>
-							Stocktake reads the filenames in the save folder and shows which dates you have, which have no photo, and
-							where the gaps are.
-						</li>
-						<li>
-							Start from the oldest saved day carries on a backlog and passes over gaps between saved dates. The
-							calendar shows those gaps, and Save missing days runs back to the earliest one to fill them.
-						</li>
-						<li>You have run the feed check for real. The entire app works so well that you are amazed and in awe.</li>
-						<li>
-							The LittleLives zip was good for bulk download, but it was only slightly sorted and had no date metadata.
-							Little Taps can sort into month folders and writes the dates into each photo.
-						</li>
-					</ul>
-				</div>
-			</div>
-			<dl class="decision-ledger mt-10 max-w-3xl">
-				<div>
-					<dt>Filenames as the record</dt>
-					<dd>
-						Stocktake works from the filenames Little Taps writes, so there is no second record that can disagree with
-						the folder. The cost is that a photo renamed by hand is only counted as another file.
-					</dd>
-				</div>
-				<div>
 					<dt>Checking against the app</dt>
 					<dd>
 						The folder can only show what was saved. A separate check walks a month of the feed without opening the
@@ -471,42 +295,31 @@ const doctorOutput = [
 					</dd>
 				</div>
 				<div>
-					<dt>What the check misses</dt>
+					<dt>Photo times</dt>
 					<dd>
-						It compares counts, so a photo saved twice can hide one that is missing. It reports the days that are short
-						and leaves saving them to another run.
+						What I needed was photos that sort in order. The older activity mode starts at 11:00:00 and adds a second
+						per photo, so the order is right but the times are made up. Feed mode starts from the time on the post. Both
+						write the capture date and the file times as each photo is saved, which replaces the three-tool cleanup.
 					</dd>
 				</div>
 			</dl>
-			<p class="draft-note">Fact notes. Rewrite in your words, or trim.</p>
 		</section>
 
 		<section id="app" class="border-base-content/15 border-t py-16 lg:py-24">
 			<div class="max-w-3xl">
 				<p class="chapter-kicker">Why an app</p>
-				<h2 class="chapter-title">[Chapter title]</h2>
-				<div class="draft-slot">
-					<p class="draft-label">Write here</p>
-					<ul>
-						<li>
-							You use this in bursts, and months later you had forgotten how to use the CLI. [You said a year, but the
-							Python version is from Jan 2026.]
-						</li>
-						<li>You also had to keep typing dates, flags and values to save photos day by day.</li>
-						<li>The desktop app remembers the settings, and feed mode takes a month instead of a single date.</li>
-						<li>
-							What it costs: two interfaces to maintain for one user. The CLI stays for scripting and troubleshooting.
-						</li>
-						<li>
-							The Python version came first, written with AI while you tweaked it. The Go rewrite and desktop app were
-							built agentically from September 2026.
-						</li>
-						<li>
-							Why Go: you already know it, it is way more performant than Python, and the fast compile times don't hurt.
-							You don't think the garbage collector or p99 latency is worth optimizing for here.
-						</li>
-						<li>Need or fun, including the themes and command palette: you need it all :)</li>
-					</ul>
+				<h2 class="chapter-title">I only use it once a year</h2>
+				<div class="mt-6 grid gap-4 leading-relaxed">
+					<p>
+						The command line version took time to relearn whenever I came back to it, and I don't like Python much
+						either. It was also very manual. For each activity I had to set the date myself and run it, and then do the
+						same for the next one.
+					</p>
+					<p>
+						So in September 2026 I got agents to rewrite it in Go, which I already know, with a desktop app on top. Now
+						I just open the app and give it a month. The UI is a life saver, especially for something I only do once a
+						year.
+					</p>
 				</div>
 			</div>
 			<dl class="decision-ledger mt-10 max-w-3xl">
@@ -526,14 +339,6 @@ const doctorOutput = [
 					</dd>
 				</div>
 				<div>
-					<dt>Restyling the window</dt>
-					<dd>
-						A review on 21 Dec 2026 decided to keep the look and fix the layout and progress bar. The next day that was
-						reversed for Material 3, because finished days were as loud as the ones that needed attention. A day later
-						it changed again to open on the number of days left, with one button that saves them.
-					</dd>
-				</div>
-				<div>
 					<dt>Seeing what a run added</dt>
 					<dd>
 						A finished run used to change little in the window, so it was hard to tell what was new. It now opens a
@@ -542,7 +347,6 @@ const doctorOutput = [
 					</dd>
 				</div>
 			</dl>
-			<p class="draft-note">Fact notes. Rewrite in your words, or trim.</p>
 			<ZoomableScreenshot
 				id="little-taps-activity"
 				address="Little Taps"
@@ -701,18 +505,16 @@ const doctorOutput = [
 
 		<section class="border-base-content/20 bg-base-100 mt-2 border-y px-6 py-14 sm:px-10 sm:py-16 lg:py-20">
 			<h2 class="max-w-3xl min-w-0 text-3xl leading-tight font-bold tracking-tight [overflow-wrap:anywhere] lg:text-4xl">
-				[Closing heading]
+				All of 2026 is saved
 			</h2>
-			<div class="draft-slot max-w-3xl">
-				<p class="draft-label">Write here</p>
+			<div class="mt-6 grid max-w-3xl gap-4 leading-relaxed">
 				<p>
-					Your words: "im rly happy i spent the time to sort and save, love seeing those memories pop up on google
-					photos".
+					All of 2026 is saved now, and the Just Kids and LittleLives years are archived well too. The dates written
+					into each photo are what let Google Photos bring them up on the right day.
 				</p>
-				<p>The dates written into each photo are what let Google Photos bring them up on the right day.</p>
 				<p>
-					[Where the backlog stands, and the limits: one user, one main emulator, and an app that can change at any
-					time.]
+					I'm really happy I spent the time to sort and save them, because I love seeing those memories pop up on Google
+					Photos.
 				</p>
 			</div>
 		</section>
@@ -847,37 +649,5 @@ const doctorOutput = [
 	.cli-ok {
 		color: var(--accent-ink);
 		font-weight: 700;
-	}
-
-	/* Draft scaffolding: everything below goes once the copy is in. */
-	.draft-slot {
-		border: 1px dashed color-mix(in oklab, var(--color-warning) 70%, transparent);
-		color: var(--taps-muted);
-		display: grid;
-		gap: 0.75rem;
-		margin-top: 1.5rem;
-		padding: 1rem 1.25rem;
-		font-size: 0.9375rem;
-		line-height: 1.6;
-	}
-
-	.draft-slot ul {
-		display: grid;
-		gap: 0.5rem;
-		list-style: disc;
-		padding-left: 1.25rem;
-	}
-
-	.draft-label,
-	.draft-note {
-		color: var(--color-warning);
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-	}
-
-	.draft-note {
-		margin-top: 1rem;
 	}
 </style>
