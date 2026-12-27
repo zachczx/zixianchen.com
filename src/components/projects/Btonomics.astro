@@ -1,13 +1,31 @@
 ---
 import { Image } from 'astro:assets';
 import ProjectShell from '../ProjectShell.astro';
+import ScreenshotGallery from '../ScreenshotGallery.astro';
 import WindowFigure from '../WindowFigure.astro';
-import btonomicsMain from '$lib/screenshots/btonomics/main.webp';
-import btonomicsTopics from '$lib/screenshots/btonomics/topics.webp';
+import btonomicsGuides from '$lib/screenshots/btonomics/guides.webp';
+import btonomicsHome from '$lib/screenshots/btonomics/home.webp';
+import btonomicsReviewVerdict from '$lib/screenshots/btonomics/review-verdict.webp';
+import btonomicsVerdicts from '$lib/screenshots/btonomics/verdicts.webp';
 
 const stack = [
 	{ role: 'Frontend', tools: 'Astro' },
 	{ role: 'Search', tools: 'Pagefind' },
+];
+
+const insideScreenshots = [
+	{
+		thumbnail: btonomicsReviewVerdict,
+		full: btonomicsReviewVerdict,
+		alt: 'Verdict card in the Nippon Paint review, rated 4.0 out of 5 and worth it at $3,800, with what we loved and what bugged us',
+		caption: 'The verdict card in a review',
+	},
+	{
+		thumbnail: btonomicsGuides,
+		full: btonomicsGuides,
+		alt: 'BTOnomics renovation guides, eight numbered steps from choosing a contractor to the kitchen cabinets',
+		caption: 'The renovation guides, in order',
+	},
 ];
 ---
 
@@ -27,8 +45,8 @@ const stack = [
 		{/* The homepage card shows this same screenshot, so the card's image morphs into this one. */}
 		<WindowFigure address="btonomics.com" transitionName="project-hero-btonomics">
 			<Image
-				src={btonomicsMain}
-				alt="BTOnomics landing, the vision against the reality of an HDB renovation"
+				src={btonomicsHome}
+				alt="BTOnomics homepage, with a slider comparing the living room render against the finished flat"
 				widths={[640, 960, 1500, 1920]}
 				sizes="(min-width: 64rem) 62rem, 100vw"
 				quality={90}
@@ -69,8 +87,8 @@ const stack = [
 		</p>
 		<WindowFigure address="btonomics.com" class="mt-5">
 			<Image
-				src={btonomicsTopics}
-				alt="BTOnomics topics, browse by category"
+				src={btonomicsVerdicts}
+				alt="Three BTOnomics verdicts with photos, ratings out of 5 and prices, two worth it and one regret"
 				widths={[640, 960, 1500, 1920]}
 				sizes="(min-width: 64rem) 62rem, 100vw"
 				quality={90}
@@ -78,5 +96,6 @@ const stack = [
 				class="block h-auto w-full"
 			/>
 		</WindowFigure>
+		<ScreenshotGallery id="btonomics-inside" title="Reviews and guides" images={insideScreenshots} />
 	</section>
 </ProjectShell>
