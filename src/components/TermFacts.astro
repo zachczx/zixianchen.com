@@ -10,6 +10,8 @@ interface StackRow {
 }
 
 interface Props {
+	/** Project slug, reported with link clicks. */
+	project: string;
 	url?: string;
 	repo?: string;
 	demo?: string;
@@ -21,7 +23,7 @@ interface Props {
 	class?: string;
 }
 
-const { url = '', repo = '', demo = '', status, since = '', stack = [], class: className = '' } = Astro.props;
+const { project, url = '', repo = '', demo = '', status, since = '', stack = [], class: className = '' } = Astro.props;
 
 const stackInline = stack.length <= 2;
 const links = [
@@ -36,7 +38,14 @@ const links = [
 		<div>
 			<dt>{link.label}</dt>
 			<dd>
-				<a href={link.href} target="_blank" rel="noopener">
+				<a
+					href={link.href}
+					target="_blank"
+					rel="noopener"
+					data-umami-event="project-link"
+					data-umami-event-project={project}
+					data-umami-event-link={link.label}
+					data-umami-event-place="facts">
 					{link.href.replace(/^https?:\/\//, '')}
 					<Icon name="external-link" class="size-[1em]" />
 					<span class="sr-only">(opens in a new tab)</span>
