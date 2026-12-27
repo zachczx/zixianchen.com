@@ -369,6 +369,7 @@
 	::view-transition-new(logo),
 	::view-transition-group(project-hero-cubby),
 	::view-transition-group(project-hero-lingo),
+	::view-transition-group(project-hero-little-taps),
 	::view-transition-group(project-hero-apptitude),
 	::view-transition-group(project-hero-btonomics) {
 		animation-duration: var(--motion-duration-short);

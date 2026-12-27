@@ -3,7 +3,6 @@
  * Written from Zixian's own notes and answers (27 Dec 2026). The technical notes come from A:\little-taps, through #118.
  * Every screenshot is the real window running on made-up data.
  */
-import Icon from '../Icon.astro';
 import ProjectShell from '../ProjectShell.astro';
 import type { ScreenshotDialogImage } from '../ScreenshotDialog.astro';
 import ZoomableScreenshot from '../ZoomableScreenshot.astro';
@@ -283,9 +282,8 @@ const doctorOutput = [
 				<div>
 					<dt>Checking every swipe</dt>
 					<dd>
-						The beta feed mode used to compare screenshots before and after each swipe, until two identical photos in a
-						row fooled it. Now it asks Android which photo is on screen and only falls back to comparing screenshots
-						when it can't read that. Double-checking every move is why a run takes as long as it does.
+						The beta feed mode asks Android which photo is on screen and only falls back to comparing screenshots when
+						it can't read that. Double-checking every move is why a run takes as long as it does.
 					</dd>
 				</div>
 				<div>
@@ -326,14 +324,6 @@ const doctorOutput = [
 				</div>
 			</div>
 			<dl class="decision-ledger mt-10 max-w-3xl">
-				<div>
-					<dt>One engine, two interfaces</dt>
-					<dd>
-						The CLI and the desktop app share the same Go code for checks, downloads, retries and dates, so a fix
-						reaches both. The CLI builds with Go alone, while the desktop app adds Node.js, pnpm and Wails, and keeps a
-						few advanced flags out of the main screen.
-					</dd>
-				</div>
 				<div>
 					<dt>Writing dates without ExifTool</dt>
 					<dd>
@@ -466,45 +456,6 @@ const doctorOutput = [
 					</dd>
 				</div>
 			</dl>
-			<details class="more-bugs group border-base-content/15 border-b">
-				<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5 font-bold">
-					Four smaller ones
-					<Icon
-						name="chevron-right"
-						class="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
-					/>
-				</summary>
-				<dl class="decision-ledger decision-ledger-wide mb-8">
-					<div>
-						<dt>Unfinished downloads</dt>
-						<dd>
-							A photo can show up on the emulator before it's fully written. The run waits for the file size to stop
-							changing, then checks it again before deleting the emulator's copy.
-						</dd>
-					</div>
-					<div>
-						<dt>Photos in use</dt>
-						<dd>
-							Windows won't replace a file that something else has open, and the desktop app's own preview was probably
-							holding a photo just as the run tried to change its date. It now keeps trying for about a second.
-						</dd>
-					</div>
-					<div>
-						<dt>Notifications</dt>
-						<dd>
-							The app sometimes closes by itself when a notification comes in while the chat is open. The run stops and
-							says so, and I start it again.
-						</dd>
-					</div>
-					<div>
-						<dt>Console windows</dt>
-						<dd>
-							On Windows, the desktop app popped up a console window every time it called ADB, which was many times per
-							photo, and each one stole focus from whatever I was doing.
-						</dd>
-					</div>
-				</dl>
-			</details>
 		</section>
 
 		<section class="border-base-content/20 bg-base-100 mt-2 border-y px-6 py-14 sm:px-10 sm:py-16 lg:py-20">
@@ -605,15 +556,6 @@ const doctorOutput = [
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			column-gap: 3rem;
 		}
-	}
-
-	.more-bugs summary::-webkit-details-marker {
-		display: none;
-	}
-
-	.more-bugs summary:focus-visible {
-		outline: 2px solid currentColor;
-		outline-offset: 0.25rem;
 	}
 
 	.decision-ledger dt {
