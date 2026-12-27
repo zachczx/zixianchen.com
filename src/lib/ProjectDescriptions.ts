@@ -12,7 +12,7 @@ interface ProjectDescriptions {
 }
 
 /** The projects with homepage cards, in card order. Keep in step with `featured` in Projects.astro. */
-export const featuredSlugs = ['cubby', 'lingo', 'btonomics'];
+export const featuredSlugs = ['cubby', 'lingo', 'little-taps', 'btonomics'];
 
 export const descriptions: ProjectDescriptions = {
 	lingo: {

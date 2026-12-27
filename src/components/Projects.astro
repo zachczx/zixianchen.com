@@ -5,6 +5,7 @@ import Icon from './Icon.astro';
 import TermPrompt from './TermPrompt.astro';
 import { descriptions } from '$lib/ProjectDescriptions';
 import LingoSearch from '$lib/screenshots/lingo/terms-search-dc.webp';
+import LittleTapsAttendance from '$lib/screenshots/little-taps/attendance.webp';
 import BtonomicsMain from '$lib/screenshots/btonomics/main.webp';
 import CubbyDashboard from '$lib/screenshots/cubby/dashboard.webp';
 import CubbyDashboardRecent from '$lib/screenshots/cubby/dashboard-recent.webp';
@@ -14,8 +15,10 @@ type FeaturedProject = {
 	stack: string;
 	/** Two phones side by side: whole on small screens, running off the bottom of their window above that. */
 	phones?: ImageMetadata[];
-	/** One browser screenshot, cropped in on the part worth reading. */
-	browser?: { src: ImageMetadata; alt: string; frame: string; crop: string; sizes: string };
+	/** One wide screenshot, cropped in on the part worth reading. */
+	screen?: { src: ImageMetadata; alt: string; frame: string; crop: string; sizes: string };
+	/** A desktop app, so its window bar has no browser address field. */
+	desktop?: boolean;
 };
 
 const featured: FeaturedProject[] = [
@@ -27,7 +30,7 @@ const featured: FeaturedProject[] = [
 	{
 		slug: 'lingo',
 		stack: 'Go · SvelteKit · Meilisearch · Grafana Cloud',
-		browser: {
+		screen: {
 			src: LingoSearch,
 			alt: 'Lingo search results showing four meanings of DC',
 			frame: 'aspect-4/3',
@@ -36,9 +39,21 @@ const featured: FeaturedProject[] = [
 		},
 	},
 	{
+		slug: 'little-taps',
+		stack: 'Go · Wails · Svelte · ADB',
+		desktop: true,
+		screen: {
+			src: LittleTapsAttendance,
+			alt: 'Little Taps on the Attendance tab, showing 5 days to save above a December calendar',
+			frame: 'aspect-4/3',
+			crop: 'h-auto w-[144%] max-w-none',
+			sizes: '(min-width: 72rem) 66rem, 144vw',
+		},
+	},
+	{
 		slug: 'btonomics',
 		stack: 'Astro · Pagefind',
-		browser: {
+		screen: {
 			src: BtonomicsMain,
 			alt: 'BTOnomics homepage',
 			frame: 'aspect-video',
@@ -61,21 +76,21 @@ const featured: FeaturedProject[] = [
 					class="group focus-visible:outline-focus grid gap-3 focus-visible:outline-2 focus-visible:outline-offset-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
 					<div class="window flex flex-col lg:order-last">
 						<div class="window-bar justify-center">
-							<span class:list={{ 'window-address': project.browser }}>{domain}</span>
+							<span class:list={{ 'window-address': project.screen && !project.desktop }}>{domain}</span>
 						</div>
 						{/* The aspect ratio is a minimum: beside a taller terminal, this grows to match, showing more of the screenshot if there is any left. */}
 						<div
 							style={`view-transition-name: project-hero-${project.slug};`}
-							class:list={['grow overflow-hidden', project.browser?.frame ?? 'sm:aspect-4/3']}>
-							{project.browser && (
+							class:list={['grow overflow-hidden', project.screen?.frame ?? 'sm:aspect-4/3']}>
+							{project.screen && (
 								<Image
-									src={project.browser.src}
-									alt={project.browser.alt}
+									src={project.screen.src}
+									alt={project.screen.alt}
 									widths={[640, 960, 1500, 1920]}
-									sizes={project.browser.sizes}
+									sizes={project.screen.sizes}
 									loading="lazy"
 									data-motion="spatial"
-									class={`block transition-transform duration-500 ease-out group-focus-visible:scale-[1.02] group-hover:scale-[1.02] ${project.browser.crop}`}
+									class={`block transition-transform duration-500 ease-out group-focus-visible:scale-[1.02] group-hover:scale-[1.02] ${project.screen.crop}`}
 								/>
 							)}
 							{project.phones && (
