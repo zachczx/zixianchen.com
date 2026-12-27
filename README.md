@@ -4,6 +4,18 @@ A statically generated Astro portfolio and blog, deployed through Cloudflare Wor
 
 Astro owns routing, content, and rendering. Browser JavaScript is limited to focused interactions such as navigation state, Pagefind blog search, theme persistence, the contact form, screenshot galleries, and the animated canvas.
 
+## Click events
+
+Umami loads on every page except the 404. Beyond pageviews it records these events, sent only from the production domains:
+
+| Event          | Sent when                                      | Properties                                         |
+| -------------- | ---------------------------------------------- | -------------------------------------------------- |
+| `project-link` | A visitor opens a project's site, repo or demo | `project`, `link` (`url`, `repo`, `demo`), `place` |
+| `profile-link` | A visitor opens LinkedIn or GitHub             | `site`, `place`                                    |
+| `contact-sent` | The contact API accepts a message              | none; never add form contents                      |
+
+Links use `data-umami-event` attributes, which the tracker reads itself. Only put them on links that open a new tab: for same-tab links the tracker holds the navigation until its own request finishes.
+
 ## PostHog surveys
 
 The blog layout loads PostHog on production builds served from `zixianchen.com` or `www.zixianchen.com`, when `PUBLIC_POSTHOG_KEY` is configured. Development is off by default; preview domains and builds without a key do not load the SDK. Portfolio and contact pages do not load PostHog. Existing Umami analytics remain enabled.

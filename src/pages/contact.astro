@@ -455,6 +455,8 @@ import WebsiteFooter from '../components/WebsiteFooter.astro';
 			form.reset();
 			success?.classList.remove('hidden');
 			success?.focus();
+			// Absent when the tracker is blocked. Never pass form contents.
+			window.umami?.track('contact-sent');
 		} catch {
 			error?.classList.remove('hidden');
 			error?.focus();
