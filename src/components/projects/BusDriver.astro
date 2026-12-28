@@ -13,6 +13,8 @@ import busRoad2d from '$lib/screenshots/cubby/bus-2d-road.webp';
 import carTrip from '$lib/screenshots/cubby/car-driver-trip.webp';
 import busCity3d from '$lib/screenshots/cubby/bus-3d-city.webp';
 import doors from '$lib/screenshots/bus-driver/doors.webp';
+import polyclinicAfter from '$lib/screenshots/bus-driver/polyclinic-after.webp';
+import polyclinicBefore from '$lib/screenshots/bus-driver/polyclinic-before.webp';
 import turn from '$lib/screenshots/bus-driver/turn.webp';
 import whichBus from '$lib/screenshots/bus-driver/which-bus.webp';
 
@@ -60,6 +62,19 @@ const turnShot: ScreenshotDialogImage = {
 	caption: 'Turning right at a real road, with its name on the sign',
 };
 
+const polyclinicShots: ScreenshotDialogImage[] = [
+	{
+		full: polyclinicBefore,
+		alt: 'The 3D city from across the road, with a long shop building with blue trim and glass shopfronts, a Bukit Batok Polyclinic sign over its entrance, and bus 14 driving past',
+		caption: 'Before: a shopping mall with a polyclinic sign on it',
+	},
+	{
+		full: polyclinicAfter,
+		alt: 'The same view with the polyclinic rebuilt, with white and dark grey wings, a slatted screen in grey, yellow and teal across the front, and its name on the screen',
+		caption: 'After: the polyclinic, built from its real outline and public photos',
+	},
+];
+
 const stack = [
 	{ role: 'Game', tools: 'SvelteKit, Canvas, Three.js' },
 	{ role: 'Server', tools: 'Go' },
@@ -74,6 +89,8 @@ interface Chapter {
 	story: string[];
 	notes: { term: string; text: string }[];
 	shot?: ScreenshotDialogImage;
+	/** Two wide screenshots of the same view, side by side under the chapter. */
+	comparison?: ScreenshotDialogImage[];
 }
 
 const chapters: Chapter[] = [
@@ -167,6 +184,7 @@ const chapters: Chapter[] = [
 	{
 		id: 'town',
 		shot: turnShot,
+		comparison: polyclinicShots,
 		label: 'The real town',
 		title: "That's obviously not a polyclinic",
 		story: [
@@ -321,6 +339,42 @@ const chapters: Chapter[] = [
 						</button>
 						<figcaption class="shot-caption">{chapter.shot.caption}</figcaption>
 						<ScreenshotDialog id={`bus-driver-${chapter.id}`} images={[chapter.shot]} />
+					</figure>
+				)}
+				{chapter.comparison && (
+					<figure
+						class="min-w-0 lg:col-span-2"
+						data-screenshot-gallery
+						data-gallery-dialog-id={`bus-driver-${chapter.id}-comparison-dialog`}>
+						<div class="grid gap-6 sm:grid-cols-2 sm:gap-4">
+							{chapter.comparison.map((shot, position) => (
+								<div class="min-w-0">
+									<button
+										type="button"
+										data-gallery-open={position}
+										data-gallery-caption={shot.caption}
+										class="group/shot border-base-content/20 hover:border-base-content/45 focus-visible:outline-base-content/70 relative block w-full cursor-pointer overflow-hidden border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+										aria-label={`Open full-size screenshot: ${shot.caption}`}>
+										<Image
+											src={shot.full}
+											alt={shot.alt}
+											widths={[480, 720, 960, 1440]}
+											sizes="(min-width: 64rem) 30rem, (min-width: 40rem) 48vw, 92vw"
+											loading="lazy"
+											class="block h-auto w-full"
+										/>
+										<span
+											class="absolute right-1.5 bottom-1.5 grid size-8 place-items-center bg-neutral-950/85 text-white opacity-85 transition-opacity group-hover/shot:opacity-100 group-focus-visible/shot:opacity-100"
+											aria-hidden="true">
+											<Icon name="expand" class="size-4" />
+										</span>
+									</button>
+									<p class="shot-caption">{shot.caption}</p>
+								</div>
+							))}
+						</div>
+						<figcaption class="shot-caption">OpenFreeMap © OpenMapTiles, data from OpenStreetMap</figcaption>
+						<ScreenshotDialog id={`bus-driver-${chapter.id}-comparison`} images={chapter.comparison} />
 					</figure>
 				)}
 			</section>
