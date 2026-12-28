@@ -12,7 +12,7 @@ interface ProjectDescriptions {
 }
 
 /** The projects with homepage cards, in card order. Keep in step with `featured` in Projects.astro. */
-export const featuredSlugs = ['cubby', 'lingo', 'little-taps', 'btonomics'];
+export const featuredSlugs = ['cubby', 'bus-driver', 'lingo', 'little-taps', 'btonomics'];
 
 export const descriptions: ProjectDescriptions = {
 	lingo: {
@@ -41,6 +41,12 @@ export const descriptions: ProjectDescriptions = {
 		subtitle: 'Saves preschool photos from the Small Wonder app',
 		url: 'https://github.com/zachczx/little-taps',
 		stack: 'Go, Wails, Svelte, ADB',
+	},
+	'bus-driver': {
+		name: 'Bus Driver',
+		subtitle: 'The bus my son drives around Singapore, part of Cubby',
+		tldr: 'A pretend Grab for my son that snowballed into a bus he drives with a phone on a toy steering wheel, through a 3D town drawn from LTA and OpenStreetMap data.',
+		url: 'https://cubby.day/demo#demo-bus',
 	},
 	btonomics: {
 		name: 'BTOnomics',

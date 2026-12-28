@@ -21,6 +21,7 @@ interface Props {
 	sub?: string;
 	url?: string;
 	repo?: string;
+	demo?: string;
 	stack?: StackRow[];
 	removed?: string;
 	/** Override the terminal facts status label (defaults to `live`, or `retired` when `removed` is set). */
@@ -48,6 +49,7 @@ const {
 	sub = '',
 	url = '',
 	repo = '',
+	demo = '',
 	stack = [],
 	removed = '',
 	status = '',
@@ -95,7 +97,7 @@ const resolvedStatus = status || (removed ? 'retired' : 'live');
 					{sub && <p class="text-base-content/80 mt-5 text-lg leading-relaxed">{sub}</p>}
 				</div>
 			</div>
-			<TermFacts project={slug} {url} {repo} status={resolvedStatus} {since} {stack} class="mt-10 max-w-2xl" />
+			<TermFacts project={slug} {url} {repo} {demo} status={resolvedStatus} {since} {stack} class="mt-10 max-w-2xl" />
 			{removed && <p class="text-base-content/70 mt-4 max-w-md text-sm leading-relaxed">{removed}</p>}
 		</header>
 
