@@ -12,7 +12,10 @@ import busCity3d from '$lib/screenshots/cubby/bus-3d-city.webp';
 import doors from '$lib/screenshots/bus-driver/doors.webp';
 import polyclinicAfter from '$lib/screenshots/bus-driver/polyclinic-after.webp';
 import polyclinicBefore from '$lib/screenshots/bus-driver/polyclinic-before.webp';
+import rain3d from '$lib/screenshots/bus-driver/rain-3d.webp';
 import turn from '$lib/screenshots/bus-driver/turn.webp';
+import wheelPhone from '$lib/screenshots/bus-driver/wheel-phone.webp';
+import wheelSetup from '$lib/screenshots/bus-driver/wheel-setup.webp';
 import whichBus from '$lib/screenshots/bus-driver/which-bus.webp';
 
 const demoUrl = 'https://cubby.day/demo#demo-bus';
@@ -72,6 +75,27 @@ const polyclinicShots = {
 	},
 };
 
+const wheelPhotos: ScreenshotDialogImage[] = [
+	{
+		full: wheelPhone,
+		alt: 'A red and blue toy steering wheel on the floor, with a phone lying across it showing Brake, Horn, Left, Right and Go',
+		caption: 'The idea: a spare Pixel 6 on the toy wheel',
+	},
+	{
+		full: wheelSetup,
+		alt: "The toy wheel with the phone on it, a laptop behind it showing the 3D city from the driver's seat, and a child's finger next to Brake on a second phone with buttons for the doors, lights and wipers",
+		caption: 'The setup now, with the road on a laptop and the side panel on another phone',
+	},
+];
+
+const rainPhotos: ScreenshotDialogImage[] = [
+	{
+		full: rain3d,
+		alt: 'A laptop behind the toy wheel, showing bus 941 at a stop in the rain, with drops on the windscreen, a wet road, a person with an umbrella, and both doors open',
+		caption: 'Bus 941 at a stop in the rain, with the wipers on',
+	},
+];
+
 const stack = [
 	{ role: 'Game', tools: 'SvelteKit, MapLibre, Canvas, Three.js' },
 	{ role: 'Server', tools: "Cubby's Go server, WebSockets" },
@@ -87,6 +111,8 @@ interface Chapter {
 	story: string[];
 	notes: { term: string; text: string }[];
 	shot?: ScreenshotDialogImage;
+	/** Photos to show under the chapter, side by side when there are two. */
+	photos?: ScreenshotDialogImage[];
 	/** Two wide screenshots of the same view, to drag between under the chapter. */
 	comparison?: { before: ScreenshotDialogImage; after: ScreenshotDialogImage };
 }
@@ -150,6 +176,7 @@ const chapters: Chapter[] = [
 	},
 	{
 		id: 'wheel',
+		photos: wheelPhotos,
 		label: 'The wheel',
 		title: 'A spare Pixel 6 on the steering wheel',
 		story: [
@@ -226,6 +253,7 @@ const chapters: Chapter[] = [
 	},
 	{
 		id: 'likes',
+		photos: rainPhotos,
 		label: 'What he likes',
 		title: 'What he likes is the rain and the wipers',
 		story: [
@@ -364,6 +392,41 @@ const chapters: Chapter[] = [
 						<figcaption class="shot-caption">{chapter.shot.caption}</figcaption>
 						<ScreenshotDialog id={`bus-driver-${chapter.id}`} images={[chapter.shot]} />
 					</figure>
+				)}
+				{chapter.photos && (
+					<div
+						class:list={[
+							'grid gap-6 lg:col-span-2',
+							chapter.photos.length > 1 ? 'sm:grid-cols-2 sm:gap-4 lg:gap-6' : 'max-w-3xl',
+						]}
+						data-screenshot-gallery
+						data-gallery-dialog-id={`bus-driver-${chapter.id}-photos-dialog`}>
+						{chapter.photos.map((photo, photoIndex) => (
+							<figure class="min-w-0">
+								<button
+									type="button"
+									data-gallery-open={photoIndex}
+									data-gallery-caption={photo.caption}
+									class="border-base-content/20 hover:border-base-content/45 focus-visible:outline-base-content/70 relative block w-full cursor-pointer overflow-hidden border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+									aria-label={`Open full-size photo: ${photo.caption}`}>
+									<Image
+										src={photo.full}
+										alt={photo.alt}
+										widths={[480, 720, 960, 1440]}
+										sizes={
+											chapter.photos && chapter.photos.length > 1
+												? '(min-width: 64rem) 31rem, (min-width: 40rem) 46vw, 92vw'
+												: '(min-width: 64rem) 48rem, 92vw'
+										}
+										loading="lazy"
+										class="block h-auto w-full"
+									/>
+								</button>
+								<figcaption class="shot-caption">{photo.caption}</figcaption>
+							</figure>
+						))}
+						<ScreenshotDialog id={`bus-driver-${chapter.id}-photos`} images={chapter.photos} />
+					</div>
 				)}
 				{chapter.comparison && (
 					<BeforeAfter
