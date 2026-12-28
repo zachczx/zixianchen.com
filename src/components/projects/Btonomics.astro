@@ -57,26 +57,46 @@ const insideScreenshots = [
 
 	<section class="border-base-content/10 border-t py-12">
 		<p class="text-xs tracking-wide" style="color: var(--accent-ink)">
-			Problem
+			Why I started it
 		</p>
 		<p class="mt-3 max-w-3xl text-2xl leading-snug font-bold">
-			WordPress felt bloated for what is really a blog, it outgrew shared hosting, and the PHP, MySQL, and plugin stack
-			was more overhead than the writing needed.
+			I wanted to document my own renovation journey and revisit the info if I needed it, and if people found it useful
+			then great.
 		</p>
+		<div class="text-base-content/85 mt-4 grid max-w-2xl gap-4 leading-relaxed">
+			<p>
+				This was in 2018, before TikTok exploded with such content, so back then it was mostly just blogs or forums like
+				Renotalk. WordPress was the obvious choice, and I went through the whole life cycle of installing themes and
+				plugins, tweaking, getting rubbish performance, and then installing more.
+			</p>
+			<p>
+				Eventually it got too bulky and tiresome to manage and host for what is really a blog, so in 2024 I moved it to
+				Astro, partly to see if it lived up to the hype.
+			</p>
+		</div>
 	</section>
 
 	<section class="border-base-content/10 border-t py-12">
 		<p class="text-xs tracking-wide" style="color: var(--accent-ink)">
-			How it works
+			Trade-offs
 		</p>
 		<div class="text-base-content/85 mt-4 grid max-w-2xl gap-4 leading-relaxed">
 			<p>
-				I rebuilt it as a static AstroJS site for speed, with full-text search and tag filtering, and recently moved it
-				to Astro 5's Content Layer API. ChatGPT helped convert the old WordPress shortcodes to Markdown.
+				Leaving WordPress meant giving up its editor and the plugins that did everything, so a new post is now a
+				Markdown file that I have to commit and deploy. In return I have no database or plugins to look after, and the
+				site is a lot faster.
 			</p>
 			<p>
 				I skipped comments and user accounts on purpose. The blog is for people who want the content, not an engagement
 				platform.
+			</p>
+			<p>
+				SvelteKit was what I knew from my other projects, and I even contemplated shifting everything to it when{' '}
+				<a href="/blog/troubleshooting-astro-5-upgrade-picture-error" class="underline underline-offset-4">
+					an Astro upgrade broke my build
+				</a>{' '}
+				and cost me half a day. I stayed because Astro is made for sites that are mostly content, and I haven't felt the
+				need to reach into Svelte or React for this one. The downside is one more framework to keep up with.
 			</p>
 		</div>
 	</section>
