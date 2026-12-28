@@ -368,6 +368,7 @@
 	::view-transition-old(logo),
 	::view-transition-new(logo),
 	::view-transition-group(project-hero-cubby),
+	::view-transition-group(project-hero-bus-driver),
 	::view-transition-group(project-hero-lingo),
 	::view-transition-group(project-hero-little-taps),
 	::view-transition-group(project-hero-apptitude),

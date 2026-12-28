@@ -1,0 +1,494 @@
+---
+/*
+ * Written from Zixian's own account of how it grew (28 Dec 2026). The technical notes come from A:\cubby
+ * (docs/design-decisions.md, docs/bus-realism.md).
+ */
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+import ProjectShell from '../ProjectShell.astro';
+import ScreenshotDialog, { type ScreenshotDialogImage } from '../ScreenshotDialog.astro';
+import WindowFigure from '../WindowFigure.astro';
+import busToyWheel from '$lib/screenshots/cubby/bus-toy-wheel.webp';
+import busRoad2d from '$lib/screenshots/cubby/bus-2d-road.webp';
+import carTrip from '$lib/screenshots/cubby/car-driver-trip.webp';
+import busCity3d from '$lib/screenshots/cubby/bus-3d-city.webp';
+import doors from '$lib/screenshots/bus-driver/doors.webp';
+import polyclinicAfter from '$lib/screenshots/bus-driver/polyclinic-after.webp';
+import polyclinicBefore from '$lib/screenshots/bus-driver/polyclinic-before.webp';
+import turn from '$lib/screenshots/bus-driver/turn.webp';
+import whichBus from '$lib/screenshots/bus-driver/which-bus.webp';
+
+const demoUrl = 'https://cubby.day/demo#demo-bus';
+
+const heroShots: ScreenshotDialogImage[] = [
+	{
+		full: busToyWheel,
+		alt: "A child's hands on a toy steering wheel with a phone on top showing Brake, Horn and Go, a tablet behind it as the bus dashboard, and another phone showing the 3D city",
+		caption: 'The toy wheel, the dashboard and the 3D city',
+	},
+	{
+		full: busRoad2d,
+		alt: 'Bus 61 on the 2D road in the rain, with the wipers going, arrows painted on the lanes, trees and flats beside the road, and Lights and Wipers switched on',
+		caption: 'The 2D road in the rain',
+	},
+	{
+		full: busCity3d,
+		alt: "Bus 61 in the 3D city from the driver's seat, with two mirrors, a corgi on the dashboard, people on the pavement and flats ahead",
+		caption: "The 3D city, from the driver's seat",
+	},
+];
+
+const grabShot: ScreenshotDialogImage = {
+	full: carTrip,
+	alt: 'Car Driver on a map of Sentosa, with the next turn at the top and Teddy Bear to pick up at Siloso Beach',
+	caption: 'The pretend Grab, on the way to pick up Teddy Bear',
+};
+
+const doorsShot: ScreenshotDialogImage = {
+	full: doors,
+	alt: 'Bus 61 at a bus stop at night with the front door open, one person on board, and Close front lit up on the control panel',
+	caption: 'Doors open at the stop, before the dee dee dee',
+};
+
+const whichBusShot: ScreenshotDialogImage = {
+	full: whichBus,
+	alt: 'Which bus? open on the Volvo B9TL, with photos of the other Volvo and MAN buses to pick from below it',
+	caption: 'Picking a bus. Photos by S5A-0043, CC BY 4.0, Wikimedia Commons',
+};
+
+const turnShot: ScreenshotDialogImage = {
+	full: turn,
+	alt: 'Bus 61 driving at night with its headlights on, a card saying to signal right in 70 m for Bt Batok Central, and the same road name on a green sign ahead',
+	caption: 'Turning right at a real road, with its name on the sign',
+};
+
+const polyclinicShots: ScreenshotDialogImage[] = [
+	{
+		full: polyclinicBefore,
+		alt: 'The 3D city from across the road, with a long shop building with blue trim and glass shopfronts, a Bukit Batok Polyclinic sign over its entrance, and bus 14 driving past',
+		caption: 'Before: a shopping mall with a polyclinic sign on it',
+	},
+	{
+		full: polyclinicAfter,
+		alt: 'The same view with the polyclinic rebuilt, with white and dark grey wings, a slatted screen in grey, yellow and teal across the front, and its name on the screen',
+		caption: 'After: the polyclinic, built from its real outline and public photos',
+	},
+];
+
+const stack = [
+	{ role: 'Game', tools: 'SvelteKit, Canvas, Three.js' },
+	{ role: 'Server', tools: 'Go' },
+	{ role: 'Roads', tools: 'LTA open data, OpenStreetMap, HDB records' },
+	{ role: 'Controls', tools: 'A toy steering wheel with a phone on it' },
+];
+
+interface Chapter {
+	id: string;
+	label: string;
+	title: string;
+	story: string[];
+	notes: { term: string; text: string }[];
+	shot?: ScreenshotDialogImage;
+	/** Two wide screenshots of the same view, side by side under the chapter. */
+	comparison?: ScreenshotDialogImage[];
+}
+
+const chapters: Chapter[] = [
+	{
+		id: 'grab',
+		shot: grabShot,
+		label: 'A pretend Grab',
+		title: 'It started as a Grab game',
+		story: [
+			"My son likes pretending to be a driver, so the first thing I made was a Grab driver game. That's why, in the photo above, there's a phone on a stand to the right of his steering wheel, just like in a real Grab.",
+			'Then I thought, why not a bus? Cubby already had the bus routes loaded for its bus timings, so I reused those, along with the components and the maps. The bus went from stop to stop by itself on a map, and with a make-believe steering wheel that was enough for pretend play.',
+		],
+		notes: [
+			{
+				term: 'Playing together',
+				text: "The bus lives on Cubby's server, so every phone in the house sees the same one. One of us can be the passenger on another phone, and when we ring the bell he has to stop for us.",
+			},
+		],
+	},
+	{
+		id: 'sounds',
+		shot: doorsShot,
+		label: 'The sounds',
+		title: 'Dee dee dee dee dee, psssst',
+		story: [
+			"I recreated the sounds with Claude. There's the bus door closing (dee dee dee dee dee psssst), the door opening (dooot doooot), the signals, and the sound of an electric bus.",
+			'He picked the bell himself. He liked the high ding-dong, so that became the default.',
+		],
+		notes: [
+			{
+				term: 'Made up or recorded',
+				text: 'The door closing, the signals, the bell and the electric whine are all made in the browser. The door opening ended up as a recording, because the ones we made up sounded awful, and the diesel engine is a recording of a real Volvo coach.',
+			},
+		],
+	},
+	{
+		id: 'buses',
+		shot: whichBusShot,
+		label: 'The buses',
+		title: 'He knows them from the rear lights',
+		story: [
+			'I let him choose the type of bus, because he already knew the Yutong, Zhongtong, BYD, MAN, Citaro and Volvo buses, even from just their rear lights.',
+			'Now there are single and double-deckers and a bendy bus, and he has a garage of the ones he has driven.',
+		],
+		notes: [
+			{
+				term: 'Number plates',
+				text: 'Each bus gets a plate from the range its model was really registered under, with the check letter worked out. Its doors and axles are where they should be too.',
+			},
+		],
+	},
+	{
+		id: 'wheel',
+		label: 'The wheel',
+		title: 'A spare Pixel 6 on the steering wheel',
+		story: [
+			'The toy steering wheel was still for pretend play only. Then one day I thought, why not take the spare Pixel 6 lying around and put it on the wheel? It took some trial and error and a few bug fixes, but it worked, using the gyroscope to read how far he turned.',
+			"So did we want him to really drive the bus? Yes, because it was cool. The first road he could steer on was rough, 2D and made up, because the maps we had didn't support driving on the real routes yet, but it worked well enough. The real routes came to the 2D road later.",
+			'Then he asked for a dashboard, so a tablet went behind the wheel.',
+		],
+		notes: [
+			{
+				term: "A wheel that doesn't spring back",
+				text: 'The toy wheel stays wherever he leaves it, so a turn is measured from where the wheel was when the bend came up. If he misses the bend, the tyres squeal, the phone rumbles and the bus waits for him to steer.',
+			},
+			{
+				term: 'Taps instead of holds',
+				text: "Holding a button down fights the hand that's turning the wheel, so Go and Brake on the wheel are single taps.",
+			},
+		],
+	},
+	{
+		id: 'world',
+		label: 'The 3D world',
+		title: 'Then it became a 3D world',
+		story: [
+			'This one was a free open world in Three.js, a bit like driving around in the old GTA games. We slowly added collision, people, cars, physics, weather, lighting, roadside props, traffic lights and buildings.',
+			"I also put cones, boxes and balls on the road for him to knock over. He told me they weren't a good idea because it didn't feel like real driving, so I took them out.",
+		],
+		notes: [
+			{
+				term: 'Going anywhere',
+				text: 'He can start from any place in Singapore, because the roads, the water and the building outlines come from OpenStreetMap.',
+			},
+			{
+				term: 'Following a route',
+				text: 'The bus used to take every bend by itself on a 3D bus route. Now he can steer each one, or turn off the route and explore. Both are switches, because the bus can still follow the route on its own.',
+			},
+		],
+	},
+	{
+		id: 'town',
+		shot: turnShot,
+		comparison: polyclinicShots,
+		label: 'The real town',
+		title: "That's obviously not a polyclinic",
+		story: [
+			"I looked at our 3D world and thought, man, it looks awful. It felt like a cheap Roblox, and that's obviously not a polyclinic. So on it went, until we had a realistic map of Bukit Batok. It isn't 1:1, but it's maybe 50 to 70% there.",
+			"Claude automated all of it. It pulled in open data for the roads and their markings, the covered walkways, the overhead bridges and even where the trees stand, then looked for photos so it could recreate the buildings. Thanks, LTA, for all the data! Anthropic's 2x usage limits over the holiday season came in useful too.",
+		],
+		notes: [
+			{
+				term: 'Where it comes from',
+				text: "LTA's open data has the lane markings, arrows, signs, traffic lights, railings and covered walkways. OpenStreetMap has the shapes of the buildings, HDB's records give the height and age of each block, and the trees come from a map of canopy heights. What the landmarks look like comes from photos on Wikimedia Commons and KartaView.",
+			},
+			{
+				term: 'The test on the 2D road',
+				text: "The 2D road now follows the real bus routes, and it's stricter than the 3D world. Something only goes on it if it comes from real data and sits where it really is, so someone who takes that bus should be able to say, yes, that's there.",
+			},
+			{
+				term: "What's still made up",
+				text: 'The other cars, the people, and when the lights change.',
+			},
+		],
+	},
+	{
+		id: 'likes',
+		label: 'What he likes',
+		title: 'What he likes is the rain',
+		story: [
+			"He told me what he likes is the weather and the rain, and being able to drive freely in 3D. He didn't seem to care whether the town was a faithful copy of the real one.",
+			"So the weather and the sound keep getting better for him, and I'm still fixing specific landmarks anyway.",
+		],
+		notes: [
+			{
+				term: 'Rain',
+				text: "The sky goes grey, drops gather on the windscreen, the wet road reflects the street, and people put up umbrellas. He gets to work the wipers, and the bus grips the same as when it's dry, so the rain never makes him miss a turn.",
+			},
+		],
+	},
+];
+---
+
+<ProjectShell
+	variant="terminal"
+	name="Bus Driver"
+	slug="bus-driver"
+	accent="#2f7d32"
+	accentInk="#2f7d32"
+	eyebrow="Part of Cubby"
+	headline="It started as a pretend Grab for my son, and then it snowballed."
+	sub="Now he drives real Singapore bus models with a phone on his toy steering wheel, on real bus routes or anywhere he likes in 3D."
+	demo={demoUrl}
+	status="in use"
+	since="Dec 2026"
+	{stack}>
+	<Fragment slot="hero">
+		<WindowFigure address="Bus Driver" transitionName="project-hero-bus-driver">
+			{/* The photo is 3:4 and the screenshots about 6:13, so these columns give all three the same height. */}
+			<div
+				class="grid grid-cols-2 items-start gap-2 p-2 sm:grid-cols-[1.62fr_1fr_1fr] sm:gap-4 sm:p-4"
+				data-screenshot-gallery
+				data-gallery-dialog-id="bus-driver-hero-dialog">
+				{heroShots.map((shot, index) => (
+					<button
+						type="button"
+						data-gallery-open={index}
+						data-gallery-caption={shot.caption}
+						class:list={[
+							'group/shot focus-visible:outline-base-content/70 relative block w-full cursor-pointer overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2',
+							index === 0 && 'col-span-2 sm:col-span-1',
+						]}
+						aria-label={`Open full-size screenshot: ${shot.caption}`}>
+						<Image
+							src={shot.full}
+							alt={shot.alt}
+							width={index === 0 ? 480 : 300}
+							densities={[1, 2]}
+							loading="eager"
+							class="block h-auto w-full"
+						/>
+						<span
+							class="absolute right-1.5 bottom-1.5 grid size-8 place-items-center bg-neutral-950/85 text-white opacity-85 transition-opacity group-hover/shot:opacity-100 group-focus-visible/shot:opacity-100"
+							aria-hidden="true">
+							<Icon name="expand" class="size-4" />
+						</span>
+					</button>
+				))}
+				<ScreenshotDialog id="bus-driver-hero" images={heroShots} />
+			</div>
+		</WindowFigure>
+	</Fragment>
+
+	<div class="bus-showcase">
+		<nav
+			data-case-study-section-nav
+			class="border-base-content/15 mt-12 grid border-y py-5 lg:grid-cols-[12rem_1fr] lg:gap-8"
+			aria-label="Inside Bus Driver">
+			<p class="text-base-content/70 font-mono text-xs tracking-wide uppercase">Inside Bus Driver</p>
+			<ol class="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:mt-0 lg:grid-cols-4">
+				{chapters.map((chapter) => (
+					<li>
+						<a class="chapter-link" href={`#${chapter.id}`}>
+							{chapter.label}
+						</a>
+					</li>
+				))}
+			</ol>
+		</nav>
+
+		{chapters.map((chapter, index) => (
+			<section
+				id={chapter.id}
+				class:list={[
+					'grid gap-10 py-14 lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-12 lg:py-18',
+					index > 0 && 'border-base-content/15 border-t',
+				]}>
+				<div class="min-w-0">
+					<div class="max-w-3xl">
+						<p class="chapter-kicker">{chapter.label}</p>
+						<h2 class="chapter-title">{chapter.title}</h2>
+						<div class="mt-6 grid gap-4 text-lg leading-relaxed">
+							{chapter.story.map((paragraph) => (
+								<p>{paragraph}</p>
+							))}
+						</div>
+					</div>
+					<dl class="notes mt-10 max-w-3xl">
+						{chapter.notes.map((note) => (
+							<div>
+								<dt>{note.term}</dt>
+								<dd>{note.text}</dd>
+							</div>
+						))}
+					</dl>
+				</div>
+				{chapter.shot && (
+					<figure
+						class="w-full max-w-56 lg:mt-8"
+						data-screenshot-gallery
+						data-gallery-dialog-id={`bus-driver-${chapter.id}-dialog`}>
+						<button
+							type="button"
+							data-gallery-open="0"
+							data-gallery-caption={chapter.shot.caption}
+							class="group/shot border-base-content/20 hover:border-base-content/45 focus-visible:outline-base-content/70 relative block w-full cursor-pointer overflow-hidden rounded-3xl border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+							aria-label={`Open full-size screenshot: ${chapter.shot.caption}`}>
+							<Image
+								src={chapter.shot.full}
+								alt={chapter.shot.alt}
+								width={224}
+								densities={[1, 2, 3]}
+								loading="lazy"
+								class="block h-auto w-full"
+							/>
+						</button>
+						<figcaption class="shot-caption">{chapter.shot.caption}</figcaption>
+						<ScreenshotDialog id={`bus-driver-${chapter.id}`} images={[chapter.shot]} />
+					</figure>
+				)}
+				{chapter.comparison && (
+					<figure
+						class="min-w-0 lg:col-span-2"
+						data-screenshot-gallery
+						data-gallery-dialog-id={`bus-driver-${chapter.id}-comparison-dialog`}>
+						<div class="grid gap-6 sm:grid-cols-2 sm:gap-4">
+							{chapter.comparison.map((shot, position) => (
+								<div class="min-w-0">
+									<button
+										type="button"
+										data-gallery-open={position}
+										data-gallery-caption={shot.caption}
+										class="group/shot border-base-content/20 hover:border-base-content/45 focus-visible:outline-base-content/70 relative block w-full cursor-pointer overflow-hidden border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+										aria-label={`Open full-size screenshot: ${shot.caption}`}>
+										<Image
+											src={shot.full}
+											alt={shot.alt}
+											widths={[480, 720, 960, 1440]}
+											sizes="(min-width: 64rem) 30rem, (min-width: 40rem) 48vw, 92vw"
+											loading="lazy"
+											class="block h-auto w-full"
+										/>
+										<span
+											class="absolute right-1.5 bottom-1.5 grid size-8 place-items-center bg-neutral-950/85 text-white opacity-85 transition-opacity group-hover/shot:opacity-100 group-focus-visible/shot:opacity-100"
+											aria-hidden="true">
+											<Icon name="expand" class="size-4" />
+										</span>
+									</button>
+									<p class="shot-caption">{shot.caption}</p>
+								</div>
+							))}
+						</div>
+						<figcaption class="shot-caption">OpenFreeMap © OpenMapTiles, data from OpenStreetMap</figcaption>
+						<ScreenshotDialog id={`bus-driver-${chapter.id}-comparison`} images={chapter.comparison} />
+					</figure>
+				)}
+			</section>
+		))}
+
+		<section class="border-base-content/20 bg-base-100 mt-2 border-y px-6 py-14 sm:px-10 sm:py-16 lg:py-20">
+			<h2 class="max-w-3xl min-w-0 text-3xl leading-tight font-bold tracking-tight [overflow-wrap:anywhere] lg:text-4xl">
+				You can drive it too
+			</h2>
+			<div class="mt-6 grid max-w-3xl gap-4 text-lg leading-relaxed">
+				<p>
+					Bus 61 is in Cubby's demo, and you don't need an account to drive it. The demo only has the 2D road, but you
+					can make it rain there too.
+				</p>
+			</div>
+			<a
+				class="mt-6 inline-block py-2 text-sm font-semibold underline underline-offset-4"
+				href={demoUrl}
+				data-umami-event="project-link"
+				data-umami-event-project="bus-driver"
+				data-umami-event-link="demo"
+				data-umami-event-place="outro"
+				target="_blank"
+				rel="noopener">
+				Drive bus 61 in the demo
+			</a>
+		</section>
+	</div>
+</ProjectShell>
+
+<style>
+	.bus-showcase {
+		--bus-rule: color-mix(in oklab, var(--color-base-content) 15%, transparent);
+		--bus-muted: color-mix(in oklab, var(--color-base-content) 72%, transparent);
+		min-width: 0;
+	}
+
+	.bus-showcase section[id] {
+		scroll-margin-top: 4rem;
+	}
+
+	.chapter-link {
+		color: var(--bus-muted);
+		font-size: 0.875rem;
+		line-height: 1.2;
+		text-decoration-color: transparent;
+		text-underline-offset: 0.25rem;
+		transition:
+			color 160ms ease,
+			text-decoration-color 160ms ease;
+	}
+
+	.chapter-link:hover,
+	.chapter-link:focus-visible,
+	.chapter-link[aria-current='location'] {
+		color: var(--color-base-content);
+		text-decoration-color: currentColor;
+	}
+
+	.chapter-link[aria-current='location'] {
+		font-weight: 650;
+		text-decoration-color: var(--accent-ink);
+	}
+
+	.chapter-link:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 0.25rem;
+	}
+
+	.chapter-kicker {
+		color: var(--bus-muted);
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 650;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.chapter-title {
+		margin-top: 0.75rem;
+		min-width: 0;
+		font-size: clamp(2rem, 4vw, 3rem);
+		font-weight: 750;
+		letter-spacing: -0.035em;
+		line-height: 1.05;
+		overflow-wrap: anywhere;
+		text-wrap: balance;
+	}
+
+	.shot-caption {
+		color: var(--bus-muted);
+		margin-top: 0.625rem;
+		font-size: 0.75rem;
+		line-height: 1.5;
+	}
+
+	.notes {
+		border-top: 1px solid var(--bus-rule);
+	}
+
+	.notes > div {
+		border-bottom: 1px solid var(--bus-rule);
+		padding-block: 1rem;
+	}
+
+	.notes dt {
+		font-size: 0.875rem;
+		font-weight: 700;
+	}
+
+	.notes dd {
+		color: var(--bus-muted);
+		margin-top: 0.3rem;
+		font-size: 0.875rem;
+		line-height: 1.6;
+	}
+</style>

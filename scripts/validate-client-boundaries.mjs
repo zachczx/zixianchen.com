@@ -24,6 +24,7 @@ for (const route of [
 	'/contact',
 	'/projects/apptitude',
 	'/projects/btonomics',
+	'/projects/bus-driver',
 	'/projects/cubby',
 	'/projects/lingo',
 	'/projects/little-taps',
