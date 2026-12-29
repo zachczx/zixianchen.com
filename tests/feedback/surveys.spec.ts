@@ -82,7 +82,14 @@ async function interceptPostHog(page: Page, blocked = false) {
 		if (url.pathname === '/i/v0/e/' || url.pathname === '/e/') {
 			const data = request.postDataBuffer();
 			if (data) {
-				const body = data[0] === 0x1f && data[1] === 0x8b ? gunzipSync(data).toString() : data.toString();
+				const gzipped = data[0] === 0x1f && data[1] === 0x8b;
+				// Beacons sent as the page closes are base64 encoded.
+				const base64 = url.searchParams.get('compression') === 'base64';
+				const body = gzipped
+					? gunzipSync(data).toString()
+					: base64
+						? Buffer.from(data.toString(), 'base64').toString()
+						: data.toString();
 				const payload = JSON.parse(body);
 				events.push(...(Array.isArray(payload) ? payload : (payload.batch ?? [payload])));
 			}
@@ -210,16 +217,28 @@ test('storage failure does not break sending feedback', async ({ page }) => {
 	expect(events.filter((e) => e.event === 'survey sent')).toHaveLength(1);
 });
 
-test('survey absent on indexes and portfolio pages', async ({ page }) => {
-	const { paths } = await interceptPostHog(page);
+test('pages without an article send one pageview and a page leave', async ({ page }) => {
+	const { events, paths, unexpected } = await interceptPostHog(page);
+	const sent = (event: string, path: string) =>
+		events.filter((e) => e.event === event && e.properties.$pathname === path).length;
 	for (const path of ['/blog', '/blog/unlisted', '/', '/projects/lingo', '/contact']) {
-		paths.length = 0;
 		await page.goto(path);
-		await page.waitForLoadState('networkidle');
+		await expect.poll(() => sent('$pageview', path)).toBe(1);
 		await expect(section(page)).toHaveCount(0);
-		expect(paths.some((p) => p.startsWith('/api/surveys/'))).toBe(false);
-		if (!path.startsWith('/blog')) expect(paths).toEqual([]);
+		// Playwright cannot see beacons sent during a real navigation, so signal the exit on the open page.
+		await page.evaluate(() => window.dispatchEvent(new Event('pagehide')));
+		await expect.poll(() => sent('$pageleave', path)).toBe(1);
+		expect(sent('$pageview', path)).toBe(1);
 	}
+	expect(paths.some((p) => p.startsWith('/api/surveys/'))).toBe(false);
+	expect(unexpected).toEqual([]);
+});
+
+test('the 404 page does not load PostHog', async ({ page }) => {
+	const { paths } = await interceptPostHog(page);
+	await page.goto('/404');
+	await page.waitForLoadState('networkidle');
+	expect(paths).toEqual([]);
 });
 
 test('keyboard selection and submission work without a comment', async ({ page }) => {

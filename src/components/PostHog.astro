@@ -4,16 +4,16 @@
 
 	const config = feedbackConfig(import.meta.env, window.location.hostname);
 
-	// Local testing requires an explicit opt-in and a separate project token.
-	if (config) {
-		import('posthog-js')
+	function start(config: NonNullable<ReturnType<typeof feedbackConfig>>) {
+		// The slim build leaves out replay, autocapture and survey rendering, none of which this site uses.
+		import('posthog-js/dist/module.slim')
 			.then(({ default: posthog }) => {
 				posthog.init(config.key, {
 					api_host: config.apiHost,
 					ui_host: config.uiHost,
 					defaults: '2026-05-30',
 					capture_pageview: true,
-					capture_pageleave: false,
+					capture_pageleave: true,
 					autocapture: false,
 					capture_dead_clicks: false,
 					capture_exceptions: false,
@@ -27,7 +27,14 @@
 				});
 			})
 			.catch(() => {
-				// Optional feedback must not interrupt the site when the SDK is unavailable.
+				// Analytics and feedback must not interrupt the site when the SDK is unavailable.
 			});
+	}
+
+	// Local testing requires an explicit opt-in and a separate project token.
+	if (config) {
+		// Wait for the page itself so the SDK never competes with the first view.
+		if (document.readyState === 'complete') start(config);
+		else window.addEventListener('load', () => start(config), { once: true });
 	}
 </script>
