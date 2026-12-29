@@ -2,7 +2,9 @@ import type { PostHog, Survey } from 'posthog-js';
 
 export const articleSurveyId = '01a08f68-1080-0000-b817-2c3f4e1b3d1a';
 
-export async function articleFeedback(posthog: PostHog, config: { key: string; apiHost: string }) {
+type FeedbackClient = Pick<PostHog, 'capture' | 'get_distinct_id' | 'has_opted_out_capturing'>;
+
+export async function articleFeedback(posthog: FeedbackClient, config: { key: string; apiHost: string }) {
 	const section = document.querySelector<HTMLElement>('[data-article-feedback]');
 	if (!section || posthog.has_opted_out_capturing()) return;
 	const path = section.dataset.articlePath!;

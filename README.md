@@ -16,9 +16,11 @@ Umami loads on every page except the 404. Beyond pageviews it records these even
 
 Links use `data-umami-event` attributes, which the tracker reads itself. Only put them on links that open a new tab: for same-tab links the tracker holds the navigation until its own request finishes.
 
-## PostHog surveys
+## PostHog
 
-The blog layout loads PostHog on production builds served from `zixianchen.com` or `www.zixianchen.com`, when `PUBLIC_POSTHOG_KEY` is configured. Development is off by default; preview domains and builds without a key do not load the SDK. Portfolio and contact pages do not load PostHog. Existing Umami analytics remain enabled.
+PostHog loads on every page except the 404, on production builds served from `zixianchen.com` or `www.zixianchen.com`, when `PUBLIC_POSTHOG_KEY` is configured. Development is off by default; preview domains and builds without a key do not load the SDK. Umami stays enabled alongside it and keeps the click events above.
+
+The site uses PostHog's slim build (`posthog-js/dist/module.slim`) and starts it after the page's `load` event, so visitors who leave before then are not counted.
 
 Copy `.env.example` to `.env` for a local build, and configure the same public values in the hosting build environment. Use this site's PostHog project token, not a personal API key. Browser requests default to the proxy at `https://phz.zixianchen.com`; `PUBLIC_POSTHOG_HOST` can override it. The dashboard host remains `https://us.posthog.com` (`PUBLIC_POSTHOG_UI_HOST`). The proxy must forward events, feature flags, survey requests, remote configuration (`/array/*`), and SDK assets (`/static/*`). These values are embedded by Astro during the build; changing Worker runtime variables alone does not update them.
 
@@ -36,7 +38,7 @@ For manual testing, set `PUBLIC_POSTHOG_TEST_MODE=true` and `PUBLIC_POSTHOG_TEST
 
 Run `pnpm exec playwright install chromium` once, then `pnpm test:feedback` for repeatable browser checks. The tests use the installed PostHog SDK and custom survey UI with isolated network fixtures, verifying proxy paths, answers in serialized submission events, article-specific completion, repeat eligibility on other articles, retry, launch state, responsive display and theme switching, and blocked-request behavior. They do not send fake responses to PostHog. A separate local Astro server and temporary caches/results run under `.tmp/feedback-tests`, cleaned before and after each run. These tests verify the integration; a deployed first-event check is still needed to verify the hosting build variables and account settings.
 
-The integration captures pageviews and survey events. Automatic interaction/form capture, dead-click capture, session replay, performance capture and exception capture are disabled. Visitors are not explicitly identified. PostHog uses its default browser persistence for anonymous identity and survey state; survey answers are sent to PostHog. Keep questions focused and avoid requesting sensitive information.
+The integration captures pageviews, page leaves (for time on page) and survey events. Automatic interaction/form capture, dead-click capture, session replay, performance capture and exception capture are disabled. Visitors are not explicitly identified. PostHog uses its default browser persistence for anonymous identity and survey state; survey answers are sent to PostHog. Keep questions focused and avoid requesting sensitive information.
 
 After deployment, verify a pageview reaches the correct project and preview a targeted survey on the production domain. Check display and submission, including a narrow mobile viewport. Blocked PostHog requests should leave navigation and the contact form usable. Localhost is intentionally excluded, even when previewing a production build.
 
