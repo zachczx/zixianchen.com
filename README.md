@@ -16,6 +16,8 @@ Umami loads on every page except the 404. Beyond pageviews it records these even
 
 Links use `data-umami-event` attributes, which the tracker reads itself. Only put them on links that open a new tab: for same-tab links the tracker holds the navigation until its own request finishes.
 
+`data-performance="true"` on the script also records Core Web Vitals (LCP, INP, CLS), FCP and TTFB from real visits. PostHog does not collect them: its slim build leaves that extension out.
+
 ## PostHog
 
 PostHog loads on every page except the 404, on production builds served from `zixianchen.com` or `www.zixianchen.com`, when `PUBLIC_POSTHOG_KEY` is configured. Development is off by default; preview domains and builds without a key do not load the SDK. Umami stays enabled alongside it and keeps the click events above.
